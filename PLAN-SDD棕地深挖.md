@@ -1,6 +1,6 @@
 # SDD 框架棕地深挖计划
 
-> **状态**：已确认，待执行
+> **状态**：已完成（8/8 篇深挖 + 51 个参考文件）
 > **产出目录**：`framework/digested_spec_deepdive/`
 > **深挖篇数**：8 篇（00 基础篇 + 01–07 对应 `digested_spec/` 各篇）
 
@@ -223,11 +223,11 @@ framework/digested_spec_deepdive/             ← 深挖产出（引用指向 re
 
 | # | 任务 | 状态 |
 |---|------|------|
-| dd-00 | 棕地工程溯源（术语源流、KOL/标杆、屎山现实、AI 时代挑战总纲） | pending |
-| dd-01 | SDD 棕地落地现实（Vibe 灾难实证、成熟度渐进、管理决策、规范腐化） | pending |
-| dd-02 | Spec Kit 遗留实操（宪章棕地条目、CI 嫁接、行为等效、DocGuard 合规） | pending |
-| dd-03 | OpenSpec 混沌库实战（冷启动、Delta 冲突、Git 集成、MCP 切片、追溯排障） | pending |
-| dd-04 | BMAD 屎山编排实战（document-project、派对辩论案例、Token 账本、分流标准、Persona 管理） | pending |
-| dd-05 | 外循环遗留验证（Drift 隐式耦合、多模型成本、Tessl 可行边界、过时库、升级流程） | pending |
-| dd-06 | 棕地 SDD 真实代价（维护税量化、腐化检测、并行 vs 门控对照、混合分层、管理叙事） | pending |
-| dd-07 | 选型决策与路线图（决策矩阵、组合打法、阶段里程碑、Harness 整合、全生命周期流程图） | pending |
+| dd-00 | 棕地工程溯源（术语源流、KOL/标杆、屎山现实、AI 时代挑战总纲） | **done** |
+| dd-01 | SDD 棕地落地现实（Vibe 灾难实证、成熟度渐进、管理决策、规范腐化） | **done** |
+| dd-02 | Spec Kit 遗留实操（宪章棕地条目、CI 嫁接、行为等效、DocGuard 合规） | **done** |
+| dd-03 | OpenSpec 混沌库实战（冷启动、Delta 冲突、Git 集成、MCP 切片、追溯排障） | **done** |
+| dd-04 | BMAD 屎山编排实战（document-project、派对辩论案例、Token 账本、分流标准、Persona 管理） | **done** |
+| dd-05 | 外循环遗留验证（Drift 隐式耦合、多模型成本、Tessl 可行边界、过时库、升级流程） | **done** |
+| dd-06 | 棕地 SDD 真实代价（维护税量化、腐化检测、并行 vs 门控对照、混合分层、管理叙事） | **done** |
+| dd-07 | 选型决策与路线图（决策矩阵、组合打法、阶段里程碑、Harness 整合、全生命周期流程图） | **done** |
