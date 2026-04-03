@@ -4,7 +4,7 @@
 > **主线**：你已选定 **OpenSpec** 作为棕地 SDD 的核心（依据 `deepdive/digested_spec_deepdive/07-deepdive-选型决策与路线图.md` 中八维矩阵与「日常迭代 → OpenSpec」的映射，以及对变更隔离理念的熟悉）。  
 > **扩展锚点**：在 `deepdive/digested_spec_deepdive/03-deepdive-OpenSpec混沌库实战.md` 基础上，向外辐射**与 OpenSpec 易配合**的框架、工程能力与 Agent Skills——仍统一锚定在 `00-deepdive-棕地工程溯源与屎山现实.md` 的棕地命题（隐式耦合、无测试、机构记忆丧失、AI 绿地偏差等）。  
 > **方法**：与上一轮 SDD 棕地深挖一致——**深度 Web 检索 + 一手链接归档 + 本地 `reference/` 可复查**，深挖文中论断须能指回 reference 文件。  
-> **执行范围**：正文与专题证据落在 **`deepdive_spec/digested_openspec_stack/`** 与 **`deepdive_spec/reference/`**；与首轮大全库交叉处**互链** `deepdive/digested_spec_deepdive/` 与 `deepdive/reference/`，**不复制** 03/07 已写结论。
+> **执行范围**：正文与专题证据落在 **`deepdive_spec/digested/`**（执行修正案：用户指定目录名）与 **`deepdive_spec/reference/`**；与首轮大全库交叉处**互链** `deepdive/digested_spec_deepdive/` 与 `deepdive/reference/`，**不复制** 03/07 已写结论。
 
 ---
 
@@ -103,7 +103,7 @@ deepdive_spec/
   plan/
     PLAN-OpenSpec棕地技术栈深挖.md    ← 本文件
   reference/                          ← OpenSpec 协同专题证据库（可与 deepdive/reference 二选一或双写摘要）
-  digested_openspec_stack/            ← 协同深挖正文
+  digested/                           ← 协同深挖正文（执行采用此目录名）
     00-目录与阅读顺序.md
     01-上下文与切片层（MCP-Repomix-图谱）.md
     02-Harness与CI门控（与openspec/同仓）.md
@@ -285,7 +285,7 @@ deepdive_spec/
 - 命名：`{类型}-{机构或作者}-{主题}.md`，类型含 `tool` / `kol` / `enterprise` / `community` / `paper`  
 - 每个文件必填：**原始 URL**、作者/机构、日期、**原文摘录**、**与 OpenSpec 协同的一句话说明**
 
-**持续归档机制（执行中强制）**：在深挖、检索、对照官方与 Issue 的过程中，一旦遇到 **solid grounding**（可复查的一手链接、可引用的原文段落、可核验的 Issue/PR 号、可复现的命令或目录约定等），**须先（或同步）** 落入 **`deepdive_spec/reference/`** 独立文件，再在 `digested_openspec_stack/*.md` 中**只写论断并链到该文件**。**禁止**让扎实材料仅停留在正文段落里而不入库——否则后续无法审计、也难与 `deepdive/reference/` 互链。
+**持续归档机制（执行中强制）**：在深挖、检索、对照官方与 Issue 的过程中，一旦遇到 **solid grounding**（可复查的一手链接、可引用的原文段落、可核验的 Issue/PR 号、可复现的命令或目录约定等），**须先（或同步）** 落入 **`deepdive_spec/reference/`** 独立文件，再在 `deepdive_spec/digested/*.md` 中**只写论断并链到该文件**。**禁止**让扎实材料仅停留在正文段落里而不入库——否则后续无法审计、也难与 `deepdive/reference/` 互链。
 
 **本阶段已入库文件一览（`deepdive_spec/reference/`）**：
 
@@ -301,6 +301,8 @@ deepdive_spec/
 | `community-vocus-openspec-superpowers-five-phase-cli.md` | Vocus：五阶段终端工作流（brainstorm→opsx→worktree→TDD→archive） |
 | `community-jiangway-openspec-custom-schema-superpowers.md` | JiangWay：`sdd-plus-superpowers` 自定义 schema 分支指针 |
 | `community-csdn-superpowers-openspec-dual-track.md` | CSDN：个体效率 vs 团队一致性、「双语者」与棕地主场叙事 |
+| `tool-anthropic-claude-code-skills-overview.md` | Anthropic 官方：Claude Code Skills、`SKILL.md`、发现层级、与 agentskills.io 标准 |
+| `enterprise-augment-sdd-brownfield-change-level.md` | Augment：棕地 SDD 变更级规范、失败模式与五步工作流（行业背书，非 OpenSpec 专属） |
 
 ---
 
@@ -308,14 +310,14 @@ deepdive_spec/
 
 | ID | 内容 | 产出 |
 |----|------|------|
-| os-00 | 目录与阅读顺序（可先搭骨架，收尾时与 07 对齐总图） | `digested_openspec_stack/00-目录与阅读顺序.md` |
-| os-01 | 深挖 01：上下文与切片层 | `01-*.md` + reference |
-| os-02 | 深挖 02：Harness 与 CI 门控 | `02-*.md` + reference |
-| os-03 | 深挖 03：验证与行为锚定 | `03-*.md` + reference |
-| os-04 | 深挖 04：规划上游与宪章借用 | `04-*.md` + reference |
-| os-05 | 深挖 05：Agent 契约与 Skills（含 **OpenSpec 阶段 × skill 白名单**、孤儿 skill / find-skill 过载治理） | `05-*.md` + reference；**至少新增 1–2 条** 一手 skills 文档或择优社区清单的 `deepdive_spec/reference/*.md` |
-| os-06 | 深挖 06：Git 团队工作流 | `06-*.md` + reference |
-| os-07 | 深挖 07：技术栈总图与路线图 | `07-*.md`；**与 00 最终定稿联动** |
+| os-00 | 目录与阅读顺序（可先搭骨架，收尾时与 07 对齐总图） | `digested/00-目录与阅读顺序.md` |
+| os-01 | 深挖 01：上下文与切片层 | `digested/01-*.md` + reference |
+| os-02 | 深挖 02：Harness 与 CI 门控 | `digested/02-*.md` + reference |
+| os-03 | 深挖 03：验证与行为锚定 | `digested/03-*.md` + reference |
+| os-04 | 深挖 04：规划上游与宪章借用 | `digested/04-*.md` + reference |
+| os-05 | 深挖 05：Agent 契约与 Skills（含 **OpenSpec 阶段 × skill 白名单**、孤儿 skill / find-skill 过载治理） | `digested/05-*.md` + reference；**至少新增 1–2 条** 一手 skills 文档或择优社区清单的 `deepdive_spec/reference/*.md` |
+| os-06 | 深挖 06：Git 团队工作流 | `digested/06-*.md` + reference |
+| os-07 | 深挖 07：技术栈总图与路线图 | `digested/07-*.md`；**与 00 最终定稿联动** |
 
 **建议执行顺序**：os-01 → os-02 → os-03 → os-06（Git 与验证、门控可紧耦合）→ os-04 → os-05 → os-07；**os-00** 可与 os-01 同时起稿，**定稿在 os-07 之后**。
 
