@@ -1,10 +1,12 @@
 # OpenSpec 棕地落地：技术栈协同深挖计划
 
-> **状态**：**执行中** — 固化 **2026-04-03**；**正文产出** `deepdive_spec/digested/`（首轮 2026-04-03；**同日第二轮加厚**：openspec-mcp、OPSX v1、#863/#770、verify、openspec-flow）；执行默认见 **§六**。  
+> **状态**：**执行中** — 固化 **2026-04-03**；**正文产出** `deepdive_spec/digested/`（首轮；**第二轮**：openspec-mcp、OPSX v1、#863/#770、verify、openspec-flow；**第三轮**：按「取证先行」标准加厚 **01 / 04 / 05** + 计划增补 Hub/轻 OpenSpec 与成文门槛）；执行默认见 **§六**。  
 > **主线**：你已选定 **OpenSpec** 作为棕地 SDD 的核心（依据 `deepdive/digested_spec_deepdive/07-deepdive-选型决策与路线图.md` 中八维矩阵与「日常迭代 → OpenSpec」的映射，以及对变更隔离理念的熟悉）。  
 > **扩展锚点**：在 `deepdive/digested_spec_deepdive/03-deepdive-OpenSpec混沌库实战.md` 基础上，向外辐射**与 OpenSpec 易配合**的框架、工程能力与 Agent Skills——仍统一锚定在 `00-deepdive-棕地工程溯源与屎山现实.md` 的棕地命题（隐式耦合、无测试、机构记忆丧失、AI 绿地偏差等）。  
 > **方法**：与上一轮 SDD 棕地深挖一致——**深度 Web 检索 + 一手链接归档 + 本地 `reference/` 可复查**，深挖文中论断须能指回 reference 文件。  
-> **执行范围**：正文与专题证据落在 **`deepdive_spec/digested/`**（执行修正案：用户指定目录名）与 **`deepdive_spec/reference/`**；与首轮大全库交叉处**互链** `deepdive/digested_spec_deepdive/` 与 `deepdive/reference/`，**不复制** 03/07 已写结论。
+> **执行范围**：正文与专题证据落在 **`deepdive_spec/digested/`**（执行修正案：用户指定目录名）与 **`deepdive_spec/reference/`**；与首轮大全库交叉处**互链** `deepdive/digested_spec_deepdive/` 与 `deepdive/reference/`，**不复制** 03/07 已写结论。  
+> **架构立场（Hub + 轻 OpenSpec）**：OpenSpec 刻意 **轻量、变更级**；棕地难点（**让 AI 真看懂旧系统**、切片、上下文）常需 **外环工具** 补强。**主线 SoT** 仍锁在 `openspec/`；外环仅采纳 **理念兼容**（变更级、可审查、不另立全库 spec 为唯一真相）的组件。  
+> **深挖成文标准（取证先行，2026-04-03 起适用）**：**禁止**无材料的修辞扩写。流程必须是：**外网检索 → 筛选高信号源（官方 / KOL / 可核验仓库·Issue）→ 摘录入 `deepdive_spec/reference/`（URL、作者/机构、日期、原文要点）→ 再在 `digested` 中写 **有引用支撑的** 段落。背书优先级：**权威/KOL** 优于 **纯感想**；无大佬时 **带步骤、可复现的实战** 亦可作为 solid grounding。**本轮指定强化**：**01 / 04 / 05**；**02 / 03 / 06 / 07** 已在第二轮补充 openspec-mcp、#863、verify 等锚点，**本轮不强制同深度重挖**（除非后续单列）。
 
 ---
 
@@ -310,6 +312,11 @@ deepdive_spec/
 | `community-github-openspec-issue-770-schema-in-skills.md` | #770：propose 技能缺 schema 选择、CLI 变通 |
 | `tool-openspec-flow-claude-flow-bridge.md` | openspec-flow：OpenSpec×Claude-Flow 桥（早期实验指针） |
 | `community-vibesparking-openspec-claude-code-workflow.md` | Vibe Sparking：OpenSpec+Claude Code 实操与 CLI 备忘（pre-v1 需校准 OPSX） |
+| `kol-intent-driven-linear-mcp-openspec-workflow.md` | intent-driven：Linear MCP + OpenSpec，What/How 分离与状态同步 |
+| `enterprise-github-spec-kit-constitution-and-phases.md` | GitHub spec-kit：constitution 路径、阶段表、棕地 demo 指针 |
+| `tool-bmad-established-projects-faq.md` | BMAD 官方：Established Projects FAQ（document-project / Quick Flow） |
+| `enterprise-github-blog-copilot-legacy-context-practices.md` | GitHub Blog：Copilot 与遗留代码、#file 等上下文实践 |
+| `standard-agentskills-io-open-format.md` | agentskills.io：开放技能格式、Anthropic 起源、互操作 |
 
 ---
 

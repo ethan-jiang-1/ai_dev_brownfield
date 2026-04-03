@@ -1,7 +1,8 @@
 # 01 — 上下文与切片层（MCP / Repomix / 图谱）
 
 > **目的**：让 `/opsx:explore`、proposal、tasks 在大型棕地库上 **少幻觉、少漏依赖**，且 **不把未验证的探索产出抬进 `specs/` SoT**。  
-> **基线**：OpenSpec 流程细节以 [03-deepdive-OpenSpec混沌库实战](../../deepdive/digested_spec_deepdive/03-deepdive-OpenSpec混沌库实战.md) 为准；本篇只写 **协同层**。
+> **基线**：OpenSpec 流程细节以 [03-deepdive-OpenSpec混沌库实战](../../deepdive/digested_spec_deepdive/03-deepdive-OpenSpec混沌库实战.md) 为准；本篇只写 **协同层**。  
+> **Hub 立场**：OpenSpec 保持 **轻、变更级**；**「让 AI 看懂旧系统」** 往往要靠 **工单系统、IDE 上下文技巧、打包 MCP、BMAD 读库** 等外环——下文所引均为 **非 OpenSpec 替代**，而是 **进入 `changes/` 之前的输入层**。
 
 ---
 
@@ -59,6 +60,30 @@
 
 ---
 
+## 三点五、工单系统 + OpenSpec：Linear MCP 工作流（KOL 背书）
+
+intent-driven.dev 长文论证：SDD 采纳的常见阻力是 **「起点在不在 Git」** 与 **「产品要不要会 Git」**。其方案是 **backlog 仍在 Linear（或 Jira/ADO）**，技术工件在仓内 OpenSpec，通过 **MCP** 同步状态（文中以 Propose/Apply/Archive 阶段对应 Backlog→In Progress→Done 为例——**命令名请按当前 OPSX 校准**）。
+
+**可操作的结论**（见 [kol-intent-driven-linear-mcp-openspec-workflow.md](../reference/kol-intent-driven-linear-mcp-openspec-workflow.md)）：
+
+- **What**：业务用例与验收 —— 留在 **PM 工具**。  
+- **How**：设计、tasks、delta —— 留在 **`openspec/changes/<id>/`**。  
+- **好处**：降低「全员进 monorepo 看 spec」的摩擦；**多仓 How** 可后置讨论。
+
+**与 01 的关系**：Linear MCP **不解决**「代码打包进上下文」，它解决 **需求侧与状态侧** 的衔接；代码侧仍要 **Repomix / openspec-mcp / BMAD document-project** 等。
+
+---
+
+## 三点六、IDE 内收窄上下文：GitHub 官方 Copilot 实践（大厂背书）
+
+在 **未上** 或 **并行使用** Copilot 的团队，GitHub 官方博文建议使用 **Chat variables**（`#file`、`#selection`、`#git`、`#editor`、`#terminalLastCommand` 等）与 **`/explain`、`/tests`** 等 slash，把模型注意力 **钉在文件与终端事实上**，减轻「瞎猜遗留行为」。
+
+摘录与要点：[enterprise-github-blog-copilot-legacy-context-practices.md](../reference/enterprise-github-blog-copilot-legacy-context-practices.md)。  
+
+**与 OpenSpec 的组合顺序建议**：先 **OpenSpec** 锁定本变更要动的 capability → 再用 `#file`/`#selection` **只带邻域源码** 做深读或生成测试 —— **避免**无 change 边界的全库闲聊。
+
+---
+
 ## 四、冷启动与「逆向 spec」落位（决策树）
 
 在 03 篇三条路径（增量、`opsx-discovery` 系、spec-gen）之外，本阶段证据库补充：
@@ -95,6 +120,8 @@
 
 ## 参考索引
 
+- [kol-intent-driven-linear-mcp-openspec-workflow.md](../reference/kol-intent-driven-linear-mcp-openspec-workflow.md)  
+- [enterprise-github-blog-copilot-legacy-context-practices.md](../reference/enterprise-github-blog-copilot-legacy-context-practices.md)  
 - [tool-openspec-mcp-pypi.md](../reference/tool-openspec-mcp-pypi.md)  
 - [community-github-openspec-issue-770-schema-in-skills.md](../reference/community-github-openspec-issue-770-schema-in-skills.md)  
 - [03-deepdive-OpenSpec混沌库实战](../../deepdive/digested_spec_deepdive/03-deepdive-OpenSpec混沌库实战.md)（§1 冷启动、§4 Repomix）  

@@ -1,7 +1,18 @@
 # 05 — Agent 契约与 Skills（AGENTS.md / 规则 / OWASP）
 
 > **目的**：把「人知道的承重约定」变成 **机器可读、可组合** 的契约层，降低代理误读栈与目录；同时 **约束平台 Skills 泛滥**，避免与 OpenSpec **抢规划 SoT**。  
-> **一手 Skills 机制**：[tool-anthropic-claude-code-skills-overview.md](../reference/tool-anthropic-claude-code-skills-overview.md)（Claude Code；**enterprise > personal > project** 优先级、monorepo 嵌套发现、`/batch` 与 worktree）。
+> **一手 Skills 机制**：[tool-anthropic-claude-code-skills-overview.md](../reference/tool-anthropic-claude-code-skills-overview.md)（Claude Code；**enterprise > personal > project** 优先级、monorepo 嵌套发现、`/batch` 与 worktree）。  
+> **Hub + 轻 OpenSpec**：OpenSpec v1 把 **OPSX 技能** 收敛进各工具 skills 目录；**通用技能**（语言栈、安全扫描剧本）可来自 **Agent Skills 开放标准**、厂商 bundled skills、团队自建——**规划与 delta SoT 仍只属于 `openspec/`**。
+
+---
+
+## 零、Agent Skills 开放标准（生态背书）
+
+**agentskills.io** 将 Skill 定义为 **可移植、可版本化** 的指令/脚本/资源包；标准 **源于 Anthropic** 并作为 **开放格式** 推广（站点自述）。与 Claude Code **同一套 SKILL.md 思路**，且强调 **可重复工作流** 与 **跨产品互操作**。
+
+摘录与引用：[standard-agentskills-io-open-format.md](../reference/standard-agentskills-io-open-format.md)。
+
+**落地**：在 `AGENTS.md` 或内部规范中写一张表——**哪些 skills 允许进 repo**（建议 **仅 project 插件或 `.claude/skills/` 已审查子集**），并标明 **与 `changes/<id>/tasks.md` 的绑定方式**（防止孤儿 skill）。
 
 ---
 
@@ -34,7 +45,11 @@ Addy Osmani 一线结论（分层、气味、自动生成反效果）见 [kol-os
 
 ## 二、OWASP Secure Agent Playbook
 
+**仓库**：https://github.com/OWASP/secure-agent-playbook（OWASP Foundation，**持续更新**）。定位摘录：*not a framework or library—a collection of documented security procedures that any AI agent can execute*。
+
 映射原则：(playbook 中偏 **组织与供应链** 的条目) → **宪章/CI**；(偏 **单次任务工具使用** 的) → **Skills 或 PR 模板**。详摘见 [community-owasp-secure-agent-playbook.md](../../deepdive/reference/community-owasp-secure-agent-playbook.md)。
+
+**与 04 联动**：可将具体技能（CWE 映射、依赖扫描等）**转写**为 Spec Kit constitution 式条目或 `AGENTS.md` 安全段，再 **由 OpenSpec tasks** 引用「须通过的安全检查」——**避免**只在聊天里口头要求安全。
 
 ---
 
@@ -85,6 +100,7 @@ Anthropic 文档：**同名 skill 企业 > 个人 > 项目**；**子目录 `.cla
 
 ## 参考索引
 
+- [standard-agentskills-io-open-format.md](../reference/standard-agentskills-io-open-format.md)  
 - [tool-openspec-github-release-v1-opsx.md](../reference/tool-openspec-github-release-v1-opsx.md)  
 - [community-github-openspec-issue-770-schema-in-skills.md](../reference/community-github-openspec-issue-770-schema-in-skills.md)  
 - [tool-anthropic-claude-code-skills-overview.md](../reference/tool-anthropic-claude-code-skills-overview.md)  
