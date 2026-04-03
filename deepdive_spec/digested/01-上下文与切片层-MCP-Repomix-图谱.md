@@ -6,13 +6,13 @@
 
 ---
 
-## 一、问题陈述
+## § 1 问题陈述
 
 棕地里「AI 没看见的代码」常等价于 **不存在**：隐式耦合、事件、DB 触发器、反射调用不在 import 图里。切片策略的目标不是 **最小 token**，而是 **在预算内最大化行为相关闭包**，并显式记录 **已知未知**（`project.md`、design 风险）。
 
 ---
 
-## 二、Repomix / 打包类 MCP：三层切片
+## § 2 Repomix / 打包类 MCP：三层切片
 
 03 篇已给出可操作的 **依赖引导、关键路径、分层打包** 策略，此处归纳为 **协同门禁**：
 
@@ -22,11 +22,11 @@
 | **变更邻域完整源码** | proposal/design 的「真实行为」依据 | Spec 与实现脱节 |
 | **共享依赖带** | models、proto、migration、config | 静默破坏契约 |
 
-**Token 预算**：用 `repomix --token-count-tree`（见 [tool-repomix-mcp-legacy-slicing.md](../../deepdive/reference/tool-repomix-mcp-legacy-slicing.md)）在 **扣除 MCP 元数据开销** 后再分配；多 MCP 并存时的 **Context Rot** 见 03 篇 §4.5。
+**Token 预算**：用 `repomix --token-count-tree`（见 [tool-repomix-mcp-legacy-slicing.md](../../deepdive/reference/tool-repomix-mcp-legacy-slicing.md)）在 **扣除 MCP 元数据开销** 后再分配；多 MCP 并存时的 **Context Rot** 见 03 篇 § 4.5。
 
 ---
 
-## 二点五、OpenSpec 官方 MCP：`openspec-mcp`（与 Repomix 组合）
+## § 2.1 OpenSpec 官方 MCP：`openspec-mcp`（与 Repomix 组合）
 
 **定位**：**Repomix** 负责「把源码按目录/压缩策略送进上下文」；**openspec-mcp** 负责「在 IDE/桌面代理里 **结构化操作 openspec 目录**」——两者叠加时，代理可以在 **同一会话** 内：列 change、读 `read_spec`、更新 `tasks` 勾选、跑 `validate_change`，再对照 Repomix 打出来的实现文件。
 
@@ -51,16 +51,16 @@
 
 ---
 
-## 三、语义图谱 / 商业 Context 引擎（可选增强）
+## § 3 语义图谱 / 商业 Context 引擎（可选增强）
 
 行业叙事强调：**棕地 SDD 应先建立理解再写窄规范**（[enterprise-augment-sdd-brownfield-change-level.md](../reference/enterprise-augment-sdd-brownfield-change-level.md)）。若团队使用语义依赖图、跨仓映射类产品，建议约定：
 
 - **只读探索** 产出进入 `changes/<id>/` 或 `docs/legacy/`，**不自动** merge 为 `specs/` 下的 Requirement。  
-- **写回 SoT** 仅在经过 **与人对齐的 Scenario 级** 审查之后（与 intent-driven 对 AI 全库 spec 的不信任一致，见 03 §1.1 引用链：[blog-intentdriven-openspec-brownfield-incremental.md](../../deepdive/reference/blog-intentdriven-openspec-brownfield-incremental.md)）。
+- **写回 SoT** 仅在经过 **与人对齐的 Scenario 级** 审查之后（与 intent-driven 对 AI 全库 spec 的不信任一致，见 03 § 1.1 引用链：[blog-intentdriven-openspec-brownfield-incremental.md](../../deepdive/reference/blog-intentdriven-openspec-brownfield-incremental.md)）。
 
 ---
 
-## 三点五、工单系统 + OpenSpec：Linear MCP 工作流（KOL 背书）
+## § 4 工单系统 + OpenSpec：Linear MCP 工作流（KOL 背书）
 
 intent-driven.dev 长文论证：SDD 采纳的常见阻力是 **「起点在不在 Git」** 与 **「产品要不要会 Git」**。其方案是 **backlog 仍在 Linear（或 Jira/ADO）**，技术工件在仓内 OpenSpec，通过 **MCP** 同步状态（文中以 Propose/Apply/Archive 阶段对应 Backlog→In Progress→Done 为例——**命令名请按当前 OPSX 校准**）。
 
@@ -74,7 +74,7 @@ intent-driven.dev 长文论证：SDD 采纳的常见阻力是 **「起点在不�
 
 ---
 
-## 三点六、IDE 内收窄上下文：GitHub 官方 Copilot 实践（大厂背书）
+## § 5 IDE 内收窄上下文：GitHub 官方 Copilot 实践（大厂背书）
 
 在 **未上** 或 **并行使用** Copilot 的团队，GitHub 官方博文建议使用 **Chat variables**（`#file`、`#selection`、`#git`、`#editor`、`#terminalLastCommand` 等）与 **`/explain`、`/tests`** 等 slash，把模型注意力 **钉在文件与终端事实上**，减轻「瞎猜遗留行为」。
 
@@ -84,7 +84,7 @@ intent-driven.dev 长文论证：SDD 采纳的常见阻力是 **「起点在不�
 
 ---
 
-## 四、冷启动与「逆向 spec」落位（决策树）
+## § 6 冷启动与「逆向 spec」落位（决策树）
 
 在 03 篇三条路径（增量、`opsx-discovery` 系、spec-gen）之外，本阶段证据库补充：
 
@@ -98,19 +98,19 @@ intent-driven.dev 长文论证：SDD 采纳的常见阻力是 **「起点在不�
 
 **推荐决策规则（执行用）**：
 
-1. **默认**：仅 **变更邻域** 增量进 `specs/`（Feathers「覆盖变更区域」与 intent-driven 论证，见 03 §1）。  
+1. **默认**：仅 **变更邻域** 增量进 `specs/`（Feathers「覆盖变更区域」与 intent-driven 论证，见 03 § 1）。  
 2. **自动生成物**：一律先落在 `changes/<x>/` 或团队约定的 **`docs/legacy/`**，经 **validate + 人审** 后再考虑 promote。  
 3. **禁止**：把「看起来像真规范」的全库逆向 spec **直接**当作 CI 与 PR 的唯一真相。
 
 ---
 
-## 五、与 Superpowers / 多计划文本并存
+## § 7 与 Superpowers / 多计划文本并存
 
 若同时使用 Superpowers 类 **plan/design** 产出，须 **显式 SoT**：OpenSpec 的 `openspec/changes/<id>/` 为 **对审与归档链** 权威；其他 plan 仅当 **附件或 pre-read**，避免两套「主计划」。治理讨论见 [community-openspec-superpowers-integration-issues.md](../reference/community-openspec-superpowers-integration-issues.md) 与 [community-juejin-triple-speckit-openspec-superpowers.md](../reference/community-juejin-triple-speckit-openspec-superpowers.md)。
 
 ---
 
-## 六、MVP → 增强 → 重型
+## § 8 MVP → 增强 → 重型
 
 - **MVP**：Repomix（或等价）按变更目录打包 + `project.md` 记录隐式依赖；严格增量 spec。  
 - **增强**：Token 树审计；discovery 进 context 而非进 specs；spec-gen/unwind 作 **草稿管道**。  
@@ -118,13 +118,13 @@ intent-driven.dev 长文论证：SDD 采纳的常见阻力是 **「起点在不�
 
 ---
 
-## 参考索引
+## § 9 参考索引
 
 - [kol-intent-driven-linear-mcp-openspec-workflow.md](../reference/kol-intent-driven-linear-mcp-openspec-workflow.md)  
 - [enterprise-github-blog-copilot-legacy-context-practices.md](../reference/enterprise-github-blog-copilot-legacy-context-practices.md)  
 - [tool-openspec-mcp-pypi.md](../reference/tool-openspec-mcp-pypi.md)  
 - [community-github-openspec-issue-770-schema-in-skills.md](../reference/community-github-openspec-issue-770-schema-in-skills.md)  
-- [03-deepdive-OpenSpec混沌库实战](../../deepdive/digested_spec_deepdive/03-deepdive-OpenSpec混沌库实战.md)（§1 冷启动、§4 Repomix）  
+- [03-deepdive-OpenSpec混沌库实战](../../deepdive/digested_spec_deepdive/03-deepdive-OpenSpec混沌库实战.md)（§ 1 冷启动、§ 4 Repomix）  
 - [enterprise-augment-sdd-brownfield-change-level.md](../reference/enterprise-augment-sdd-brownfield-change-level.md)  
 - [tool-spec-gen-openspec-legacy-rebuild.md](../reference/tool-spec-gen-openspec-legacy-rebuild.md)  
 - [tool-unwind-legacy-skills-cliftonc.md](../reference/tool-unwind-legacy-skills-cliftonc.md)  

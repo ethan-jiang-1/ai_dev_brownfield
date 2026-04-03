@@ -6,7 +6,7 @@
 
 ---
 
-## 一、分工原则（硬边界）
+## § 1 分工原则（硬边界）
 
 | 层 | 推荐归属 | 说明 |
 |----|----------|------|
@@ -16,7 +16,7 @@
 
 Fowler 对 Kiro / spec-kit / Tessl 的评述用于 **光谱定位**（重门控 vs 轻增量）：[kol-fowler-sdd-3-tools.md](../../deepdive/reference/kol-fowler-sdd-3-tools.md)。
 
-### 1.1 三件套角色对照（执行表）
+### § 1.1 三件套角色对照（执行表）
 
 | 框架 | 官方定位（摘要） | 推荐与 OpenSpec 的接法 |
 |------|------------------|-------------------------|
@@ -26,7 +26,7 @@ Fowler 对 Kiro / spec-kit / Tessl 的评述用于 **光谱定位**（重门控 
 
 ---
 
-## 二、BMAD：棕地最小触点（**官方 FAQ 背书**）
+## § 2 BMAD：棕地最小触点（**官方 FAQ 背书**）
 
 BMAD **Established Projects FAQ**（一手文档）结论：
 
@@ -42,7 +42,7 @@ BMAD **Established Projects FAQ**（一手文档）结论：
 
 ---
 
-## 三、GitHub Spec Kit：只「借宪章」时具体借什么？
+## § 3 GitHub Spec Kit：只「借宪章」时具体借什么？
 
 **一手来源**：[enterprise-github-spec-kit-constitution-and-phases.md](../reference/enterprise-github-spec-kit-constitution-and-phases.md)。
 
@@ -64,15 +64,15 @@ BMAD **Established Projects FAQ**（一手文档）结论：
 
 ---
 
-## 四、bmalph / Ralph / OpenSpec Apply
+## § 4 bmalph / Ralph / OpenSpec Apply
 
-社区叙事常见 **OpenSpec 管规划与校验、loop 管执行**（计划 §信息源 Huntley / HN）。若试验 **Phase 4 从 Ralph 换 OpenSpec Apply**，须 **文件契约**：哪些工件由 loop 产出、哪些必须由 `changes/<id>/tasks.md` 追踪，避免 **任务状态双记**。
+社区叙事常见 **OpenSpec 管规划与校验、loop 管执行**（计划文档 · 信息源；Huntley / HN）。若试验 **Phase 4 从 Ralph 换 OpenSpec Apply**，须 **文件契约**：哪些工件由 loop 产出、哪些必须由 `changes/<id>/tasks.md` 追踪，避免 **任务状态双记**。
 
 证据入口：[community-bmalph-bmad-ralph-hybrid.md](../../deepdive/reference/community-bmalph-bmad-ralph-hybrid.md)、[research-redreamality-sdd-framework-comparison.md](../../deepdive/reference/research-redreamality-sdd-framework-comparison.md)。
 
 ---
 
-## 四点五、第三方桥：`openspec-flow`（实验指针）
+## § 5 第三方桥：`openspec-flow`（实验指针）
 
 [scottwilkos/openspec-flow](https://github.com/scottwilkos/openspec-flow) 自称将 **OpenSpec proposal/tasks** 接到 **Claude-Flow** 多代理执行（work brief、并行 batch、YAML flow、MCP）。仓库 **极早期**，采纳前需 **代码审查 + 维护预期**。摘录与风险：[tool-openspec-flow-claude-flow-bridge.md](../reference/tool-openspec-flow-claude-flow-bridge.md)。
 
@@ -80,7 +80,7 @@ BMAD **Established Projects FAQ**（一手文档）结论：
 
 ---
 
-## 五、MVP → 增强 → 重型
+## § 6 MVP → 增强 → 重型
 
 - **MVP**：仅 OpenSpec + 手写 `project.md` 风险段。  
 - **增强**：BMAD 单点考古；轻量宪章进 AGENTS.md。  
@@ -88,7 +88,7 @@ BMAD **Established Projects FAQ**（一手文档）结论：
 
 ---
 
-## 参考索引
+## § 7 参考索引
 
 - [tool-bmad-established-projects-faq.md](../reference/tool-bmad-established-projects-faq.md)  
 - [enterprise-github-spec-kit-constitution-and-phases.md](../reference/enterprise-github-spec-kit-constitution-and-phases.md)  

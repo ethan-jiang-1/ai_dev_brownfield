@@ -6,7 +6,7 @@
 
 ---
 
-## 零、Agent Skills 开放标准（生态背书）
+## § 1 Agent Skills 开放标准（生态背书）
 
 **agentskills.io** 将 Skill 定义为 **可移植、可版本化** 的指令/脚本/资源包；标准 **源于 Anthropic** 并作为 **开放格式** 推广（站点自述）。与 Claude Code **同一套 SKILL.md 思路**，且强调 **可重复工作流** 与 **跨产品互操作**。
 
@@ -16,7 +16,7 @@
 
 ---
 
-## 零点五、OpenSpec v1.0：OPSX 与「官方生成的 Skills」
+## § 2 OpenSpec v1.0：OPSX 与「官方生成的 Skills」
 
 **事实源**：[tool-openspec-github-release-v1-opsx.md](../reference/tool-openspec-github-release-v1-opsx.md)。
 
@@ -29,7 +29,7 @@
 
 ---
 
-## 一、AGENTS.md / 项目规则：与 OpenSpec 分工
+## § 3 AGENTS.md / 项目规则：与 OpenSpec 分工
 
 Addy Osmani 一线结论（分层、气味、自动生成反效果）见 [kol-osmani-spec-before-code-agents-md.md](../../deepdive/reference/kol-osmani-spec-before-code-agents-md.md)。
 
@@ -43,7 +43,7 @@ Addy Osmani 一线结论（分层、气味、自动生成反效果）见 [kol-os
 
 ---
 
-## 二、OWASP Secure Agent Playbook
+## § 4 OWASP Secure Agent Playbook
 
 **仓库**：https://github.com/OWASP/secure-agent-playbook（OWASP Foundation，**持续更新**）。定位摘录：*not a framework or library—a collection of documented security procedures that any AI agent can execute*。
 
@@ -53,7 +53,7 @@ Addy Osmani 一线结论（分层、气味、自动生成反效果）见 [kol-os
 
 ---
 
-## 三、OpenSpec 阶段 × Skill 类型（白名单框架）
+## § 5 OpenSpec 阶段 × Skill 类型（白名单框架）
 
 下表为 **团队可裁剪** 的默认；**目标**是防止「孤儿 skill」（与当前 `changes/<id>/` 无绑定）与 **find-everything** 类技能在 **proposal 未定** 时放大幻觉。
 
@@ -69,7 +69,7 @@ Addy Osmani 一线结论（分层、气味、自动生成反效果）见 [kol-os
 
 ---
 
-## 四、Superpowers × OpenSpec（治理摘要）
+## § 6 Superpowers × OpenSpec（治理摘要）
 
 - **互补叙事**：可追溯 vs 执行质量（[kol-bswen-openspec-vs-superpowers.md](../reference/kol-bswen-openspec-vs-superpowers.md)）。  
 - **官方态度**：无联用承诺；#780 / #831 见 [community-openspec-superpowers-integration-issues.md](../reference/community-openspec-superpowers-integration-issues.md)。  
@@ -78,13 +78,13 @@ Addy Osmani 一线结论（分层、气味、自动生成反效果）见 [kol-os
 
 ---
 
-## 五、Skills 目录优先级与 monorepo（执行时要真配）
+## § 7 Skills 目录优先级与 monorepo（执行时要真配）
 
 Anthropic 文档：**同名 skill 企业 > 个人 > 项目**；**子目录 `.claude/skills/` 自动发现**。团队应写成表格：**哪类 skill 只允许 project 级**（避免个人技能污染合规仓）。
 
 ---
 
-## 六、MVP → 增强 → 重型
+## § 8 MVP → 增强 → 重型
 
 - **MVP**：AGENTS.md 短约束 + 上表 **禁止行** 遵守 + OpenSpec 官方 slash/skills 仅启用变更链相关。  
 - **增强**：OWASP 映射到 CI；project 级 `SKILL.md` 绑定 `change id` 模板。  
@@ -92,13 +92,13 @@ Anthropic 文档：**同名 skill 企业 > 个人 > 项目**；**子目录 `.cla
 
 ---
 
-## 六点五、Onboarding 提示词模板（可与 OPSX 并存）
+## § 9 Onboarding 提示词模板（可与 OPSX 并存）
 
-社区长文给出了可与 Claude Code 联用的 **英文提示语**（读 `project.md`、按 `changes/[id]/` 脚手架、强调三阶段），见 [community-vibesparking-openspec-claude-code-workflow.md](../reference/community-vibesparking-openspec-claude-code-workflow.md)。**落地时**：把其中 **旧 slash / `openspec apply`** 替换为贵团队当前采用的 **`/opsx:*` + CLI** 组合（见 §零点五）。
+社区长文给出了可与 Claude Code 联用的 **英文提示语**（读 `project.md`、按 `changes/[id]/` 脚手架、强调三阶段），见 [community-vibesparking-openspec-claude-code-workflow.md](../reference/community-vibesparking-openspec-claude-code-workflow.md)。**落地时**：把其中 **旧 slash / `openspec apply`** 替换为贵团队当前采用的 **`/opsx:*` + CLI** 组合（见 § 2）。
 
 ---
 
-## 参考索引
+## § 10 参考索引
 
 - [standard-agentskills-io-open-format.md](../reference/standard-agentskills-io-open-format.md)  
 - [tool-openspec-github-release-v1-opsx.md](../reference/tool-openspec-github-release-v1-opsx.md)  
