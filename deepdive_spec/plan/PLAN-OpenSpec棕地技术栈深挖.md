@@ -7,6 +7,78 @@
 
 ---
 
+## 信息源优先级（OpenSpec 主线 + 协同栈）
+
+本节对齐 [deepdive/plan/PLAN-SDD棕地深挖.md](../../deepdive/plan/PLAN-SDD棕地深挖.md) 的写法，但**向 OpenSpec 及与其易配合的工具链倾斜**。执行深挖时：先覆盖 **OpenSpec 一手源（官方 / YC / Issue）**，再按层补 **Harness / 验证 / 规划上游 / Agent 契约** 的 KOL 与实证；**经典软件工程权威**仍作为棕地语义底座（与 `00-deepdive` 一致）。已有归档见 [deepdive/reference/](../../deepdive/reference/)，本阶段新增建议文件名前缀 `openspec-stack-` 或 `companion-`。
+
+### 一线 KOL / 技术大佬（OpenSpec 核心 + 经典底座 + 新兴传播）
+
+**OpenSpec / Fission 核心（优先跟踪）**
+
+- **Tabish Bidiwale** — OpenSpec 创建者；**YC W26**（OpenSpec 以独立公司身份入批）；公开叙事强调「代码生成便宜、**正确性昂贵**」「**underspecification** 是 AI 交付偏离的根因」；此前 Q-CTRL 等平台工程背景。一手源：LinkedIn 官宣、[Y Combinator 公司页](https://www.ycombinator.com/companies/openspec)、[Launch YC: OpenSpec](https://www.ycombinator.com/launches/Pdc-openspec-the-spec-framework-for-coding-agents)。
+- **Fission AI / OpenSpec 核心贡献者（GitHub）** — 产品迭代与棕地相关能力以 **Issue / Discussion / PR** 为准（如 `opsx:discover`、schema、验证器与 Markdown 结构讨论）；执行时应对照 **具体 Issue 编号** 写进 reference，而非二次摘要误传。
+
+**经典权威（棕地语义与测试底座；与 OpenSpec「变更级覆盖」论证强相关）**
+
+- **Michael Feathers** — *Working Effectively with Legacy Code*；**先覆盖变更邻域再扩测试** 被 intent-driven 等文明确类比为 OpenSpec **增量 spec 覆盖**策略。
+- **Martin Fowler** — **Harness Engineering**（Agent = Model + Harness）、**Strangler Fig**、演进式架构；2026 片段强调 **spec 需与可执行测试对齐** 否则易漂移（与 OpenSpec 的 `specs/` 长期治理同题）。SDD 工具评述见 [Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html)（**OpenSpec 常与 Kiro/spec-kit/Tessl 对照阅读**）。
+- **Kent Beck**、**Ward Cunningham** — TDD/技术债隐喻；用于解释「为何不能一次性生成全库可信 spec」的管理与叙事层。
+
+**AI 编码与规范实践（与 OpenSpec 工作流高度可组合）**
+
+- **Addy Osmani** — **Spec-before-Code**、**AGENTS.md** 实证（自动生成反效果、分层与「气味清单」）；与 OpenSpec 的 **proposal/design/tasks** 链互补。
+- **Geoffrey Huntley** — **Ralph / loop**；HN 与社区常见叙事为 **OpenSpec 管规划与校验、loop 管执行**；与 **bmalph**、**篇 04** 组合打法交叉验证。
+- **Steve Yegge** — 多代理维护与 **Vibe Maintainer**；用于讨论「OpenSpec 归档 + 高并发 PR」下的治理与品味边界（非替代 OpenSpec）。
+
+**生态「地图与对照」型 KOL（选型与组合）**
+
+- **Vishal Mysore** — 30+ **agentic / SDD 框架地图**与多文对照 **Spec Kit / OpenSpec / BMAD**，适合 **篇 07 总图** 的引用锚点。
+- **Birgitta Böckeler**（与 Fowler 文合作）— **Kiro、spec-kit、Tessl** 实测评述；用于定位 OpenSpec 在「轻量增量 vs 重门控」光谱上的位置。
+
+**新兴一线传播者（偏 OpenSpec 实操；执行深挖时择优入库 reference）**
+
+下列作者**以 OpenSpec 为题**发表过较长实操或架构说明（质量参差，需逐篇用原文摘录入库，避免转载失真）：
+
+- **intent-driven.dev** — OpenSpec **1.0**、**brownfield 增量路径**、Custom Schemas、**Linear MCP + OpenSpec** 工作流；URL 例：[OpenSpec 1.0 Release](https://intent-driven.dev/blog/2026/01/26/openspec-1-0-release/)、[knowledge/openspec](https://intent-driven.dev/knowledge/openspec/)。
+- **redreamality** — [OpenSpec Deep Dive](https://redreamality.com/garden/notes/openspec-guide)（架构与实践长文，已进入既有 reference）。
+- **recca0120** — [OpenSpec: Make AI Coding Assistants Follow a Spec](https://recca0120.github.io/en/2026/03/08/openspec-sdd/)（工作流与目录结构说明）。
+- **BSWEN** — [OpenSpec workflow](https://docs.bswen.com/blog/2026-03-27-openspec-workflow)（分步与工件说明）。
+- **Medium / DEV** — 如 Rajan Raj（OpenSpec + Claude Code）、Indrani Kommareddy（spec 与 AI 注意力）、Abhinav Dobhal 等「Stop vibe coding, OpenSpec」类文章；**仅收录有具体仓库或命令级步骤的篇目**。
+
+**其他值得追踪**（与协同栈强相关、非 OpenSpec 专属）：**Brian Madison（BMad）**、**Tanveer Gill（Traycer）**、**Rob Mee（Mechanical Orchard）**、**Charity Majors**、**Gergely Orosz** — 用途见篇 02–04、篇 07。
+
+### 标杆企业与组织实践
+
+- **Y Combinator** — OpenSpec **W26 批次**公司；Launch 文案与 **jobs** 页反映产品与集成叙事（20+ AI 工具、**brownfield** 可渐进接入）。URL：[ycombinator.com/companies/openspec](https://www.ycombinator.com/companies/openspec)。
+- **Fission AI + GitHub `Fission-AI/OpenSpec`** — **事实标准源**：README、`openspec` CLI、**Discussions**、**Issues**（棕地冷启动、archive 冲突、schema、CI）；**starts 规模**以仓库实时为准（计划文中不写死数字以免过期）。
+- **Augment Code** — [Spec-Driven Development for Brownfield Codebases](https://www.augmentcode.com/guides/spec-driven-development-brownfield-codebases) — **「变更级规范、非全系统规范」** 与 OpenSpec 哲学一致，可作为**非官方但强对齐**的行业背书。
+- **GitHub（Spec Kit）**、**AWS（Kiro）**、**Google（Antigravity 等）** — **对照组**与 HN 讨论中的「重门控 / 闭源 / 生态锁」对比，用于回答「为何选 OpenSpec」而非替代 OpenSpec 文档。
+- **Thoughtworks** — SDD unpacking、**AI-first delivery**；用于 **管理叙事** 与「规范 + 护栏 + 人」三角，与 OpenSpec **同仓** 实践衔接（篇 02、篇 05）。
+
+### 学术 / 预印本与行业报告
+
+- **arXiv:2602.00180** — *Spec-Driven Development: From Code to Contract in the Age of AI Coding Assistants*（SDD 分层：spec-first / anchored / as-source；用于术语对齐，**非 OpenSpec 专属**）。
+- **arXiv:2603.25697** — *The Kitchen Loop*（规范面 + 高频合成用户 + 门禁；**思想对照**「归档后如何防漂移」）。
+- **arXiv:2603.08806** — *TDAD*（行为规约 → 可执行测试；与 Fowler「spec 要有测试安全网」、篇 03 **Scenario↔断言** 对齐）。
+- **Constitutional / security-oriented SDD 论文**（如既有 `paper-constitutional-sdd-security.md`）— 用于 **篇 04/05** 合规与 **Skills** 设计，**引用时说明与 OpenSpec 目录结构的映射成本**。
+- **METR、SWE-CI、SlopCodeBench** 类实证 — 用于 **篇 02/03**「仅规划不够、验证与回归率」的数据锚点（见既有 `deepdive/reference`）。
+
+### 社区实战（优先：棕地 + OpenSpec 关键词）
+
+- **Hacker News** — 例：[item?id=47418296](https://news.ycombinator.com/item?id=47418296)（OpenSpec 可调优、与 Ralph / orchestration 组合）；检索组合词 `OpenSpec`、`spec delta`、`opsx`。
+- **GitHub Issues / Discussions（Fission-AI/OpenSpec）** — **最高优先级社区源**；冷启动、**#666**、archive、bulk、MCP 相关线程应 **逐条进 reference**。
+- **Reddit** — `r/ClaudeCode`、`r/cursor`、`r/vibecoding`、`r/ExperiencedDevs`；筛选标题含 **OpenSpec**、**spec driven**、**brownfield** 的帖；**删除帖或纯情绪帖不引用**。
+- **DEV.to / Medium** — 实操文多，需 **交叉验证** 是否与当前 CLI 命令一致（OpenSpec 迭代快）。
+
+### 研究方法（继承并强调 OpenSpec）
+
+1. **深度 Web 搜索**：`OpenSpec` + `brownfield | legacy | opsx | archive | delta | MCP | worktree`；协同层再加 `harness | characterization test | drift | AGENTS.md`。
+2. **KOL / 标杆追踪**：**Tabish Bidiwale / YC / Fission 仓库** 每周 changelog；Fowler/Osmani/Feathers 与 **intent-driven、redreamality** 等 **OpenSpec 专题作者** 并列检索。
+3. **原文入库**：凡写入深挖正文的重要段落，**对应一篇 `deepdive/reference/openspec-stack-*.md` 或 `deepdive/reference/companion-*.md`**（沿用首轮摘录规范）。
+4. **交叉参照**：必选 `deepdive/digested_spec_deepdive/03-*.md`、`00-*.md`、`07-*.md` 与既有 `tool-openspec-*.md`、`blog-intentdriven-*.md` 等，**避免与已完成证据矛盾**。
+
+---
+
 ## 一、与既有产出的关系
 
 | 资产 | 路径 | 本计划如何使用 |
