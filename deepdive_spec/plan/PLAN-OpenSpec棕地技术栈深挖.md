@@ -285,6 +285,8 @@ deepdive_spec/
 - 命名：`{类型}-{机构或作者}-{主题}.md`，类型含 `tool` / `kol` / `enterprise` / `community` / `paper`  
 - 每个文件必填：**原始 URL**、作者/机构、日期、**原文摘录**、**与 OpenSpec 协同的一句话说明**
 
+**持续归档机制（执行中强制）**：在深挖、检索、对照官方与 Issue 的过程中，一旦遇到 **solid grounding**（可复查的一手链接、可引用的原文段落、可核验的 Issue/PR 号、可复现的命令或目录约定等），**须先（或同步）** 落入 **`deepdive_spec/reference/`** 独立文件，再在 `digested_openspec_stack/*.md` 中**只写论断并链到该文件**。**禁止**让扎实材料仅停留在正文段落里而不入库——否则后续无法审计、也难与 `deepdive/reference/` 互链。
+
 **本阶段已入库文件一览（`deepdive_spec/reference/`）**：
 
 | 文件 | 主题 |
@@ -333,6 +335,7 @@ deepdive_spec/
 
 ## 七、执行约定与质量门禁
 
+0. **Grounding 先入 reference**：与 §四「持续归档机制」同义——挖掘中每出现一条**够硬**的依据，**默认动作**是新建或增补 `deepdive_spec/reference/*.md`，正文仅作综合与链接；**表格「已入库一览」随执行进度更新**（新文件追加行）。  
 1. **证据**：重要结论须 **指向** `deepdive_spec/reference/` 或 `deepdive/reference/` 中具体文件；无链接则标为「待补 reference」**不得**写成定论。  
 2. **与基线关系**：涉及 OpenSpec 流程细节时 **以** `deepdive/digested_spec_deepdive/03-*.md` **为事实基线**，本阶段只写 **协同层增量**；冲突时 **以官方仓库 / Issue 为准** 并更新 reference。  
 3. **MVP 标注**：每层协同能力在正文中保留 **MVP → 增强 → 重型** 三档（继承 §二 原则 4）。  
