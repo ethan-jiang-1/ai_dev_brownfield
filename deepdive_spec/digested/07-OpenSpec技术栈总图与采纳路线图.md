@@ -62,6 +62,9 @@ flowchart TB
 | 验证 | `/opsx:verify` | [tool-openspec-github-release-v0.20-verify.md](../reference/tool-openspec-github-release-v0.20-verify.md) |
 | 归档纪律 | CLI `openspec archive` vs 技能 #863 | [community-github-openspec-issue-863-archive-cli-vs-skill.md](../reference/community-github-openspec-issue-863-archive-cli-vs-skill.md) |
 | 实验编排 | openspec-flow | [tool-openspec-flow-claude-flow-bridge.md](../reference/tool-openspec-flow-claude-flow-bridge.md) |
+| 工单×规范 | Linear MCP + OpenSpec（What/How） | [kol-intent-driven-linear-mcp-openspec-workflow.md](../reference/kol-intent-driven-linear-mcp-openspec-workflow.md) |
+| 宪章/重型 SDD | GitHub spec-kit（借 constitution） | [enterprise-github-spec-kit-constitution-and-phases.md](../reference/enterprise-github-spec-kit-constitution-and-phases.md) |
+| 读库考古 | BMAD document-project / Quick Flow | [tool-bmad-established-projects-faq.md](../reference/tool-bmad-established-projects-faq.md) |
 
 ---
 
