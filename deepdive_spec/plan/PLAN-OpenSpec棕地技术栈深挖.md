@@ -241,7 +241,7 @@ deepdive_spec/
 - Fission/OpenSpec 官方 **skills / slash commands** 与团队自定义 skills 的版本治理？  
 - **Superpowers skills** 与 OpenSpec `openspec init` 安装的 skills **目录与调用优先级**如何约定？**并用时**如何避免重复 planning skill（见 #780 讨论）？
 
-**优先信息源**：OpenSpec 官方 skills 文档、OWASP 材料、Osmani 博文、`kol-osmani-spec-before-code-agents-md.md`、`community-owasp-secure-agent-playbook.md`、**`deepdive_spec/reference/tool-obra-superpowers-quality-skill-framework.md`**、**`community-openspec-superpowers-integration-issues.md`**。
+**优先信息源**：OpenSpec 官方 skills 文档、OWASP 材料、Osmani 博文、`kol-osmani-spec-before-code-agents-md.md`、`community-owasp-secure-agent-playbook.md`、**`deepdive_spec/reference/tool-obra-superpowers-quality-skill-framework.md`**、**`community-openspec-superpowers-integration-issues.md`**、**`community-csdn-superpowers-openspec-dual-track.md`**（#780 链路上的中文「双语者」叙事）。
 
 ---
 
@@ -287,6 +287,10 @@ deepdive_spec/
 | `tool-spec-gen-openspec-legacy-rebuild.md` | spec-gen → OpenSpec 格式 + MCP + drift |
 | `tool-specfact-code2spec-brownfield.md` | SpecFact 棕地 / code2spec 谱系 |
 | `tool-unwind-legacy-skills-cliftonc.md` | unwind 遗留分析与文档化 skills |
+| `community-juejin-triple-speckit-openspec-superpowers.md` | 掘金：三剑客对比、棕地 OpenSpec+Superpowers、Claude rules 模板 |
+| `community-vocus-openspec-superpowers-five-phase-cli.md` | Vocus：五阶段终端工作流（brainstorm→opsx→worktree→TDD→archive） |
+| `community-jiangway-openspec-custom-schema-superpowers.md` | JiangWay：`sdd-plus-superpowers` 自定义 schema 分支指针 |
+| `community-csdn-superpowers-openspec-dual-track.md` | CSDN：个体效率 vs 团队一致性、「双语者」与棕地主场叙事 |
 
 ---
 
@@ -312,10 +316,6 @@ deepdive_spec/
 
 ---
 
-## 七、与「Open SPA」的说明
-
-你在需求中提到的 **「open 和 open SPA」**：若指 **OpenSpec 与某前端/应用栈（如 SPA）** 的协同，可在 **篇 01（上下文切片）** 或 **篇 02（CI）** 增加一节「前后端分仓 / 单体中的前端岛」——执行阶段请明确产品形态（单仓、monorepo、分仓）后补研；本计划暂将「SPA」理解为 **与 OpenSpec 并行的工程面（构建、测试、契约）**，不预设具体框架以免无证据泛化。
-
----
-
 *本计划由上一轮 `PLAN-SDD棕地深挖.md` 的方法论延伸而来，主线收窄为 **OpenSpec + 可协同技术栈**，服务于棕地持续迭代与可审计增量。*
+
+**附注**：原稿「§七、Open SPA」为**语音识别口误**，与真实需求无关，**整节已删除**，执行深挖时**不必**纳入。
