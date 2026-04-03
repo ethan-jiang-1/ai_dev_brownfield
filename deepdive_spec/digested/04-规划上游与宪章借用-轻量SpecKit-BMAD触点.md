@@ -46,6 +46,14 @@ Fowler 对 Kiro / spec-kit / Tessl 的评述用于 **光谱定位**（重门控 
 
 ---
 
+## 四点五、第三方桥：`openspec-flow`（实验指针）
+
+[scottwilkos/openspec-flow](https://github.com/scottwilkos/openspec-flow) 自称将 **OpenSpec proposal/tasks** 接到 **Claude-Flow** 多代理执行（work brief、并行 batch、YAML flow、MCP）。仓库 **极早期**，采纳前需 **代码审查 + 维护预期**。摘录与风险：[tool-openspec-flow-claude-flow-bridge.md](../reference/tool-openspec-flow-claude-flow-bridge.md)。
+
+**若试点**：把该桥 **限定在 `apply` 阶段**；**propose/archive** 仍回 OpenSpec 官方 CLI/技能，并遵守 [community-github-openspec-issue-863-archive-cli-vs-skill.md](../reference/community-github-openspec-issue-863-archive-cli-vs-skill.md) 的 CLI 归档纪律。
+
+---
+
 ## 五、MVP → 增强 → 重型
 
 - **MVP**：仅 OpenSpec + 手写 `project.md` 风险段。  
@@ -56,6 +64,7 @@ Fowler 对 Kiro / spec-kit / Tessl 的评述用于 **光谱定位**（重门控 
 
 ## 参考索引
 
+- [tool-openspec-flow-claude-flow-bridge.md](../reference/tool-openspec-flow-claude-flow-bridge.md)  
 - [07-deepdive-选型决策与路线图](../../deepdive/digested_spec_deepdive/07-deepdive-选型决策与路线图.md)  
 - [04-deepdive-BMAD屎山编排实战](../../deepdive/digested_spec_deepdive/04-deepdive-BMAD屎山编排实战.md)  
 - [kol-fowler-sdd-3-tools.md](../../deepdive/reference/kol-fowler-sdd-3-tools.md)  

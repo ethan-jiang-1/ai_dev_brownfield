@@ -32,6 +32,14 @@
 
 ---
 
+## 三点五、归档务必对齐 CLI（Issue #863）
+
+在 Git 流程中明确写进 **「可合并」定义**：**归档 = 已执行 `openspec archive …`（或组织封装脚本）**，而不仅仅是「代理说 archive 完成」。原因：自动生成的 archive 技能可能 **手工 mv** 而 **不调用** `openspec archive`，与官方 CLI 叙事分叉——见 [community-github-openspec-issue-863-archive-cli-vs-skill.md](../reference/community-github-openspec-issue-863-archive-cli-vs-skill.md)。
+
+**PR 检查建议**：若 `openspec/specs/` 的合并方式与 `openspec archive` 的已知行为不一致（例如缺少预期的合并结构），要求作者贴 **CLI 输出**或说明为何走人工路径。
+
+---
+
 ## 四、合并语义与验证器坑（提醒清单）
 
 - **#678**：delta 里「变更导向」句子合并进主 spec 后需 **改写为现状描述**；CLI 路径可能 **不自动洗稿**。  
@@ -56,6 +64,7 @@
 
 ## 参考索引
 
+- [community-github-openspec-issue-863-archive-cli-vs-skill.md](../reference/community-github-openspec-issue-863-archive-cli-vs-skill.md)  
 - [03-deepdive-OpenSpec混沌库实战](../../deepdive/digested_spec_deepdive/03-deepdive-OpenSpec混沌库实战.md)  
 - [blog-openspec-git-worktrees-parallel.md](../../deepdive/reference/blog-openspec-git-worktrees-parallel.md)  
 - [community-openspec-bulk-archive-conflict-resolution.md](../../deepdive/reference/community-openspec-bulk-archive-conflict-resolution.md)  

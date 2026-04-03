@@ -20,11 +20,42 @@ OpenSpec 的 proposal/design/tasks **不是** Harness 替代品：它们是 **�
 | 阶段 | 计算型（Computational） | 推理型（Inferential，可选） |
 |------|-------------------------|-----------------------------|
 | **Propose 前 / explore 后** | 目录约定检查、`openspec` 结构存在性；可选：静态「禁止改文件」列表 | 对 explore 摘要做 **一致性抽查**（抽样对读源码） |
-| **PR：changes/** | `openspec validate <change>`（若项目采用）；Markdown/Schema 校验 | LLM 审查 **delta 语言是否为「变更导向」**（见 03 §2.4 #678） |
+| **PR：changes/** | `openspec validate <change>`（若项目采用）；Markdown/Schema 校验；可选 **MCP 等价**：`validate_change`（见下） | LLM 审查 **delta 语言是否为「变更导向」**（见 03 §2.4 #678） |
 | **PR：代码** | lint、type、unit；**变更邻域**最小测试集 | 安全/架构类二次审查 |
-| **Merge 后 / Archive 后** | 全量或分层测试；可选 **spec↔code drift** 工具（见 [tool-drift-detection-ci-landscape.md](../../deepdive/reference/tool-drift-detection-ci-landscape.md)） | 周期性 **归档规格「去变更语气」」**人工走查 |
+| **Apply 后 / PR 尾** | **`/opsx:verify`**（产品能力，见 [tool-openspec-github-release-v0.20-verify.md](../reference/tool-openspec-github-release-v0.20-verify.md)）— 抓 **计划 vs 实现** 漂移 | 与 Scenario 级测试互补，**不替代**测试 |
+| **Merge 后 / Archive 后** | 全量或分层测试；可选 **spec↔code drift** 工具（见 [tool-drift-detection-ci-landscape.md](../../deepdive/reference/tool-drift-detection-ci-landscape.md)） | 周期性 **归档规格「去变更语气」**人工走查 |
 
 **要点**：存在 **两条 archive/sync 路径**（Agent 驱动 vs CLI 程序化）时，CLI 路径 **不会**自动做「delta → 主 spec」的语气重写——团队须在 CI 或 checklist 中 **显式覆盖**（03 §2.4）。
+
+---
+
+## 二点五、CI 里可落地的三种「OpenSpec 钩子」
+
+以下与语言栈无关，按团队选用 **装一条是一条**：
+
+**A. CLI 校验 change（headless）**  
+
+在 PR job 中（示意）：
+
+```bash
+# 发现本 PR 涉及的 change 名（可由约定、label 或 git diff 解析 openspec/changes/）
+openspec validate "<change-name>" || exit 1
+```
+
+具体子命令以当前 `openspec --help` 为准；原则：**与 AI 是否参与无关**，CI 必须能跑。
+
+**B. `openspec-mcp` 的 `validate_change`**  
+
+适合已在内部跑 MCP 测试 harness 的团队；字段级说明见 [tool-openspec-mcp-pypi.md](../reference/tool-openspec-mcp-pypi.md)。与 A **二选一或双跑**（注意维护成本）。
+
+**C. 归档只用 CLI（应对 #863）**  
+
+OpenSpec **Issue #863**（截至成稿仍 Open）：自动生成的 **`/opsx:archive` 技能可能不调用 `openspec archive`，而用手工 `mv`**，与文档中 CLI canonical 叙事 **不一致**。团队级 **强约束**：
+
+- **合并进 main 的归档操作**：由人或在 CI 中执行 `openspec archive <change> --yes`（或贵司封装的同名脚本）。  
+- 代理可整理前置工件，但 **不得以「技能跑完」代替 CLI 归档**，直至上游模板修复。  
+
+摘录与对策：[community-github-openspec-issue-863-archive-cli-vs-skill.md](../reference/community-github-openspec-issue-863-archive-cli-vs-skill.md)。
 
 ---
 
@@ -52,6 +83,9 @@ OpenSpec 的 proposal/design/tasks **不是** Harness 替代品：它们是 **�
 
 ## 参考索引
 
+- [tool-openspec-mcp-pypi.md](../reference/tool-openspec-mcp-pypi.md)  
+- [tool-openspec-github-release-v0.20-verify.md](../reference/tool-openspec-github-release-v0.20-verify.md)  
+- [community-github-openspec-issue-863-archive-cli-vs-skill.md](../reference/community-github-openspec-issue-863-archive-cli-vs-skill.md)  
 - [kol-fowler-harness-engineering.md](../../deepdive/reference/kol-fowler-harness-engineering.md)  
 - [03-deepdive-OpenSpec混沌库实战](../../deepdive/digested_spec_deepdive/03-deepdive-OpenSpec混沌库实战.md)（§2.4 archive 语言、§3.3 PR）  
 - [tool-drift-detection-ci-landscape.md](../../deepdive/reference/tool-drift-detection-ci-landscape.md)  

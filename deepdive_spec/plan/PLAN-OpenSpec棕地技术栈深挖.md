@@ -1,6 +1,6 @@
 # OpenSpec 棕地落地：技术栈协同深挖计划
 
-> **状态**：**执行中** — 固化 **2026-04-03**；**正文产出** `deepdive_spec/digested/`（2026-04-03 首轮成稿）；执行默认见 **§六**。  
+> **状态**：**执行中** — 固化 **2026-04-03**；**正文产出** `deepdive_spec/digested/`（首轮 2026-04-03；**同日第二轮加厚**：openspec-mcp、OPSX v1、#863/#770、verify、openspec-flow）；执行默认见 **§六**。  
 > **主线**：你已选定 **OpenSpec** 作为棕地 SDD 的核心（依据 `deepdive/digested_spec_deepdive/07-deepdive-选型决策与路线图.md` 中八维矩阵与「日常迭代 → OpenSpec」的映射，以及对变更隔离理念的熟悉）。  
 > **扩展锚点**：在 `deepdive/digested_spec_deepdive/03-deepdive-OpenSpec混沌库实战.md` 基础上，向外辐射**与 OpenSpec 易配合**的框架、工程能力与 Agent Skills——仍统一锚定在 `00-deepdive-棕地工程溯源与屎山现实.md` 的棕地命题（隐式耦合、无测试、机构记忆丧失、AI 绿地偏差等）。  
 > **方法**：与上一轮 SDD 棕地深挖一致——**深度 Web 检索 + 一手链接归档 + 本地 `reference/` 可复查**，深挖文中论断须能指回 reference 文件。  
@@ -303,6 +303,13 @@ deepdive_spec/
 | `community-csdn-superpowers-openspec-dual-track.md` | CSDN：个体效率 vs 团队一致性、「双语者」与棕地主场叙事 |
 | `tool-anthropic-claude-code-skills-overview.md` | Anthropic 官方：Claude Code Skills、`SKILL.md`、发现层级、与 agentskills.io 标准 |
 | `enterprise-augment-sdd-brownfield-change-level.md` | Augment：棕地 SDD 变更级规范、失败模式与五步工作流（行业背书，非 OpenSpec 专属） |
+| `tool-openspec-mcp-pypi.md` | PyPI `openspec-mcp`：MCP tools 表、Cursor 配置、`OPENSPEC_*` 环境变量 |
+| `tool-openspec-github-release-v1-opsx.md` | OpenSpec v1.0.0 OPSX：命令表、breaking、skills 目录策略 |
+| `tool-openspec-github-release-v0.20-verify.md` | v0.20.0：`/opsx:verify` 引入说明 |
+| `community-github-openspec-issue-863-archive-cli-vs-skill.md` | #863：archive 技能 vs `openspec archive` CLI 分叉 |
+| `community-github-openspec-issue-770-schema-in-skills.md` | #770：propose 技能缺 schema 选择、CLI 变通 |
+| `tool-openspec-flow-claude-flow-bridge.md` | openspec-flow：OpenSpec×Claude-Flow 桥（早期实验指针） |
+| `community-vibesparking-openspec-claude-code-workflow.md` | Vibe Sparking：OpenSpec+Claude Code 实操与 CLI 备忘（pre-v1 需校准 OPSX） |
 
 ---
 

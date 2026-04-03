@@ -15,11 +15,13 @@ flowchart TB
   end
   subgraph ctx [01 上下文与切片]
     repomix[Repomix MCP]
+    osmcp[openspec-mcp]
     semmap[语义图可选]
     legacy2spec[spec-gen unwind SpecFact]
   end
   subgraph harness [02 Harness CI]
     comp[计算型闸门]
+    verify[opsx verify CLI validate]
     inf[推理型审查可选]
   end
   subgraph verify [03 验证锚定]
@@ -49,6 +51,17 @@ flowchart TB
 ```
 
 **读图顺序**：外环 **输入真相与约束**（上下文、上游宪章、Agent 契约）→ 枢纽 **意图与规范增量** → **Git 协作** → **Harness** → **验证** 闭环。
+
+### 配套工具速查（落地）
+
+| 层 | 工具 / 能力 | 证据 |
+|----|-------------|------|
+| 上下文 | **openspec-mcp**（`uvx openspec-mcp`） | [tool-openspec-mcp-pypi.md](../reference/tool-openspec-mcp-pypi.md) |
+| 上下文 | Repomix 切片 | [tool-repomix-mcp-legacy-slicing.md](../../deepdive/reference/tool-repomix-mcp-legacy-slicing.md) |
+| 命令面 | OPSX `/opsx:*`（v1.0） | [tool-openspec-github-release-v1-opsx.md](../reference/tool-openspec-github-release-v1-opsx.md) |
+| 验证 | `/opsx:verify` | [tool-openspec-github-release-v0.20-verify.md](../reference/tool-openspec-github-release-v0.20-verify.md) |
+| 归档纪律 | CLI `openspec archive` vs 技能 #863 | [community-github-openspec-issue-863-archive-cli-vs-skill.md](../reference/community-github-openspec-issue-863-archive-cli-vs-skill.md) |
+| 实验编排 | openspec-flow | [tool-openspec-flow-claude-flow-bridge.md](../reference/tool-openspec-flow-claude-flow-bridge.md) |
 
 ---
 

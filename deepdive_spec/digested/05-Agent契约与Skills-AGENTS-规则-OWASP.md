@@ -5,6 +5,19 @@
 
 ---
 
+## 零点五、OpenSpec v1.0：OPSX 与「官方生成的 Skills」
+
+**事实源**：[tool-openspec-github-release-v1-opsx.md](../reference/tool-openspec-github-release-v1-opsx.md)。
+
+**对落地工程的直接含义**：
+
+1. **命令面**：以 `/opsx:*` 为主（explore / new / continue / ff / apply / **verify** / sync / archive / bulk-archive / onboard）。旧 `/openspec:proposal` 等 **已删除**——文档与内部培训材料需对齐 v1。  
+2. **技能安装位置**：OpenSpec 趋向 **各工具目录下统一 skills**（如 `.claude/skills/`），与 Anthropic 的 **项目级** `.claude/skills/` **叠加**；团队要写清 **优先级**：通常 **OpenSpec 生成的 OPSX 技能** 管变更生命周期，**通用编码技能** 管语言栈细节。  
+3. **Breaking**：v1.0 **不再自动生成** `AGENTS.md`、`project.md`、`.cursorrules` 等——若你仍要 AGENTS.md，需 **团队自建** 并与 Osmani 分层建议对齐（见下节）。  
+4. **多 schema**：`opsx:propose` 技能可能与 CLI **不等价**（缺 `--schema`），见 [community-github-openspec-issue-770-schema-in-skills.md](../reference/community-github-openspec-issue-770-schema-in-skills.md)——**runbook 写死**非默认 schema 时走 `openspec new change … --schema …`。
+
+---
+
 ## 一、AGENTS.md / 项目规则：与 OpenSpec 分工
 
 Addy Osmani 一线结论（分层、气味、自动生成反效果）见 [kol-osmani-spec-before-code-agents-md.md](../../deepdive/reference/kol-osmani-spec-before-code-agents-md.md)。
@@ -14,6 +27,8 @@ Addy Osmani 一线结论（分层、气味、自动生成反效果）见 [kol-os
 - **`openspec/`**：**做什么、验收是什么**（proposal → delta → tasks → archive）。  
 - **AGENTS.md / `.cursor/rules` 等**：**栈与仓库习惯**——何处可改、命名、测试命令、禁止路径。  
 - **不要**把大块 **变更意图** 只写在 AGENTS.md 而绕过 `changes/`——会 **失去归档链与 delta 审查面**。
+
+**v1.0 后补充**：既然 OpenSpec **不再自动生成** AGENTS.md，推荐 **显式维护** 一份短的 `AGENTS.md`（或等价规则），内容只覆盖：**栈、测试命令、禁止目录、与 `openspec/changes/<id>` 的交叉引用约定**。
 
 ---
 
@@ -62,10 +77,19 @@ Anthropic 文档：**同名 skill 企业 > 个人 > 项目**；**子目录 `.cla
 
 ---
 
+## 六点五、Onboarding 提示词模板（可与 OPSX 并存）
+
+社区长文给出了可与 Claude Code 联用的 **英文提示语**（读 `project.md`、按 `changes/[id]/` 脚手架、强调三阶段），见 [community-vibesparking-openspec-claude-code-workflow.md](../reference/community-vibesparking-openspec-claude-code-workflow.md)。**落地时**：把其中 **旧 slash / `openspec apply`** 替换为贵团队当前采用的 **`/opsx:*` + CLI** 组合（见 §零点五）。
+
+---
+
 ## 参考索引
 
+- [tool-openspec-github-release-v1-opsx.md](../reference/tool-openspec-github-release-v1-opsx.md)  
+- [community-github-openspec-issue-770-schema-in-skills.md](../reference/community-github-openspec-issue-770-schema-in-skills.md)  
 - [tool-anthropic-claude-code-skills-overview.md](../reference/tool-anthropic-claude-code-skills-overview.md)  
 - [kol-osmani-spec-before-code-agents-md.md](../../deepdive/reference/kol-osmani-spec-before-code-agents-md.md)  
 - [community-owasp-secure-agent-playbook.md](../../deepdive/reference/community-owasp-secure-agent-playbook.md)  
 - [community-openspec-superpowers-integration-issues.md](../reference/community-openspec-superpowers-integration-issues.md)  
 - [community-vocus-openspec-superpowers-five-phase-cli.md](../reference/community-vocus-openspec-superpowers-five-phase-cli.md)（社区五阶段 CLI 叙事，命令以官方为准）  
+- [community-vibesparking-openspec-claude-code-workflow.md](../reference/community-vibesparking-openspec-claude-code-workflow.md)（Claude Code 提示语与 CLI cheat sheet，**需按 v1 OPSX 校准**）  

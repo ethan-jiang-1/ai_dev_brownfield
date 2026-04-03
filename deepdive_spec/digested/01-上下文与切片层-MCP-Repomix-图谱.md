@@ -25,6 +25,31 @@
 
 ---
 
+## 二点五、OpenSpec 官方 MCP：`openspec-mcp`（与 Repomix 组合）
+
+**定位**：**Repomix** 负责「把源码按目录/压缩策略送进上下文」；**openspec-mcp** 负责「在 IDE/桌面代理里 **结构化操作 openspec 目录**」——两者叠加时，代理可以在 **同一会话** 内：列 change、读 `read_spec`、更新 `tasks` 勾选、跑 `validate_change`，再对照 Repomix 打出来的实现文件。
+
+**一手配置与工具表**见 [tool-openspec-mcp-pypi.md](../reference/tool-openspec-mcp-pypi.md)。要点：
+
+| 实践 | 做法 |
+|------|------|
+| **安装** | `uvx openspec-mcp`（零安装）或 `pip install openspec-mcp` |
+| **工作目录** | 设 `OPENSPEC_WORKING_DIR` 指向 **仓库根**（含 `openspec/`） |
+| **严格校验** | 默认 `OPENSPEC_STRICT=true`；棕地草稿期若频繁撞校验，团队需约定 **何时关 strict**（仅本地，CI 仍建议 strict） |
+| **autoApprove** | README 示例对只读工具开 autoApprove；**写操作**（`create_proposal`、`update_task_status`、`archive_change`）建议人工或策略审批 |
+| **调试** | `npx @modelcontextprotocol/inspector uvx openspec-mcp` |
+
+**与棕地切片的工作流（可复制）**：
+
+1. `list_changes` + `list_specs` → 确认当前 SoT 与进行中的 change。  
+2. Repomix **压缩全库** 或 **变更邻域** 打包 → `/opsx:explore` 或等价探索。  
+3. `read_spec` / `read_tasks` → 对齐 delta 与任务勾选。  
+4. `validate_change` → PR 前自检；与 02 篇 CI 门禁衔接。
+
+**多 schema 注意**：MCP/技能与 CLI 的 **parity 不全**——`propose` 路径可能 **带不上 `--schema`**，见 [community-github-openspec-issue-770-schema-in-skills.md](../reference/community-github-openspec-issue-770-schema-in-skills.md)；多 schema 团队 **runbook 写死**「何时必须用 CLI」。
+
+---
+
 ## 三、语义图谱 / 商业 Context 引擎（可选增强）
 
 行业叙事强调：**棕地 SDD 应先建立理解再写窄规范**（[enterprise-augment-sdd-brownfield-change-level.md](../reference/enterprise-augment-sdd-brownfield-change-level.md)）。若团队使用语义依赖图、跨仓映射类产品，建议约定：
@@ -70,6 +95,8 @@
 
 ## 参考索引
 
+- [tool-openspec-mcp-pypi.md](../reference/tool-openspec-mcp-pypi.md)  
+- [community-github-openspec-issue-770-schema-in-skills.md](../reference/community-github-openspec-issue-770-schema-in-skills.md)  
 - [03-deepdive-OpenSpec混沌库实战](../../deepdive/digested_spec_deepdive/03-deepdive-OpenSpec混沌库实战.md)（§1 冷启动、§4 Repomix）  
 - [enterprise-augment-sdd-brownfield-change-level.md](../reference/enterprise-augment-sdd-brownfield-change-level.md)  
 - [tool-spec-gen-openspec-legacy-rebuild.md](../reference/tool-spec-gen-openspec-legacy-rebuild.md)  
