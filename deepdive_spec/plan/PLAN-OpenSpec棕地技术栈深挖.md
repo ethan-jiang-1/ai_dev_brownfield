@@ -35,6 +35,10 @@
 - **Vishal Mysore** — 30+ **agentic / SDD 框架地图**与多文对照 **Spec Kit / OpenSpec / BMAD**，适合 **篇 07 总图** 的引用锚点。
 - **Birgitta Böckeler**（与 Fowler 文合作）— **Kiro、spec-kit、Tessl** 实测评述；用于定位 OpenSpec 在「轻量增量 vs 重门控」光谱上的位置。
 
+**执行质量与 Skills 生态（与 OpenSpec 常并列讨论）**
+
+- **obra / Superpowers**（[github.com/obra/superpowers](https://github.com/obra/superpowers)）— 社区描述的强项：**强制 TDD、Git worktree、子代理审查**；与 OpenSpec 的互补/重叠边界见 **BSWEN 对比文**与 **GitHub Issue #780 / #831**（均已摘录入 `deepdive_spec/reference/`）。**注意**：Superpowers 维护者明确表示对 OpenSpec **无官方集成承诺**（#831），治理上须**自划 SoT 与目录边界**。
+
 **新兴一线传播者（偏 OpenSpec 实操；执行深挖时择优入库 reference）**
 
 下列作者**以 OpenSpec 为题**发表过较长实操或架构说明（质量参差，需逐篇用原文摘录入库，避免转载失真）：
@@ -87,6 +91,7 @@
 | OpenSpec 深挖 | `deepdive/digested_spec_deepdive/03-deepdive-OpenSpec混沌库实战.md` | **基线**：冷启动、Delta、Git、Repomix/MCP、归档排障——本计划在其**外围**补全「和谁搭、怎么搭、证据在哪」 |
 | 选型收束 | `deepdive/digested_spec_deepdive/07-deepdive-选型决策与路线图.md` | 组合模式 A/B 中 OpenSpec 的定位；本计划把「组合」落成**可执行技术栈清单** |
 | 已有证据库 | `deepdive/reference/` | **继续追加**，新文件建议前缀 `openspec-stack-` 或 `companion-`，避免与首轮材料混淆 |
+| **OpenSpec 专题证据库** | `deepdive_spec/reference/` | 本阶段已入库 **Superpowers 对比与 Issue 现状**、**遗留→Spec 工具链（spec-gen / SpecFact / unwind）** 等；执行深挖时优先写此目录，并与 `deepdive/reference/` 互链 |
 | 首轮计划 | `deepdive/plan/PLAN-SDD棕地深挖.md` | 方法论继承；本文件为**第二阶段**独立计划 |
 
 **建议产出目录**（执行阶段创建）：
@@ -120,6 +125,48 @@ deepdive_spec/
 
 ---
 
+## 二点五、协同框架与「遗留 → Spec」手段（调研摘要 + 已归档 reference）
+
+本节回应：**与 OpenSpec 理念容易配合的框架 / Skills**、**legacy 如何帮着重建 spec**、以及**治理上必须直面的重叠与 SoT**。下列内容已写入 `deepdive_spec/reference/`，执行深挖时**扩写而非重复造轮子**。
+
+### A. Superpowers（obra）— 质量与执行纪律
+
+| 维度 | 要点 | 证据文件 |
+|------|------|----------|
+| 定位 | 第三方概括：**OpenSpec = 决策可追溯 / 审计链**；**Superpowers = 执行质量（TDD、worktree、多代理审查）** | [kol-bswen-openspec-vs-superpowers.md](../reference/kol-bswen-openspec-vs-superpowers.md) |
+| 项目说明 | Agentic skills 框架 + 方法论；配套 `superpowers-skills` | [tool-obra-superpowers-quality-skill-framework.md](../reference/tool-obra-superpowers-quality-skill-framework.md) |
+| **治理现状** | OpenSpec #780：**请求** Superpowers skill pack、讨论 v5 与 OpenSpec **功能收敛/哲学差异**；Superpowers #831：维护者 **不了解 OpenSpec**、建议 Discord，**无官方联用方案** | [community-openspec-superpowers-integration-issues.md](../reference/community-openspec-superpowers-integration-issues.md) |
+
+**计划在篇 02 / 篇 05 深化的研究问题**（新增）：
+
+- 团队规范层：若并用二者，**何者为主 SoT**（`openspec/specs/` vs `docs/` 下 plan）？PR 审查检查项？  
+- **自定义 schema**（如社区提出的 `sdd-plus-superpowers`）是否可复现为团队模板？维护成本？
+
+### B. 遗留系统 → 重建 / 引导 Spec（自动化与半自动化谱系）
+
+| 手段 | 与 OpenSpec 关系 | 证据文件 |
+|------|------------------|----------|
+| **spec-gen**（clay-good） | 静态分析 + LLM 生成 **OpenSpec 格式** + drift + MCP | [tool-spec-gen-openspec-legacy-rebuild.md](../reference/tool-spec-gen-openspec-legacy-rebuild.md) |
+| **SpecFact**（code2spec / brownfield 文档） | 偏「从代码抽特征/故事/契约」的商业路径；**与 openspec/ 目录对接需在执行中核对导出格式** | [tool-specfact-code2spec-brownfield.md](../reference/tool-specfact-code2spec-brownfield.md) |
+| **unwind**（cliftonc） | Claude **skills**：深度分析/文档化 legacy，供 **explore 前素材**；须约定目录不与 `openspec/` 抢 SoT | [tool-unwind-legacy-skills-cliftonc.md](../reference/tool-unwind-legacy-skills-cliftonc.md) |
+| **官方/社区路径** | 增量 spec、`opsx:discover` 提案、Issue **#690/#724/#666** | 仍以 `deepdive/digested_spec_deepdive/03-*.md` 与 `deepdive/reference/community-openspec-brownfield-cold-start-issues.md` 为基线 |
+
+**计划在篇 01 强化的研究问题**（新增）：
+
+- 三条路径的**决策树**：仅人工增量 vs spec-gen 草稿 vs SpecFact 流水线 vs unwind 技能包 —— **各自误信风险与人工签入门槛**？  
+- 生成物进入仓库的**门禁**：哪些只能进 `changes/<x>/` 或 `docs/legacy/`，哪些经校验后可 merge 进 `specs/`？
+
+### C. 治理（认真调查项）
+
+必须在深挖中产出**可执行**结论（写入篇 02 / 05 / 07）：
+
+1. **文档单一真相源（SoT）**：OpenSpec、Superpowers v5 产出、第三方逆向工具输出 —— **并行时的冲突解决规则**（RFC / CODEOWNERS / 目录约定）。  
+2. **阶段重叠**：propose/brainstorm、plan/design 在两个框架中的**去重**（参考 #780 中 maintainer 与用户的争论）。  
+3. **质量闭环**：OpenSpec 不强制 TDD 时，如何用 **Harness（篇 02）** 或 **选择性**引入 Superpowers 子流程补位，而不翻倍 Token/流程。  
+4. **证据链**：所有「推荐组合」句式须带 **Issue 号、博客原文或内部实验记录**。
+
+---
+
 ## 三、协同分层与研究问题（按深挖篇）
 
 ### 篇 01：上下文与切片层（MCP / Repomix / 图谱）
@@ -131,9 +178,11 @@ deepdive_spec/
 - Repomix、官方/社区 MCP（含 OpenSpec 文档提到的打包切片）的**边界**：什么必须进包、什么必须人工点名？  
 - **GraphRAG / 代码图谱 / 语义搜索**产品与 OpenSpec 的对接模式（只读探索 vs 写回 specs）。  
 - 与 Issue **#666**（Markdown 结构硬编码）相关的实践：discovery / 非标准输出如何**不污染**可验证的 `specs/`？  
-- 增量路径（intent-driven.dev）与自动化逆向（spec-gen）的**组合策略**：何时禁止自动升 SoT？
+- 增量路径（intent-driven.dev）与自动化逆向（spec-gen）的**组合策略**：何时禁止自动升 SoT？  
+- **spec-gen / SpecFact / unwind** 与 `openspec init` 后目录结构的**落位约定**（草稿区 vs 可归档 `specs/`）？  
+- **Superpowers** 的 plan/design 输出若与 `openspec/changes/` 并存，**如何避免两套「计划」**？
 
-**优先信息源**：Fission-AI/OpenSpec 官方文档与 Discussions、Repomix 文档、各 MCP 市场说明、Augment/Graph 类产品公开材料、已有 `tool-repomix-mcp-legacy-slicing.md`、`blog-intentdriven-openspec-brownfield-incremental.md`。
+**优先信息源**：Fission-AI/OpenSpec 官方文档与 Discussions、Repomix 文档、各 MCP 市场说明、Augment/Graph 类产品公开材料、已有 `tool-repomix-mcp-legacy-slicing.md`、`blog-intentdriven-openspec-brownfield-incremental.md`、**`deepdive_spec/reference/tool-spec-gen-openspec-legacy-rebuild.md`**、**`tool-specfact-code2spec-brownfield.md`**、**`tool-unwind-legacy-skills-cliftonc.md`**。
 
 ---
 
@@ -189,9 +238,10 @@ deepdive_spec/
 
 - Addy Osmani 的 **AGENTS.md** 研究结论在 **openspec 工作流**下的落地检查表（分层、不写可发现信息、遗留锚定陷阱）？  
 - **OWASP Secure Agent Playbook** 与 OpenSpec 任务拆分如何映射（哪些进 constitution 借用、哪些进 Skills）？  
-- Fission/OpenSpec 官方 **skills / slash commands** 与团队自定义 skills 的版本治理？
+- Fission/OpenSpec 官方 **skills / slash commands** 与团队自定义 skills 的版本治理？  
+- **Superpowers skills** 与 OpenSpec `openspec init` 安装的 skills **目录与调用优先级**如何约定？**并用时**如何避免重复 planning skill（见 #780 讨论）？
 
-**优先信息源**：OpenSpec 官方 skills 文档、OWASP 材料、Osmani 博文、`kol-osmani-spec-before-code-agents-md.md`、`community-owasp-secure-agent-playbook.md`。
+**优先信息源**：OpenSpec 官方 skills 文档、OWASP 材料、Osmani 博文、`kol-osmani-spec-before-code-agents-md.md`、`community-owasp-secure-agent-playbook.md`、**`deepdive_spec/reference/tool-obra-superpowers-quality-skill-framework.md`**、**`community-openspec-superpowers-integration-issues.md`**。
 
 ---
 
@@ -223,9 +273,20 @@ deepdive_spec/
 
 ## 四、Reference 归档规范（继承）
 
-- 路径：`deepdive_spec/reference/`（推荐）或 `deepdive/reference/openspec-stack-*.md`  
+- 路径：**`deepdive_spec/reference/`**（OpenSpec 专题首选）或 `deepdive/reference/openspec-stack-*.md`（与首轮大全库合并时）  
 - 命名：`{类型}-{机构或作者}-{主题}.md`，类型含 `tool` / `kol` / `enterprise` / `community` / `paper`  
 - 每个文件必填：**原始 URL**、作者/机构、日期、**原文摘录**、**与 OpenSpec 协同的一句话说明**
+
+**本阶段已入库文件一览（`deepdive_spec/reference/`）**：
+
+| 文件 | 主题 |
+|------|------|
+| `tool-obra-superpowers-quality-skill-framework.md` | Superpowers 定位、与 OpenSpec 互补叙事、Issue 指针 |
+| `kol-bswen-openspec-vs-superpowers.md` | BSWEN 一周实测对比（可追溯 vs 质量） |
+| `community-openspec-superpowers-integration-issues.md` | OpenSpec #780、Superpowers #831 原文级摘要 |
+| `tool-spec-gen-openspec-legacy-rebuild.md` | spec-gen → OpenSpec 格式 + MCP + drift |
+| `tool-specfact-code2spec-brownfield.md` | SpecFact 棕地 / code2spec 谱系 |
+| `tool-unwind-legacy-skills-cliftonc.md` | unwind 遗留分析与文档化 skills |
 
 ---
 
