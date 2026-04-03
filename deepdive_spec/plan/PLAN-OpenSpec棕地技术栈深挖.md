@@ -1,9 +1,10 @@
 # OpenSpec 棕地落地：技术栈协同深挖计划
 
-> **状态**：待执行  
+> **状态**：**已固化（可执行）** — 固化日期 **2026-04-03**；执行默认见 **§六**。  
 > **主线**：你已选定 **OpenSpec** 作为棕地 SDD 的核心（依据 `deepdive/digested_spec_deepdive/07-deepdive-选型决策与路线图.md` 中八维矩阵与「日常迭代 → OpenSpec」的映射，以及对变更隔离理念的熟悉）。  
 > **扩展锚点**：在 `deepdive/digested_spec_deepdive/03-deepdive-OpenSpec混沌库实战.md` 基础上，向外辐射**与 OpenSpec 易配合**的框架、工程能力与 Agent Skills——仍统一锚定在 `00-deepdive-棕地工程溯源与屎山现实.md` 的棕地命题（隐式耦合、无测试、机构记忆丧失、AI 绿地偏差等）。  
-> **方法**：与上一轮 SDD 棕地深挖一致——**深度 Web 检索 + 一手链接归档 + 本地 `reference/` 可复查**，深挖文中论断须能指回 reference 文件。
+> **方法**：与上一轮 SDD 棕地深挖一致——**深度 Web 检索 + 一手链接归档 + 本地 `reference/` 可复查**，深挖文中论断须能指回 reference 文件。  
+> **执行范围**：正文与专题证据落在 **`deepdive_spec/digested_openspec_stack/`** 与 **`deepdive_spec/reference/`**；与首轮大全库交叉处**互链** `deepdive/digested_spec_deepdive/` 与 `deepdive/reference/`，**不复制** 03/07 已写结论。
 
 ---
 
@@ -78,8 +79,9 @@
 
 1. **深度 Web 搜索**：`OpenSpec` + `brownfield | legacy | opsx | archive | delta | MCP | worktree`；协同层再加 `harness | characterization test | drift | AGENTS.md`。
 2. **KOL / 标杆追踪**：**Tabish Bidiwale / YC / Fission 仓库** 每周 changelog；Fowler/Osmani/Feathers 与 **intent-driven、redreamality** 等 **OpenSpec 专题作者** 并列检索。
-3. **原文入库**：凡写入深挖正文的重要段落，**对应一篇 `deepdive/reference/openspec-stack-*.md` 或 `deepdive/reference/companion-*.md`**（沿用首轮摘录规范）。
-4. **交叉参照**：必选 `deepdive/digested_spec_deepdive/03-*.md`、`00-*.md`、`07-*.md` 与既有 `tool-openspec-*.md`、`blog-intentdriven-*.md` 等，**避免与已完成证据矛盾**。
+3. **Coding agent Skills 专项检索**（服务篇 05）：`Claude Code skills`、`agent skills marketplace`、`find skill`、`SKILL.md` 约定、各平台「规则 vs 技能」边界；**优先一手文档与可复现仓库**，对「技能合集」类资源只摘**可映射到 OpenSpec 阶段**的条目入库。
+4. **原文入库**：凡写入深挖正文的重要段落，**对应一篇 `deepdive_spec/reference/{类型}-*.md`**；若与首轮材料强相关可**额外**在 `deepdive/reference/` 追加 `openspec-stack-*` / `companion-*`（沿用首轮摘录规范）。
+5. **交叉参照**：必选 `deepdive/digested_spec_deepdive/03-*.md`、`00-*.md`、`07-*.md` 与既有 `tool-openspec-*.md`、`blog-intentdriven-*.md` 等，**避免与已完成证据矛盾**。
 
 ---
 
@@ -112,7 +114,7 @@ deepdive_spec/
     07-OpenSpec技术栈总图与采纳路线图.md
 ```
 
-若你希望**全部留在** `deepdive/` 下而不拆 `deepdive_spec/`，执行时可改为 `deepdive/digested_openspec_stack/` + `deepdive/reference/openspec-stack-*.md`；本计划以 `deepdive_spec/` 为逻辑边界，便于你单独维护「OpenSpec 专题」。
+**固化拍板**：本执行周期**采用** `deepdive_spec/` 树（上表路径），**不**并入 `deepdive/digested_spec_deepdive/08-` 编号；若日后合并仓库结构，再修订本计划 §六 即可。
 
 ---
 
@@ -234,14 +236,20 @@ deepdive_spec/
 
 **目的**：统一「人写约束、机器可读」层，降低 OpenSpec 代理误读仓库与栈。
 
+**背景（2025–2026 常态）**：各 coding agent 平台普遍支持 **Skill**（或等价物：Claude Code skills、Cursor rules、Codex/Cursor 侧 skill 目录等）。社区侧出现大量**独立、可拷贝**的技能包；同时存在 **「发现/检索技能」本身也是一个 skill** 的模式——目录极大时，**无编排地堆技能**只会放大噪声与冲突，**不能替代** OpenSpec 的 `specs/` + `changes/` SoT。篇 05 须回答：**哪些能力应留在规范链（OpenSpec）**，哪些才适合做成「可调用技能」，以及如何**限集合、分阶段启用**。
+
 研究问题：
 
 - Addy Osmani 的 **AGENTS.md** 研究结论在 **openspec 工作流**下的落地检查表（分层、不写可发现信息、遗留锚定陷阱）？  
 - **OWASP Secure Agent Playbook** 与 OpenSpec 任务拆分如何映射（哪些进 constitution 借用、哪些进 Skills）？  
 - Fission/OpenSpec 官方 **skills / slash commands** 与团队自定义 skills 的版本治理？  
-- **Superpowers skills** 与 OpenSpec `openspec init` 安装的 skills **目录与调用优先级**如何约定？**并用时**如何避免重复 planning skill（见 #780 讨论）？
+- **Superpowers skills** 与 OpenSpec `openspec init` 安装的 skills **目录与调用优先级**如何约定？**并用时**如何避免重复 planning skill（见 #780 讨论）？  
+- **技能生态泛滥**：独立 skill 与 OpenSpec **谁写「做什么」、谁写「怎么做」**？如何避免「孤儿 skill」（与当前 `changes/<id>/` 无绑定、无法审计）？  
+- **find-skill / 技能市场类能力**：当检索空间过大时，团队的 **MVP 技能白名单**（例如：仅 explore 前文档化、仅测试脚手架、仅安全审查）如何与 **Propose → Apply → Archive** 各阶段对齐？是否**禁止**在 proposal 未定稿前加载「泛用发现」类 skill？
 
-**优先信息源**：OpenSpec 官方 skills 文档、OWASP 材料、Osmani 博文、`kol-osmani-spec-before-code-agents-md.md`、`community-owasp-secure-agent-playbook.md`、**`deepdive_spec/reference/tool-obra-superpowers-quality-skill-framework.md`**、**`community-openspec-superpowers-integration-issues.md`**、**`community-csdn-superpowers-openspec-dual-track.md`**（#780 链路上的中文「双语者」叙事）。
+**优先信息源**：OpenSpec 官方 skills 文档、OWASP 材料、Osmani 博文、`kol-osmani-spec-before-code-agents-md.md`、`community-owasp-secure-agent-playbook.md`、**`deepdive_spec/reference/tool-obra-superpowers-quality-skill-framework.md`**、**`community-openspec-superpowers-integration-issues.md`**、**`community-csdn-superpowers-openspec-dual-track.md`**（#780 链路上的中文「双语者」叙事）；执行阶段补充检索 **Anthropic / Cursor / Codex** 官方 skill 说明与 GitHub 上 **awesome-agent-skills** 类清单（**择优摘录入 reference**，避免无出处罗列）。
+
+**篇 05 交付物中建议增一节（执行时写进正文）**：**「OpenSpec 阶段 × 允许加载的 skill 类型」对照表**（白名单 + 反例：何种 skill 会与 delta/tasks 重复或抢 SoT）。
 
 ---
 
@@ -298,24 +306,39 @@ deepdive_spec/
 
 | ID | 内容 | 产出 |
 |----|------|------|
-| os-01 | 深挖 01：上下文与切片层 | `digested_openspec_stack/01-*.md` + reference |
+| os-00 | 目录与阅读顺序（可先搭骨架，收尾时与 07 对齐总图） | `digested_openspec_stack/00-目录与阅读顺序.md` |
+| os-01 | 深挖 01：上下文与切片层 | `01-*.md` + reference |
 | os-02 | 深挖 02：Harness 与 CI 门控 | `02-*.md` + reference |
 | os-03 | 深挖 03：验证与行为锚定 | `03-*.md` + reference |
 | os-04 | 深挖 04：规划上游与宪章借用 | `04-*.md` + reference |
-| os-05 | 深挖 05：Agent 契约与 Skills | `05-*.md` + reference |
+| os-05 | 深挖 05：Agent 契约与 Skills（含 **OpenSpec 阶段 × skill 白名单**、孤儿 skill / find-skill 过载治理） | `05-*.md` + reference；**至少新增 1–2 条** 一手 skills 文档或择优社区清单的 `deepdive_spec/reference/*.md` |
 | os-06 | 深挖 06：Git 团队工作流 | `06-*.md` + reference |
-| os-07 | 深挖 07：技术栈总图与路线图 | `07-*.md` + `00-目录与阅读顺序.md` |
+| os-07 | 深挖 07：技术栈总图与路线图 | `07-*.md`；**与 00 最终定稿联动** |
+
+**建议执行顺序**：os-01 → os-02 → os-03 → os-06（Git 与验证、门控可紧耦合）→ os-04 → os-05 → os-07；**os-00** 可与 os-01 同时起稿，**定稿在 os-07 之后**。
 
 ---
 
-## 六、开放决策（执行前你可拍板）
+## 六、执行拍板（已固化）
 
-1. **目录**：是否坚持所有新文放在 `deepdive_spec/`，还是合并到现有 `deepdive/digested_spec_deepdive/`（例如 `08-` 起编号）？  
-2. **语言**：深挖正文仍以中文为主、引用保留英文原文摘录？  
-3. **验证层预算**：是否把 Traycer 等商业产品限定为「架构参考」而以开源门控为主（控制成本叙事）？
+下列项在执行周期内**视为已定**，无需再开分支讨论；若你日后要改仓库结构或叙事口径，**只改本段**并注明修订日期即可。
+
+| 项 | 固化结论 |
+|----|----------|
+| **目录** | 新文与专题 reference **全部**在 `deepdive_spec/`（见 §一 树状结构）；**不**使用 `deepdive/digested_spec_deepdive/08-` 续编号。 |
+| **语言** | 深挖正文 **中文**；**引用**保留可核对的 **英文原文摘录**（或官方中文若为一手源）。 |
+| **验证层 / Traycer** | Traycer 及同类商业外循环：**架构与边界参考为主**；成本与门槛如实写，**主线门控叙事以开源 Harness + 同仓 CI 为主**（与篇 03 研究问题一致）。 |
+
+---
+
+## 七、执行约定与质量门禁
+
+1. **证据**：重要结论须 **指向** `deepdive_spec/reference/` 或 `deepdive/reference/` 中具体文件；无链接则标为「待补 reference」**不得**写成定论。  
+2. **与基线关系**：涉及 OpenSpec 流程细节时 **以** `deepdive/digested_spec_deepdive/03-*.md` **为事实基线**，本阶段只写 **协同层增量**；冲突时 **以官方仓库 / Issue 为准** 并更新 reference。  
+3. **MVP 标注**：每层协同能力在正文中保留 **MVP → 增强 → 重型** 三档（继承 §二 原则 4）。  
+4. **Skills**：篇 05 必须包含 **「OpenSpec 阶段 × skill 类型」** 对照表；**禁止**把「技能市场全盘可发现」写成推荐默认。  
+5. **废止说明**：原稿「与 Open SPA 的说明」为**语音识别口误**，已从计划中移除；**不要**在执行正文中引入 SPA 专题，除非将来单独立项并有证据。
 
 ---
 
 *本计划由上一轮 `PLAN-SDD棕地深挖.md` 的方法论延伸而来，主线收窄为 **OpenSpec + 可协同技术栈**，服务于棕地持续迭代与可审计增量。*
-
-**附注**：原稿「§七、Open SPA」为**语音识别口误**，与真实需求无关，**整节已删除**，执行深挖时**不必**纳入。
