@@ -1,6 +1,6 @@
 # OpenSpec 棕地落地：技术栈协同深挖计划
 
-> **状态**：**已固化（可执行）** — 固化日期 **2026-04-03**；执行默认见 **§六**。  
+> **状态**：**执行中** — 固化 **2026-04-03**；**正文产出** `deepdive_spec/digested/`（2026-04-03 首轮成稿）；执行默认见 **§六**。  
 > **主线**：你已选定 **OpenSpec** 作为棕地 SDD 的核心（依据 `deepdive/digested_spec_deepdive/07-deepdive-选型决策与路线图.md` 中八维矩阵与「日常迭代 → OpenSpec」的映射，以及对变更隔离理念的熟悉）。  
 > **扩展锚点**：在 `deepdive/digested_spec_deepdive/03-deepdive-OpenSpec混沌库实战.md` 基础上，向外辐射**与 OpenSpec 易配合**的框架、工程能力与 Agent Skills——仍统一锚定在 `00-deepdive-棕地工程溯源与屎山现实.md` 的棕地命题（隐式耦合、无测试、机构记忆丧失、AI 绿地偏差等）。  
 > **方法**：与上一轮 SDD 棕地深挖一致——**深度 Web 检索 + 一手链接归档 + 本地 `reference/` 可复查**，深挖文中论断须能指回 reference 文件。  
