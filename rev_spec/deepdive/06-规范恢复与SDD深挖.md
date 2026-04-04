@@ -1,6 +1,8 @@
 # 规范恢复与 SDD 深挖
 
 > **自包含深挖**：对应 `digested/07-规范驱动-SDD框架对比与OpenSpec-spec-gen.md`。本篇聚焦：**在遗留系统理解之后，如何把这些理解持久化为规范，并防止规范与代码之间的漂移**——区分 Spec Kit、BMAD、OpenSpec、spec-gen 四者的本质角色和适用场景，分析从代码逆出规范（spec-from-code）路线的成熟度，以及 OpenSpec 当前的工作流和边界。注意与 `deepdive/digested_spec_deepdive/` 系列的区分：那个系列聚焦 SDD 的采纳方法论，本篇聚焦**规范恢复**这个具体工程任务。
+>
+> 配套阅读：如果你现在要回答“**0 规范仓先上 spec-gen、OpenSpec、Spec Kit 还是 BMAD**”，直接跳 [`09-选型对照表与决策矩阵.md` 的 3.3 小节](./09-选型对照表与决策矩阵.md#spec-governance)。如果你想先认清这些名字到底是什么，配合看 [`10-工具画像与输入输出速览.md`](./10-工具画像与输入输出速览.md#openspec)。
 
 ---
 
