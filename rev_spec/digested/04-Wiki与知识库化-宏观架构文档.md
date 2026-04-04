@@ -31,8 +31,19 @@
 
 长文引用 **Google Developers Blog — Introducing Code Wiki**（注 2）：与「代码理解加速」产品线相关，deep research 时可与 FSoft CodeWiki **区分品牌**。
 
+## 6. Deep research 补充：这一层至少有四种不同产品形态
+
+- **Google Code Wiki** 的官方叙事是“持续更新的结构化 wiki + 集成聊天 + 自动图表 + 代码跳转”。它强调的是产品化、持续更新、交互式理解，而不是单次文档导出。[`../reference/official-google-code-wiki-launch.md`](../reference/official-google-code-wiki-launch.md)
+- **FSoft CodeWiki** 的公开主页则更像“仓库级文档生成研究框架 + benchmark + demo”，其卖点是分层分解、递归 agent 处理和多模态综合，并给出 `86K–1.4M LOC` 量级与多语言测试范围。[`../reference/oss-fsoft-codewiki-overview.md`](../reference/oss-fsoft-codewiki-overview.md)
+- **OpenDeepWiki** 明显偏“平台型知识库应用”：支持多仓来源、对话、Mermaid、MCP 暴露、增量更新、多模型与多数据库，更接近可运行系统，而不是只生成一套 docs 文件。[`../reference/oss-opendeepwiki-readme.md`](../reference/oss-opendeepwiki-readme.md)
+- **OpenRepoWiki** 则更像一个务实但成本敏感的自动 wiki 生成工具，README 直接提醒单仓可能消耗百万级 token。这提醒我们：repo-to-doc 并不自动绕开上下文工程和成本问题。[`../reference/oss-openrepowiki-readme.md`](../reference/oss-openrepowiki-readme.md)
+- 因而本主题后续不该再问“哪个 CodeWiki 更好”，而应改问：
+  - 它是 **持续更新产品**、**研究框架**、**平台型知识库**，还是 **一次性 wiki 生成器**
+  - 它的主要产物是 **静态文档**、**交互式知识库**、**聊天上下文层**，还是 **可被 agent 调用的 MCP 接口**
+  - 它的主要瓶颈是 **分解质量**、**更新机制**、**成本控制**，还是 **工程部署复杂度**
+
 ---
 
 ## 参考文献
 
-FSoft-AI4Code/CodeWiki GitHub、Google Code Wiki 博文、OpenDeepWiki/open-repo-wiki 项目页 —— 见 [09](./09-参考文献合并索引.md)。
+FSoft-AI4Code/CodeWiki GitHub/主页、Google Code Wiki 博文、OpenDeepWiki、OpenRepoWiki —— 见 [09](./09-参考文献合并索引.md)；本轮新增本地证据见 `../reference/official-google-code-wiki-launch.md`、`../reference/oss-fsoft-codewiki-overview.md`、`../reference/oss-opendeepwiki-readme.md`、`../reference/oss-openrepowiki-readme.md`。

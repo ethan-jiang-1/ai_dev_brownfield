@@ -39,8 +39,21 @@
 
 本仓库 `deepdive_spec/` 已对 OpenSpec 棕地协同做深挖；本文 **rev_spec** 侧重 **逆向→规范** 工具链，可互链。
 
+## 7. Deep research 补充：这里至少有三种不同问题，不要混成一个
+
+- **Spec Kit** 的官方 README 很清楚：它是规范驱动开发 toolkit，核心是 constitution / specify / plan / tasks / implement 这一整套从规范到实现的工作流。它首先解决的是“如何围绕规范组织开发”，不是“如何从旧代码恢复规范”。[`../reference/official-github-spec-kit-readme.md`](../reference/official-github-spec-kit-readme.md)
+- **OpenSpec** 的官方 README 则明确把自己定位为 **built for brownfield not just greenfield**，而且强调轻量、可迭代、变更文件夹驱动。它更适合作为“恢复后持续治理与增量变更”的框架层。[`../reference/official-openspec-readme.md`](../reference/official-openspec-readme.md)
+- **spec-gen** 才是这里最直接回答 `rev_spec` 核心问题的工具：它把“从现有代码逆向 OpenSpec 规范 + 做 drift detection”作为主问题来做，而不是先假设规范已经存在。[`../reference/oss-spec-gen-readme.md`](../reference/oss-spec-gen-readme.md)
+- **BMAD** 的官方 README 更像“多代理协作与流程编排框架”，强调 12+ 专家代理、Party Mode、测试模块 TEA 等。它与 Spec Kit / OpenSpec 不完全同层，更偏 orchestrator / workflow shell。[`../reference/oss-bmad-method-readme.md`](../reference/oss-bmad-method-readme.md)
+- 因而这个主题后续最好拆成三层来写：
+  1. **开发治理框架**：Spec Kit
+  2. **brownfield 变更治理框架**：OpenSpec
+  3. **从代码逆出规范的恢复工具**：spec-gen
+  4. **围绕以上框架做多代理编排的外层工作流**：BMAD
+- 这样能避免把“规范驱动开发”和“规范恢复”写成一回事。对 `rev_spec` 而言，最核心的新信息不是 SDD 本身，而是 **spec-from-code + drift** 终于出现了相对成型的开源路线。
+
 ---
 
 ## 参考文献
 
-intent-driven 棕地 SDD、redreamality 对比文、GitHub spec-kit blog、Fission OpenSpec、spec-gen、Fowler SDD 三文 —— 见 [09](./09-参考文献合并索引.md)。
+GitHub Spec Kit README、OpenSpec README、spec-gen README、BMAD README，以及对比文章与 Fowler SDD 三文 —— 见 [09](./09-参考文献合并索引.md)；本轮新增本地证据见 `../reference/official-github-spec-kit-readme.md`、`../reference/official-openspec-readme.md`、`../reference/oss-spec-gen-readme.md`、`../reference/oss-bmad-method-readme.md`。
