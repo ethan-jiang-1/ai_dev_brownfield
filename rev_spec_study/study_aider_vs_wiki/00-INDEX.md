@@ -53,6 +53,12 @@
 - `reference/blog-andrea-brownfield-multi-repo-ai-agents.md`
 - `reference/news-infoq-stale-code-intelligence.md`
 - `reference/news-infoq-agents-context-file-value-review.md`
+- `reference/enterprise-c3-legacy-code-translation-modernization.md`
+- `reference/tool-github-copilot-agentic-memory.md`
+- `reference/tool-github-copilot-validation-tools.md`
+- `reference/blog-buildmvpfast-repository-intelligence-2026.md`
+- `reference/tool-github-agents-md-lessons-2500-repos.md`
+- `reference/enterprise-ibm-brownfield-modernization-deterministic-agentic.md`
 
 ## 当前阶段
 
@@ -104,6 +110,12 @@
 - `reference/blog-andrea-brownfield-multi-repo-ai-agents.md`
 - `reference/news-infoq-stale-code-intelligence.md`
 - `reference/news-infoq-agents-context-file-value-review.md`
+- `reference/enterprise-c3-legacy-code-translation-modernization.md`
+- `reference/tool-github-copilot-agentic-memory.md`
+- `reference/tool-github-copilot-validation-tools.md`
+- `reference/blog-buildmvpfast-repository-intelligence-2026.md`
+- `reference/tool-github-agents-md-lessons-2500-repos.md`
+- `reference/enterprise-ibm-brownfield-modernization-deterministic-agentic.md`
 
 ## 更新规则
 
