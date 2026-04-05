@@ -40,6 +40,9 @@
 ### 规则 5
 
 - `S3` 只有在高共享度、高复杂度、高维护纪律同时成立时才值得考虑
+- `paper-logiclens-multi-repo-semantic-graph.md`
+  - 说明 semantic graph / shared graph substrate 对 multi-repo large systems 确实有吸引力
+  - 但这类能力天然依赖更高建设和维护成本，所以更像条件升级项
 
 ## 三、最危险区间
 
@@ -65,7 +68,7 @@
 
 ## 五、当前仍属强推断
 
-1. `S3` 的真实 ROI 边界
+1. `S3` 的真实 ROI 边界；当前更多看到的是技术吸引力，而不是长期团队 ROI 对照
 2. `T2 + B4` 从 `N0` 升 `S1` 的频率边界与企业公开对照
 3. 多团队共享知识服务相对高质量 `S2` 的净增益
 

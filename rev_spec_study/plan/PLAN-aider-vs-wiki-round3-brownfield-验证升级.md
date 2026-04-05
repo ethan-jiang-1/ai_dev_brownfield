@@ -492,7 +492,7 @@
 - `round2` 的公开证据层已经基本站住
 - `round3` 已完成 Phase 0-2；`24/25/26` 已从首版 `v0` 综合稿回写到当前 `v1`，但还没有完成各自应有的进一步复核
 - `Phase 2` 已经补到一批 `2026` 的 stale context、memory bloat、compaction / handoff 公开材料
-- `Phase 3` 已把 `2025-12` 到 `2026-03` 的 bug localization / debugging / summaries / governance source card 压回任务级矩阵
+- `Phase 3` 已把 `2025-12` 到 `2026-03` 的 bug localization / debugging / summaries / governance / graph source card 压回任务级矩阵
 - `Phase 4` 已把复杂 bug 的例外边界、`B4` 治理层约束、`T4` clean handoff 判决，以及 explicit rollback / passive-instruction drift 信号写回判决矩阵
 - `Phase 5` 已同步吸收上述边界，形成当前 `v1` 收束稿
 - 但它们当前仍应视为继续执行中的工作稿，而不是最终完成稿

@@ -161,6 +161,7 @@
 - [`../reference/tool-github-playwright-mcp-ui-debugging.md`](../reference/tool-github-playwright-mcp-ui-debugging.md) 进一步说明：对 UI bug，runtime / browser inspection、requirements clarification 和 review 本身就是调试栈的一部分。
 - [`../reference/tool-kiro-bug-fix-paradox.md`](../reference/tool-kiro-bug-fix-paradox.md) 与 [`../reference/blog-yduman-agentic-coding-brownfield.md`](../reference/blog-yduman-agentic-coding-brownfield.md) 说明：复杂 bug 修复经常要补 `Bugfix document`、`fix-attempt file`、preservation tests 和人工验证，而不是直接跳 patch。
 - [`../reference/paper-reporepair-documentation-enhanced-repair.md`](../reference/paper-reporepair-documentation-enhanced-repair.md) 与 [`../reference/paper-microservice-bug-localization-nl-summaries.md`](../reference/paper-microservice-bug-localization-nl-summaries.md) 则补充：一旦进入 repository / multi-repo repair，真正有价值的不是原始全仓上下文，而是 hierarchical docs / summaries 这类中间表示。
+- [`../reference/paper-failed-agentic-prs-github.md`](../reference/paper-failed-agentic-prs-github.md) 再给了一层现实校准：真实 GitHub agent PR 里，bug-fix 本身就是 merge success 偏低的一类；一旦改动变大、跨文件，CI/CD 和 review dynamics 会明显左右结果。
 - [`23-durable context 失败案例与失效条件.md`](23-durable%20context%20失败案例与失效条件.md) 的 `F6` 说明：若瓶颈本来只是定位和回归，先堆 knowledge layer 往往是错误投资。
 
 当前判断：
@@ -175,7 +176,7 @@
 证据缺口：
 
 - 直接针对 `T2` 的企业公开对照样本，仍少于 `T1/T4/T5`。
-- 但 `2026` 的 bug localization / repair / debugging workflow 材料，已经明显补强了这一行的任务机制证据。
+- 但 `2025-12` 到 `2026-03` 的 bug localization / repair / debugging workflow 材料，以及真实大样本 failed PR 研究，已经明显补强了这一行的任务机制证据。
 - 所以这一行矩阵现在比 `v0` 更稳，但仍不宜被夸大成“复杂 bug 默认就该上重知识层”。
 
 ## 六、`T3` 跨模块改动前风险识别
@@ -259,6 +260,7 @@
 
 - [`22-brownfield 第三方公开案例证据表.md`](22-brownfield%20第三方公开案例证据表.md) 的 LACY 是当前最强信号之一：expert-guided tours 明显优于 AI-only tours。
 - [`../reference/blog-madewithlove-onboard-ai-like-developer.md`](../reference/blog-madewithlove-onboard-ai-like-developer.md) 也支持：高价值上下文并不是概览，而是 onboarding 时那些平时靠口头传下来的怪规则。
+- [`../reference/paper-knowledge-activation-institutional-knowledge.md`](../reference/paper-knowledge-activation-institutional-knowledge.md) 进一步补强：对企业 brownfield，真正难交付的是 architecture / compliance / incident playbooks 这类 institutional knowledge；如果它们不能变成 action-ready knowledge units，新进入者仍会反复依赖资深工程师口头接力。
 - [`23-durable context 失败案例与失效条件.md`](23-durable%20context%20失败案例与失效条件.md) 的 `F2/F4` 说明：如果 onboarding 资产 stale 或不含隐性约束，会把新进入者带偏。
 
 当前判断：
@@ -274,6 +276,17 @@
 
 当前矩阵并没有把 `S3` 设成任何任务的默认路径。  
 原因不是它没价值，而是当前公开证据还不够让它成为默认建议。
+
+像 [`../reference/paper-logiclens-multi-repo-semantic-graph.md`](../reference/paper-logiclens-multi-repo-semantic-graph.md) 这类 `2026` 研究，已经能说明：
+
+- 在 multi-repo large systems 里
+- semantic graph / shared exploration substrate 确实有吸引力
+- 尤其对 impact analysis、symptom-based debugging 和 cross-repo exploration
+
+但它同样提醒我们：
+
+- 这类能力天然依赖 preprocessing、semantic enrichment 和共享图底座
+- 所以更像高条件下的升级项，而不是默认起点
 
 目前更稳的升级条件是：
 

@@ -148,4 +148,7 @@
 - `../reference/tool-github-playwright-mcp-ui-debugging.md`
 - `../reference/blog-armin-agentic-coding-things-didnt-work.md`
 - `../reference/paper-contextcov-executable-constraints.md`
+- `../reference/paper-knowledge-activation-institutional-knowledge.md`
+- `../reference/paper-failed-agentic-prs-github.md`
+- `../reference/paper-logiclens-multi-repo-semantic-graph.md`
 - `../reference/paper-codedelegator-context-pollution.md`

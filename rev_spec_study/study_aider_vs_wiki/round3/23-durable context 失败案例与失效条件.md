@@ -114,11 +114,14 @@
   - verifier role 是整个 pipeline 的必要组成
 - [`tool-github-copilot-validation-tools.md`](../reference/tool-github-copilot-validation-tools.md)
   - validation 已经成为主流 agent 平台的默认组成层
+- [`paper-failed-agentic-prs-github.md`](../reference/paper-failed-agentic-prs-github.md)
+  - 真实 GitHub agent PR 里，bug-fix / performance 任务表现最差；没 merge 的 PR 更常不过 CI/CD，也暴露出 review dynamics 的重要性
 
 失效机理：
 
 - knowledge layer 只能提高“自我一致性”
 - 不能自动保证“和真实系统一致”
+- 在真实仓库里，CI/CD 和 reviewer engagement 本身就会决定 agent 产物是否被接受
 
 对 `brownfield` 的直接含义：
 

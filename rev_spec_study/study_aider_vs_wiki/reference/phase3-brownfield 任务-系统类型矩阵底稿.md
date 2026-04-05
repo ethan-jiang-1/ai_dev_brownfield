@@ -29,6 +29,8 @@
   - LACY：expert-guided tour 明显强于 AI-only
 - [`blog-madewithlove-onboard-ai-like-developer.md`](blog-madewithlove-onboard-ai-like-developer.md)
   - onboarding 时真正值钱的是口头怪规则的外化
+- [`paper-knowledge-activation-institutional-knowledge.md`](paper-knowledge-activation-institutional-knowledge.md)
+  - institutional knowledge 的真正难点不是“有没有文档”，而是能否把 architecture / compliance / incident playbooks 变成 action-ready knowledge units
 
 ### 主要失败提醒
 
@@ -64,6 +66,8 @@
   - 层级化 documentation 可作为 repository-level repair 的 localization scaffold
 - [`paper-microservice-bug-localization-nl-summaries.md`](paper-microservice-bug-localization-nl-summaries.md)
   - 在多仓微服务里，NL summaries 可显著优于 raw-code-first 路径
+- [`paper-failed-agentic-prs-github.md`](paper-failed-agentic-prs-github.md)
+  - 真实 GitHub agent PR 里，bug-fix 任务更难 merge；没 merge 的 PR 更大、更跨文件，也更常卡在 CI / review
 
 ### 主要失败提醒
 
@@ -159,6 +163,8 @@
   - LACY：expert-guided tours vs AI-only tours
 - [`blog-madewithlove-onboard-ai-like-developer.md`](blog-madewithlove-onboard-ai-like-developer.md)
   - 像 onboarding 新开发者一样给 AI 做 repo-specific guidance
+- [`paper-knowledge-activation-institutional-knowledge.md`](paper-knowledge-activation-institutional-knowledge.md)
+  - onboarding 和跨团队接手的瓶颈，常在 institutional knowledge delivery，而不是代码可见性本身
 
 ### 主要失败提醒
 

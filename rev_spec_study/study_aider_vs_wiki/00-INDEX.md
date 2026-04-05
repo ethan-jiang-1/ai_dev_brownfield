@@ -99,6 +99,9 @@
 - `reference/tool-github-playwright-mcp-ui-debugging.md`
 - `reference/blog-armin-agentic-coding-things-didnt-work.md`
 - `reference/paper-contextcov-executable-constraints.md`
+- `reference/paper-knowledge-activation-institutional-knowledge.md`
+- `reference/paper-failed-agentic-prs-github.md`
+- `reference/paper-logiclens-multi-repo-semantic-graph.md`
 - `reference/paper-codedelegator-context-pollution.md`
 
 ## 当前阶段
@@ -111,7 +114,7 @@
 - `round3` 已完成 Phase 0-2；`24/25/26` 已从首版 `v0` 综合稿回写到当前 `v1`，但仍需继续复核，不应视为最终定稿。
 - 从这一轮开始，重要材料不只落在 `round*/` 文稿里，也同步落到 `reference/*.md`。
 - 当前已补到一批 `2026` 的漂移、memory 膨胀、compaction / handoff source card。
-- 当前已补到 `2025-12` 到 `2026-03` 的 bug localization / debugging / summaries / governance / rollback / context pollution source card，并已回写 `23/24/25/26`。
+- 当前已补到 `2025-12` 到 `2026-03` 的 bug localization / debugging / summaries / governance / rollback / graph / context pollution source card，并已回写 `23/24/25/26`。
 - 当前重点是继续复核 `24/25/26` 的边界，而不是直接视为 round3 已闭合。
 
 ## 当前已落盘产物
@@ -199,6 +202,9 @@
 - `reference/tool-github-playwright-mcp-ui-debugging.md`
 - `reference/blog-armin-agentic-coding-things-didnt-work.md`
 - `reference/paper-contextcov-executable-constraints.md`
+- `reference/paper-knowledge-activation-institutional-knowledge.md`
+- `reference/paper-failed-agentic-prs-github.md`
+- `reference/paper-logiclens-multi-repo-semantic-graph.md`
 - `reference/paper-codedelegator-context-pollution.md`
 
 ## 更新规则

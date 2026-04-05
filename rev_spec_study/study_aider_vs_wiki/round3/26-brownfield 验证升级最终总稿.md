@@ -64,6 +64,7 @@
 
 - `round3` 不是在夸大 bug fix 对 durable context 的需求
 - 而是在修正另一个误解：bug fix 并不总是“找到文件就结束”
+- 而且从真实 GitHub agent PR 的大样本看，bug-fix 本身也是 merge success 偏低的一类任务
 
 ### 3. 真正有效的单位是 stack，不是单独产品
 
@@ -156,6 +157,7 @@
 - expert-guided tour
 - path-specific rules
 - executable protocol / governance rule
+- institutional knowledge unit
 - task rationale
 
 ## 三、`round3` 修正了 `round2` 的哪些表述
@@ -191,6 +193,7 @@
 四级路径，并明确：
 
 - `S3` 不能当默认答案
+- `2026` 的 graph / shared substrate 研究已经说明它对 multi-repo 大系统有吸引力，但公开世界还没给出足够硬的长期 ROI 证据
 
 ### 修正 3：把 `H6` 从提醒变成主约束
 

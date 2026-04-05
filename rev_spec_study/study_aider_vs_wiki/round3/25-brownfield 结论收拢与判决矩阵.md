@@ -198,6 +198,7 @@
 
 - `S3` 不是默认答案
 - 只是高条件下的升级项
+- `LogicLens` 这类 `2026` graph 研究解释了它为什么有吸引力，但还不足以把它推成默认路线
 
 ## 七、哪些收益其实主要来自 planning / validation / ownership，而不是知识层本身
 
@@ -214,7 +215,7 @@
 最典型的几类情况：
 
 1. EPAM / Spec Kit 这类案例里，真正发力的是 `spec + plan + review` 的整套协作链，而不是文档单层。
-2. Kiro / Debug2Fix / Claude bug-fixing 这类材料里，收益更主要来自 property boundary、runtime debugging 和 test discipline，而不是更厚的知识层。
+2. Kiro / Debug2Fix / Claude bug-fixing / Failed Agentic PRs 这类材料里，收益更主要来自 property boundary、runtime debugging、validation 和 review dynamics，而不是更厚的知识层。
 3. Salesforce / Dual-Helix / ContextCov 这类 `B4` 材料里，真正重要的是把隐性规则、行为协议和治理约束外化，甚至转成 executable guardrails，而不是堆更多背景说明。
 4. LACY 这类 onboarding 案例里，真正强的是 expert-guided tours，而不是“AI 单独读代码”。
 5. Claw-Stack / Anthropic / CodeDelegator / yduman 这类 continuity 材料里，真正重要的是 handoff、compaction 和 orchestration design，而不是静态 memory file 本身。
@@ -242,8 +243,8 @@
 
 下面这些判断我认为还只是强推断：
 
-1. `S3` 在大企业私有大仓里的真实 ROI 边界到底在哪里。
-2. `T2` 旧 bug 修复场景下，`N0 -> S1` 的触发频率边界到底在哪里，当前仍缺企业公开对照；但其机制本身已经不算弱推断。
+1. `S3` 在大企业私有大仓里的真实 ROI 边界到底在哪里；当前更多看到的是 graph / shared substrate 的技术吸引力，而不是长期团队 ROI 对照。
+2. `T2` 旧 bug 修复场景下，`N0 -> S1` 的触发频率边界到底在哪里，当前仍缺企业公开对照；但其机制本身已经不算弱推断，而且真实大样本 PR 也已说明 bug-fix 是偏难任务类型。
 3. explicit rollback / abandon story 现在已有个人高质量公开复盘，但团队级公开复盘仍少。
 4. 多团队共享知识服务到底何时会明显优于高质量的 `S2`，当前公开世界还缺够硬的对照材料。
 
