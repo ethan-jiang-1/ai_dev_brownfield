@@ -5,6 +5,18 @@
 > 当前前置：[`../round2/00-README.md`](../round2/00-README.md)
 > round3 计划：[`../../plan/PLAN-aider-vs-wiki-round3-brownfield-验证升级.md`](../../plan/PLAN-aider-vs-wiki-round3-brownfield-验证升级.md)
 
+## 推进方式
+
+这一轮不按“继续搜资料”推进，而按 progressive phases 推进：
+
+1. 先冻结继承假设与排除项
+2. 再补第三方 brownfield 案例
+3. 再补失败模式与失效条件
+4. 再压成任务型证据矩阵
+5. 最后才收束总稿
+
+这样做的目的，是防止 `round3` 重复 `round2` 的公开补证逻辑，也防止题目从 `brownfield` 漂走。
+
 ## 不可漂移的主约束
 
 这一轮如果真的启动，有一个不能再丢的主轴：
