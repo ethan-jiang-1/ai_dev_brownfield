@@ -29,6 +29,12 @@
 5. `reference` 优先保留原始证据结构、案例标签、评分依据和可复用摘录
 6. `reference` 文件默认尽量面向复用，不重复写大段研究结论
 
+这条规则从 `round4` 继续沿用，而且更严格：
+
+- 只要新增外部 URL 对残余边界问题有价值，就必须先本地化
+- 不能只留链接或只摘极少量引用
+- 要把和研究直接相关的实质内容搬到本地
+
 ## 本地化原则
 
 - 不依赖“以后再上网翻原文”才能恢复上下文
@@ -57,11 +63,14 @@
 ## 当前状态
 
 - `round3` 已完成
+- `round4` 已启动，当前先冻结残余边界、起始来源池与排除项
 - Phase 1 开始后，重要第三方 `brownfield` 案例会同步落到这里
 - Phase 2 现在也已经同步沉淀 `2026` 的失败 / 漂移 / bloat / compaction source card
 - Phase 3 已开始沉淀任务-系统类型矩阵底稿，供后续判决矩阵复用
 - Phase 4 已开始沉淀判决矩阵底稿，供最终总稿收束复用
 - Phase 3-5 已把 `2025-12` 到 `2026-03` 的 bug repair / summaries / governance / rollback / graph / context pollution source card 回写进 `23/24/25/26`，相关文稿已完成 round3 定稿
+- `round4` Phase 0 当前已新增：
+  `phase6-round4 残余问题来源池与摘录.md`
 
 ## 本轮已补的 2025-12 到 2026 重点 source cards
 

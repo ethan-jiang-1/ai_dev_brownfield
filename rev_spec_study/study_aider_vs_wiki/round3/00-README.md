@@ -9,6 +9,9 @@
 
 - `Round 3：已完成`
 - `24/25/26` 已定稿
+- 后续承接：
+  [`../round4/00-README.md`](../round4/00-README.md)
+  [`../../plan/PLAN-aider-vs-wiki-round4-残余边界专项验证.md`](../../plan/PLAN-aider-vs-wiki-round4-残余边界专项验证.md)
 - 前置完成：
   [`21-round3 验证假设-样本分层与证据评分.md`](21-round3%20验证假设-样本分层与证据评分.md)
   [`22-brownfield 第三方公开案例证据表.md`](22-brownfield%20第三方公开案例证据表.md)
@@ -17,7 +20,7 @@
   [`24-brownfield 任务-系统类型 证据矩阵.md`](24-brownfield%20任务-系统类型%20证据矩阵.md)
   [`25-brownfield 结论收拢与判决矩阵.md`](25-brownfield%20结论收拢与判决矩阵.md)
   [`26-brownfield 验证升级最终总稿.md`](26-brownfield%20验证升级最终总稿.md)
-- 当前状态：`24/25/26` 已由 `v0` 工作稿收束为定稿；残余未决问题已写入 `26` 文末
+- 当前状态：`24/25/26` 已由 `v0` 工作稿收束为定稿；文末四个残余边界问题已转入 `round4` 专项验证
 
 ## 推进方式
 
