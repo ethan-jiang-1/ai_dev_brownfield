@@ -2,6 +2,7 @@
 
 > 状态：执行中
 > 依赖计划：`PLAN-aider-vs-wiki-关注度差异研究.md`
+> 子计划：`PLAN-aider-vs-wiki-round2-深挖与round3触发条件.md`
 > 研究重点：不是泛泛比较工具，而是服务 `brownfield` 主问题，解释为什么“更利于系统知识沉淀”的路线，没有同步获得“更高公开关注度”
 > 输出目录：`rev_spec_study/study_aider_vs_wiki/`
 > 进度记录方式：每完成一个阶段，就更新本文件的 `状态 / 已完成 / 下一步 / 风险`

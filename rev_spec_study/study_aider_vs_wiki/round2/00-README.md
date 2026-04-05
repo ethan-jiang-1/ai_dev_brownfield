@@ -3,6 +3,7 @@
 > 说明：这一层放第二轮升级产物。它不是脱离 `round1` 重新起一个题，而是沿着 `round1` 已经明确暴露出来的缺口继续深挖。
 > 前置轮次：[`../round1/00-README.md`](../round1/00-README.md)
 > 直接起因：[`../round1/10-研究反思与升级计划.md`](../round1/10-研究反思与升级计划.md)
+> 后续推进计划：[`../../plan/PLAN-aider-vs-wiki-round2-深挖与round3触发条件.md`](../../plan/PLAN-aider-vs-wiki-round2-深挖与round3触发条件.md)
 
 ## 为什么会有 round2
 
@@ -27,7 +28,7 @@
 ## round2 继承了 round1 的哪些输入
 
 - [`../round1/03-工作流分层图.md`](../round1/03-工作流分层图.md)：提供 `entry -> navigation -> knowledge -> validation` 的分层前提
-- [`../round1/08-brownfield 决策结论.md`](<../round1/08-brownfield 决策结论.md>)：给出第一版面向 `brownfield` 的工作流判断
+- [`../round1/08-brownfield 决策结论.md`](../round1/08-brownfield%20决策结论.md)：给出第一版面向 `brownfield` 的工作流判断
 - [`../round1/09-最终分析稿.md`](../round1/09-最终分析稿.md)：是第一轮的收束稿，也是第二轮的对照底稿
 - [`../round1/10-研究反思与升级计划.md`](../round1/10-研究反思与升级计划.md)：直接定义了为什么必须进入第二轮
 
