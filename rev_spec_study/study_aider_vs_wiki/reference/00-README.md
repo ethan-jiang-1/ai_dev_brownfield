@@ -58,3 +58,4 @@
 
 - `round3` 正在执行
 - Phase 1 开始后，重要第三方 `brownfield` 案例会同步落到这里
+- Phase 2 现在也已经同步沉淀 `2026` 的失败 / 漂移 / bloat / compaction source card

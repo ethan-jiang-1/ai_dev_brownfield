@@ -12,7 +12,7 @@
   [`21-round3 验证假设-样本分层与证据评分.md`](21-round3%20验证假设-样本分层与证据评分.md)
   [`22-brownfield 第三方公开案例证据表.md`](22-brownfield%20第三方公开案例证据表.md)
 - 当前产物：[`23-durable context 失败案例与失效条件.md`](23-durable%20context%20失败案例与失效条件.md)
-- 当前任务：按 `2025-06+ / 2026` 证据继续明确 durable context 的失败路径、无增益区间与污染条件
+- 当前任务：按 `2025-06+ / 2026` 证据继续明确 durable context 的失败路径、无增益区间与污染条件，并把关键失败卡同步落到 `../reference/`
 
 ## 推进方式
 
@@ -120,3 +120,7 @@
 - `21-round3 验证假设-样本分层与证据评分.md`
 - `22-brownfield 第三方公开案例证据表.md`
 - `23-durable context 失败案例与失效条件.md`
+- `../reference/blog-aliou-coding-agents-team-scale.md`
+- `../reference/blog-addy-stop-using-init-agents-md.md`
+- `../reference/blog-clawstack-memory-system-v2.md`
+- `../reference/tool-anthropic-session-memory-compaction.md`

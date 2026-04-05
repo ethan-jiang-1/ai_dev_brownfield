@@ -71,17 +71,27 @@
 - `reference/blog-madewithlove-onboard-ai-like-developer.md`
 - `reference/blog-joe-toppe-growing-agentic-codebase.md`
 - `reference/blog-alex-context-infrastructure-bottleneck.md`
+- `reference/paper-wink-coding-agent-misbehaviors.md`
+- `reference/paper-codified-context-complex-codebase.md`
+- `reference/community-reddit-legacy-ai-nearly-broke-everything.md`
+- `reference/blog-aliou-coding-agents-team-scale.md`
+- `reference/blog-addy-stop-using-init-agents-md.md`
+- `reference/blog-clawstack-memory-system-v2.md`
+- `reference/tool-anthropic-session-memory-compaction.md`
+- `reference/paper-evaluating-agents-md-context-files.md`
+- `reference/paper-impact-agents-md-efficiency.md`
 
 ## 当前阶段
 
-`第三轮：Phase 2 失败模式与失效条件进行中`
+`第三轮：Phase 2 失败模式与失效条件进行中（2026 漂移 / 膨胀 / handoff 卡已补强）`
 
 ## 当前判断
 
 - 第一轮已经把结构搭正，第二轮已经把论点压硬，并补上了动态时间轴、外部例子、community/open-source 证据和成立条件。
 - `round3` 已完成 Phase 0 与 Phase 1，当前进入 Phase 2，开始收失败模式、失效条件和无增益区间。
 - 从这一轮开始，重要材料不只落在 `round*/` 文稿里，也同步落到 `reference/*.md`。
-- 当前下一步重点是把失败 taxonomy 压实，并为 Phase 3 的任务-系统类型矩阵做准备。
+- 当前已补到一批 `2026` 的漂移、memory 膨胀、compaction / handoff source card。
+- 当前下一步重点是把失败 taxonomy 压实，并开始为 Phase 3 的任务-系统类型矩阵做准备。
 
 ## 当前已落盘产物
 
@@ -140,6 +150,15 @@
 - `reference/blog-madewithlove-onboard-ai-like-developer.md`
 - `reference/blog-joe-toppe-growing-agentic-codebase.md`
 - `reference/blog-alex-context-infrastructure-bottleneck.md`
+- `reference/paper-wink-coding-agent-misbehaviors.md`
+- `reference/paper-codified-context-complex-codebase.md`
+- `reference/community-reddit-legacy-ai-nearly-broke-everything.md`
+- `reference/blog-aliou-coding-agents-team-scale.md`
+- `reference/blog-addy-stop-using-init-agents-md.md`
+- `reference/blog-clawstack-memory-system-v2.md`
+- `reference/tool-anthropic-session-memory-compaction.md`
+- `reference/paper-evaluating-agents-md-context-files.md`
+- `reference/paper-impact-agents-md-efficiency.md`
 
 ## 更新规则
 

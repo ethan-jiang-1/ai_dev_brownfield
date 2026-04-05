@@ -478,7 +478,7 @@
 |------|------|----------|------|
 | Phase 0 | 冻结继承假设、样本分层与证据评分 | `21-round3 验证假设-样本分层与证据评分.md` | 已完成 |
 | Phase 1 | 补第三方 brownfield 案例 | `22-brownfield 第三方公开案例证据表.md` | 已完成 |
-| Phase 2 | 补失败模式与失效条件 | `23-durable context 失败案例与失效条件.md` | 执行中 |
+| Phase 2 | 补失败模式与失效条件 | `23-durable context 失败案例与失效条件.md` | 执行中（已补 2026 漂移 / bloat / handoff 卡） |
 | Phase 3 | 压成任务-系统类型证据矩阵 | `24-brownfield 任务-系统类型 证据矩阵.md` | 待启动 |
 | Phase 4 | 收拢成判决矩阵 | `25-brownfield 结论收拢与判决矩阵.md` | 待启动 |
 | Phase 5 | 收束成最终总稿 | `26-brownfield 验证升级最终总稿.md` | 待启动 |
@@ -491,6 +491,7 @@
 
 - `round2` 的公开证据层已经基本站住
 - `round3` 已正式开启，并已进入 `Phase 2`
+- `Phase 2` 现在已经补到一批 `2026` 的 stale context、memory bloat、compaction / handoff 公开材料
 - 但它必须继续锁在 `brownfield`
 - 当前最需要警惕的，不是“材料不够多”，而是：
   - 缺少判尺
