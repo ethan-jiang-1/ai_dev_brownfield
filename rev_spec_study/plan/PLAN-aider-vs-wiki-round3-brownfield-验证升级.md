@@ -1,6 +1,6 @@
 # Aider vs Wiki round3 brownfield 验证升级计划
 
-> 状态：待启动
+> 状态：执行中
 > 所属研究：`rev_spec_study/study_aider_vs_wiki/`
 > 前置轮次：`study_aider_vs_wiki/round2/`
 > 用途：把 `round3` 明确成一个 progressive plan，不再只是“下轮可以做什么”，而是定义每一阶段的输入、目标、产物、完成标准与推进门槛
@@ -444,7 +444,7 @@
 
 | 阶段 | 目标 | 核心产物 | 状态 |
 |------|------|----------|------|
-| Phase 0 | 冻结继承假设、样本分层与证据评分 | `21-round3 验证假设-样本分层与证据评分.md` | 待启动 |
+| Phase 0 | 冻结继承假设、样本分层与证据评分 | `21-round3 验证假设-样本分层与证据评分.md` | 执行中 |
 | Phase 1 | 补第三方 brownfield 案例 | `22-brownfield 第三方公开案例证据表.md` | 待启动 |
 | Phase 2 | 补失败模式与失效条件 | `23-durable context 失败案例与失效条件.md` | 待启动 |
 | Phase 3 | 压成任务-系统类型证据矩阵 | `24-brownfield 任务-系统类型 证据矩阵.md` | 待启动 |
@@ -458,7 +458,7 @@
 我当前的默认判断是：
 
 - `round2` 的公开证据层已经基本站住
-- `round3` 值得开启
+- `round3` 已正式开启，并从 `Phase 0` 开始
 - 但它必须继续锁在 `brownfield`
 - 当前最需要警惕的，不是“材料不够多”，而是：
   - 缺少判尺

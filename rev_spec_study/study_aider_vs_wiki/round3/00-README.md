@@ -1,9 +1,15 @@
 # round3
 
-> 状态：待启动
-> 说明：这一层不是给泛 AI coding 继续扩题，而是保留给 `brownfield` 主问题上的第三轮验证升级。
+> 状态：执行中
+> 说明：这一层不再是预留目录，而是正式承接 `brownfield` 主问题上的第三轮验证升级。
 > 当前前置：[`../round2/00-README.md`](../round2/00-README.md)
 > round3 计划：[`../../plan/PLAN-aider-vs-wiki-round3-brownfield-验证升级.md`](../../plan/PLAN-aider-vs-wiki-round3-brownfield-验证升级.md)
+
+## 当前阶段
+
+- `Phase 0：继承假设冻结`
+- 当前产物：[`21-round3 验证假设-样本分层与证据评分.md`](21-round3%20验证假设-样本分层与证据评分.md)
+- 当前任务：固定 `round3` 的前提、假设、样本分层、组织前提、反因果检查与证据评分
 
 ## 推进方式
 
@@ -20,7 +26,7 @@
 
 ## 不可漂移的主约束
 
-这一轮如果真的启动，有一个不能再丢的主轴：
+这一轮已经启动，有一个不能再丢的主轴：
 
 - 研究对象始终是 `brownfield`
 
@@ -44,7 +50,7 @@
 - 新项目现在对 AI coding agent 已经不是最头疼的问题
 - 真正难的是“大山工程”里的持续理解、持续协作、持续正确修改
 
-所以 `round3` 如果开，必须继续沿着这个轨迹：
+所以 `round3` 必须继续沿着这个轨迹：
 
 - `brownfield` 里的导航层为什么还必要
 - `brownfield` 里的 durable context 为什么开始必要
@@ -53,7 +59,7 @@
 
 ## 当前承接关系
 
-如果未来真的进入 `round3`，它默认不是一个独立新题，而是承接前两轮的未闭合问题继续推进：
+`round3` 不是一个独立新题，而是承接前两轮的未闭合问题继续推进：
 
 - [`../round1/00-README.md`](../round1/00-README.md)：负责把问题框架搭正
 - [`../round1/10-研究反思与升级计划.md`](../round1/10-研究反思与升级计划.md)：定义了为什么必须从第一轮升级
@@ -62,9 +68,9 @@
 - [`../round2/19-brownfield 最小 durable context stack 与成立条件.md`](../round2/19-brownfield%20最小%20durable%20context%20stack%20与成立条件.md)：把第二轮结论压回了 `brownfield` 工程条件
 - [`../round2/20-社区与开源采纳证据补强.md`](../round2/20-社区与开源采纳证据补强.md)：说明公开生态里已经出现 repo-local durable context 的真实增长信号
 
-所以未来如果开 `round3`，README 里必须明确写出两件事：
+这一轮现在已经明确承接两件事：
 
-- 它具体承接了 `round2` 的哪一个未闭合问题
+- 它具体承接了 `round2` 的哪个未闭合问题
 - 它为什么不能只作为 `round2` 的补丁，而必须单开一轮
 
 更具体地说，`round2` 的尾巴其实已经把 `round3` 的方向暗示出来了：
@@ -83,7 +89,7 @@
 
 ## round3 研究问题应该怎样收窄
 
-如果启动 `round3`，问题不应再写成宽泛的：
+这一轮的问题不应再写成宽泛的：
 
 - `Aider vs Wiki`
 
@@ -99,8 +105,13 @@
 
 ## 当前最可能的 round3 方向
 
+- Phase 0 先冻结验证假设、样本分层、组织前提、反因果检查和证据评分
 - 补第三方企业/团队公开复盘，专看 `brownfield` 大仓理解与协作
 - 找失败案例：什么时候 durable context 反而变成污染层
 - 真正执行或整理 `同仓同题` 型任务验证，但任务必须是 `brownfield` 问题，不是 greenfield feature 开发
 - 把问题从 `Aider vs Wiki` 正式升级成：
   `brownfield` 下的 `precision navigation vs durable context stack`
+
+## 文件
+
+- `21-round3 验证假设-样本分层与证据评分.md`

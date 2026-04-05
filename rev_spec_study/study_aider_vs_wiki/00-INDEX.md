@@ -12,7 +12,7 @@
 
 - `round1/`：第一轮基础研究
 - `round2/`：第二轮强化论证
-- `round3/`：后续轮次预留
+- `round3/`：第三轮 brownfield 验证升级
 
 - `round1/00-README.md`
 - `round1/01-统一指标对照表.md`
@@ -37,15 +37,17 @@
 - `round2/19-brownfield 最小 durable context stack 与成立条件.md`
 - `round2/20-社区与开源采纳证据补强.md`
 - `round3/00-README.md`
+- `round3/21-round3 验证假设-样本分层与证据评分.md`
 
 ## 当前阶段
 
-`第二轮：深挖证据链进行中`
+`第三轮：Phase 0 继承假设冻结进行中`
 
 ## 当前判断
 
 - 第一轮已经把结构搭正，第二轮已经把论点压硬，并补上了动态时间轴、外部例子、community/open-source 证据和成立条件。
-- 现在最值得继续推进的，不是再回到泛化对比，而是决定第三轮是做真实任务实验，还是补更多企业私有采用证据。
+- `round3` 已经启动，当前不再回头证明公共趋势，而是先冻结验证假设、样本分层、组织前提、反因果检查与证据评分。
+- 下一步重点不是泛搜材料，而是按 Phase 0 判尺去收第三方 `brownfield` 案例与失败样本。
 
 ## 当前已落盘产物
 
@@ -71,6 +73,7 @@
 - `round2/19-brownfield 最小 durable context stack 与成立条件.md`
 - `round2/20-社区与开源采纳证据补强.md`
 - `round3/00-README.md`
+- `round3/21-round3 验证假设-样本分层与证据评分.md`
 
 ## 更新规则
 
