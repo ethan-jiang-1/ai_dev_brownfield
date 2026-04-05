@@ -1,14 +1,14 @@
 # round3
 
-> 状态：执行中
+> 状态：已完成
 > 说明：这一层不再是预留目录，而是正式承接 `brownfield` 主问题上的第三轮验证升级。
 > 当前前置：[`../round2/00-README.md`](../round2/00-README.md)
 > round3 计划：[`../../plan/PLAN-aider-vs-wiki-round3-brownfield-验证升级.md`](../../plan/PLAN-aider-vs-wiki-round3-brownfield-验证升级.md)
 
 ## 当前阶段
 
-- `Phase 3：任务-系统类型矩阵继续复核中`
-- `Phase 4-5：已根据 Phase 3 新证据回写到 v1，待最终复核`
+- `Round 3：已完成`
+- `24/25/26` 已定稿
 - 前置完成：
   [`21-round3 验证假设-样本分层与证据评分.md`](21-round3%20验证假设-样本分层与证据评分.md)
   [`22-brownfield 第三方公开案例证据表.md`](22-brownfield%20第三方公开案例证据表.md)
@@ -17,7 +17,7 @@
   [`24-brownfield 任务-系统类型 证据矩阵.md`](24-brownfield%20任务-系统类型%20证据矩阵.md)
   [`25-brownfield 结论收拢与判决矩阵.md`](25-brownfield%20结论收拢与判决矩阵.md)
   [`26-brownfield 验证升级最终总稿.md`](26-brownfield%20验证升级最终总稿.md)
-- 当前状态：`24/25/26` 已从 `v0` 回写到当前 `v1`，但都还需要继续复核，暂不视为最终完成
+- 当前状态：`24/25/26` 已由 `v0` 工作稿收束为定稿；残余未决问题已写入 `26` 文末
 
 ## 推进方式
 
@@ -152,4 +152,6 @@
 - `../reference/paper-failed-agentic-prs-github.md`
 - `../reference/paper-logiclens-multi-repo-semantic-graph.md`
 - `../reference/platform-sourcegraph-shared-intelligence-layer.md`
+- `../reference/paper-risky-maintainers-breaking-changes.md`
+- `../reference/paper-agile-v-compliance-ready-engineering.md`
 - `../reference/paper-codedelegator-context-pollution.md`

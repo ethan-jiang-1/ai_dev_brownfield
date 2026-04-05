@@ -1,12 +1,12 @@
 # brownfield 结论收拢与判决矩阵
 
-> 状态：执行中（`v1`，已补 `T2/T4/B4` 判决边界，待进一步复核）
+> 状态：已完成（定稿）
 > 轮次：第三轮
 > Phase：4
 > 目的：把 `21-24` 的判断压成统一的 `brownfield` 判决框架，不再停留在“有很多案例、也有很多失败模式”的材料状态
 > 时间窗口：核心证据默认只取 `2025-06-01` 之后，且优先 `2026`
 
-> 说明：当前版本已根据 `24` 的第二轮任务级补证，回写了复杂 bug 的例外边界、`B4` 的治理层约束，以及 `T4` 的 clean handoff / state separation 判决；但尚未完成本阶段应有的进一步复核，因此暂不视为最终完成稿。
+> 说明：当前版本已完成本阶段应有的判决收拢；复杂 bug 的例外边界、`B4` 的治理层约束，以及 `T4` 的 clean handoff / state separation 判决都已吸收进统一框架。文末保留的内容是残余边界，不再阻塞本阶段定稿。
 
 ## 一、先给当前中心句
 
@@ -216,8 +216,8 @@
 最典型的几类情况：
 
 1. EPAM / Spec Kit 这类案例里，真正发力的是 `spec + plan + review` 的整套协作链，而不是文档单层。
-2. Kiro / Debug2Fix / Claude bug-fixing / Failed Agentic PRs 这类材料里，收益更主要来自 property boundary、runtime debugging、validation 和 review dynamics，而不是更厚的知识层。
-3. Salesforce / Dual-Helix / ContextCov 这类 `B4` 材料里，真正重要的是把隐性规则、行为协议和治理约束外化，甚至转成 executable guardrails，而不是堆更多背景说明。
+2. Kiro / Debug2Fix / Claude bug-fixing / Failed Agentic PRs / Risky Maintainers 这类材料里，收益更主要来自 property boundary、runtime debugging、validation、review dynamics 和 breaking-change control，而不是更厚的知识层。
+3. Salesforce / Dual-Helix / ContextCov / Agile V 这类 `B4` 材料里，真正重要的是把隐性规则、行为协议和治理约束外化，甚至转成 executable guardrails、approval gates 或 audit artifacts，而不是堆更多背景说明。
 4. LACY 这类 onboarding 案例里，真正强的是 expert-guided tours，而不是“AI 单独读代码”。
 5. Claw-Stack / Anthropic / CodeDelegator / yduman 这类 continuity 材料里，真正重要的是 handoff、compaction 和 orchestration design，而不是静态 memory file 本身。
 6. Armin 这类 rollback 复盘里，真正值得记住的不是“又造了什么 helper”，而是哪些 helper 最后没有留下来。
@@ -240,9 +240,9 @@
 6. `B4` 业务知识重而代码表达弱，是 durable context 最有价值的系统类型之一。
 7. `S3` 平台化 stack 当前还不能当默认建议。
 
-## 九、当前仍是强推断、不是硬证的部分
+## 九、残余边界、不是已踩实部分
 
-下面这些判断我认为还只是强推断：
+下面这些判断仍应保留为残余边界：
 
 1. `S3` 在大企业私有大仓里的真实 ROI 边界到底在哪里；当前更多看到的是 graph / shared substrate 的技术吸引力和平台叙事，而不是长期团队 ROI 对照。
 2. `T2` 旧 bug 修复场景下，`N0 -> S1` 的触发频率边界到底在哪里，当前仍缺企业公开对照；但其机制本身已经不算弱推断，而且真实大样本 PR 也已说明 bug-fix 是偏难任务类型。

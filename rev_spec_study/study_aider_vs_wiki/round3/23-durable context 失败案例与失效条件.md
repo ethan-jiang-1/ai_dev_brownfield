@@ -116,6 +116,8 @@
   - validation 已经成为主流 agent 平台的默认组成层
 - [`paper-failed-agentic-prs-github.md`](../reference/paper-failed-agentic-prs-github.md)
   - 真实 GitHub agent PR 里，bug-fix / performance 任务表现最差；没 merge 的 PR 更常不过 CI/CD，也暴露出 review dynamics 的重要性
+- [`paper-risky-maintainers-breaking-changes.md`](../reference/paper-risky-maintainers-breaking-changes.md)
+  - 维护任务比生成任务更容易引入 breaking changes；reported confidence 也不能替代 review / verification
 
 失效机理：
 
@@ -126,6 +128,7 @@
 对 `brownfield` 的直接含义：
 
 - tests / lint / review / compiler feedback 不是附加层，而是 durable context 成立的底座之一
+- maintenance task 尤其不能把“看起来合理”误当成“不会破坏行为边界”
 
 ### F4：隐性约束未外化失败
 

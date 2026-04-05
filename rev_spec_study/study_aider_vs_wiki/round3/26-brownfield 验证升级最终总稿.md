@@ -1,12 +1,12 @@
 # brownfield 验证升级最终总稿
 
-> 状态：执行中（`v1`，已根据 `24/25` 补证回写总稿，待最后总复核）
+> 状态：已完成（定稿）
 > 轮次：第三轮
 > Phase：5
 > 目的：把 `round3` 从 progressive validation 收束成一份最终结论稿，明确 `brownfield` 下 `precision navigation` 与 `durable context stack` 的最终关系、成立边界与推荐路线
 > 时间窗口：核心证据默认只取 `2025-06-01` 之后，且优先 `2026`
 
-> 说明：这一稿已根据 `24/25` 的第二轮补证，回写了复杂 bug 的例外边界、`B4` 的治理层判断，以及 `T4` 的 clean handoff / state separation 收束；但由于 `24/25` 仍需继续复核，本稿也应视为收束中的版本，不能当作最终定稿。
+> 说明：这一稿已吸收 `24/25` 的任务矩阵与判决矩阵结果，作为 `round3` 的最终总稿定稿；文末保留的只是残余未决问题，不影响本轮最终结论成立。
 
 ## 一、最终中心句
 
@@ -158,6 +158,7 @@
 - path-specific rules
 - executable protocol / governance rule
 - institutional knowledge unit
+- audit-ready artifact loop
 - task rationale
 
 ## 三、`round3` 修正了 `round2` 的哪些表述
@@ -351,9 +352,9 @@
 5. 验证弱：先补验证，不急着升重知识层
 6. 高共享、高复杂、高纪律：再考虑 `S3`
 
-## 七、当前还保留哪些边界
+## 七、残余未决问题
 
-即使到 `round3` 最终稿，我也要保留三个边界。
+即使到 `round3` 定稿，我也仍保留四个未决问题。
 
 ### 边界 1
 
@@ -366,6 +367,10 @@
 ### 边界 3
 
 - 多团队共享知识服务何时明显优于高质量 `S2`，当前还缺够硬的公开对照
+
+### 边界 4
+
+- explicit rollback / abandon story 现在已有个人高质量公开复盘，但团队级公开复盘仍少
 
 所以 `round3` 的价值不是“把一切都判死”，而是：
 

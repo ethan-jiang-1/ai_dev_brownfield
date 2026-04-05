@@ -103,20 +103,22 @@
 - `reference/paper-failed-agentic-prs-github.md`
 - `reference/paper-logiclens-multi-repo-semantic-graph.md`
 - `reference/platform-sourcegraph-shared-intelligence-layer.md`
+- `reference/paper-risky-maintainers-breaking-changes.md`
+- `reference/paper-agile-v-compliance-ready-engineering.md`
 - `reference/paper-codedelegator-context-pollution.md`
 
 ## 当前阶段
 
-`第三轮：24/25/26 已从 v0 回写到当前 v1，继续补调查与复核中`
+`第三轮：已完成，24/25/26 已定稿`
 
 ## 当前判断
 
 - 第一轮已经把结构搭正，第二轮已经把论点压硬，并补上了动态时间轴、外部例子、community/open-source 证据和成立条件。
-- `round3` 已完成 Phase 0-2；`24/25/26` 已从首版 `v0` 综合稿回写到当前 `v1`，但仍需继续复核，不应视为最终定稿。
+- `round3` 已完成 Phase 0-5；`24/25/26` 已从首版 `v0` 综合稿收束为定稿。
 - 从这一轮开始，重要材料不只落在 `round*/` 文稿里，也同步落到 `reference/*.md`。
 - 当前已补到一批 `2026` 的漂移、memory 膨胀、compaction / handoff source card。
 - 当前已补到 `2025-12` 到 `2026-03` 的 bug localization / debugging / summaries / governance / rollback / graph / context pollution source card，并已回写 `23/24/25/26`。
-- 当前重点是继续复核 `24/25/26` 的边界，而不是直接视为 round3 已闭合。
+- 当前 `round3` 已闭合；残余未决问题已在 `26` 中显式保留。
 
 ## 当前已落盘产物
 
@@ -207,6 +209,8 @@
 - `reference/paper-failed-agentic-prs-github.md`
 - `reference/paper-logiclens-multi-repo-semantic-graph.md`
 - `reference/platform-sourcegraph-shared-intelligence-layer.md`
+- `reference/paper-risky-maintainers-breaking-changes.md`
+- `reference/paper-agile-v-compliance-ready-engineering.md`
 - `reference/paper-codedelegator-context-pollution.md`
 
 ## 更新规则

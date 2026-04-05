@@ -1,6 +1,6 @@
 # phase3-brownfield 任务-系统类型矩阵底稿
 
-> 状态：执行中
+> 状态：已产出
 > 用途：给 `round3/24-brownfield 任务-系统类型 证据矩阵.md` 提供可复用底稿，把每类任务背后的主要证据、失败提醒和推荐路径先压到本地
 
 ## 一、路径标签
@@ -68,6 +68,8 @@
   - 在多仓微服务里，NL summaries 可显著优于 raw-code-first 路径
 - [`paper-failed-agentic-prs-github.md`](paper-failed-agentic-prs-github.md)
   - 真实 GitHub agent PR 里，bug-fix 任务更难 merge；没 merge 的 PR 更大、更跨文件，也更常卡在 CI / review
+- [`paper-risky-maintainers-breaking-changes.md`](paper-risky-maintainers-breaking-changes.md)
+  - 维护任务比生成任务更容易出现 breaking changes，尤其 refactoring / chore
 
 ### 主要失败提醒
 
@@ -105,6 +107,8 @@
   - 结构正确和系统正确不是一回事；hidden rules / cumulative constraints 必须外化
 - [`paper-dual-helix-webgis-governance.md`](paper-dual-helix-webgis-governance.md)
   - 业务约束重时，knowledge / behavior / skills 三轨治理比纯结构分析更稳
+- [`paper-agile-v-compliance-ready-engineering.md`](paper-agile-v-compliance-ready-engineering.md)
+  - compliance-heavy 系统里，verification / approval / audit artifact generation 必须嵌入主流程
 - [`paper-sgagent-repository-software-repair.md`](paper-sgagent-repository-software-repair.md)
   - repository-level maintenance 需要更强的 global contextual awareness
 - [`paper-reporepair-documentation-enhanced-repair.md`](paper-reporepair-documentation-enhanced-repair.md)

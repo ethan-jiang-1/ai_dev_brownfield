@@ -1,12 +1,12 @@
 # brownfield 任务-系统类型 证据矩阵
 
-> 状态：执行中（`v1`，已补 `T2/T3/T4` 任务级证据，待整体复核）
+> 状态：已完成（定稿）
 > 轮次：第三轮
 > Phase：3
 > 目的：把 `21/22/23` 已经得到的判断压回实际任务，而不是继续停留在“durable context 有时有效、有时失效”的抽象层
 > 时间窗口：核心证据默认只取 `2025-06-01` 之后，且优先 `2026`
 
-> 说明：当前版本在首版矩阵基础上，已补进一轮 `2026` 的 bug repair / governance / context pollution 任务证据；但还没有完成它本阶段应有的进一步复核，因此暂不视为最终完成稿。
+> 说明：当前版本已完成本阶段应有的任务级补证与矩阵化收束；`2025-12` 到 `2026-03` 的 bug repair / governance / graph / context pollution 证据已压回矩阵，作为 `Phase 3` 定稿保留。残余边界仍会在文末显式保留，但不再阻塞本阶段结论成立。
 
 ## 一、先给当前最稳的判断
 
@@ -162,6 +162,7 @@
 - [`../reference/tool-kiro-bug-fix-paradox.md`](../reference/tool-kiro-bug-fix-paradox.md) 与 [`../reference/blog-yduman-agentic-coding-brownfield.md`](../reference/blog-yduman-agentic-coding-brownfield.md) 说明：复杂 bug 修复经常要补 `Bugfix document`、`fix-attempt file`、preservation tests 和人工验证，而不是直接跳 patch。
 - [`../reference/paper-reporepair-documentation-enhanced-repair.md`](../reference/paper-reporepair-documentation-enhanced-repair.md) 与 [`../reference/paper-microservice-bug-localization-nl-summaries.md`](../reference/paper-microservice-bug-localization-nl-summaries.md) 则补充：一旦进入 repository / multi-repo repair，真正有价值的不是原始全仓上下文，而是 hierarchical docs / summaries 这类中间表示。
 - [`../reference/paper-failed-agentic-prs-github.md`](../reference/paper-failed-agentic-prs-github.md) 再给了一层现实校准：真实 GitHub agent PR 里，bug-fix 本身就是 merge success 偏低的一类；一旦改动变大、跨文件，CI/CD 和 review dynamics 会明显左右结果。
+- [`../reference/paper-risky-maintainers-breaking-changes.md`](../reference/paper-risky-maintainers-breaking-changes.md) 进一步补强：维护任务，尤其 refactoring / chore，比生成任务更容易引入 breaking changes，所以 preservation boundary 和 regression discipline 不应被低估。
 - [`23-durable context 失败案例与失效条件.md`](23-durable%20context%20失败案例与失效条件.md) 的 `F6` 说明：若瓶颈本来只是定位和回归，先堆 knowledge layer 往往是错误投资。
 
 当前判断：
@@ -200,6 +201,7 @@
 - [`22-brownfield 第三方公开案例证据表.md`](22-brownfield%20第三方公开案例证据表.md) 里的 EPAM、LegacyTranslate、Model-Driven、Guru 都支持：一旦任务跨模块，单纯导航开始不够，planning + grounding + validation 更重要。
 - [`../reference/platform-salesforce-brownfield-agentic-ai.md`](../reference/platform-salesforce-brownfield-agentic-ai.md) 明确说明：在 `brownfield` 系统里，编译通过和局部测试通过，不等于满足累计约束；真正贵的是 `why / trade-offs / hidden rules`。
 - [`../reference/paper-dual-helix-webgis-governance.md`](../reference/paper-dual-helix-webgis-governance.md) 进一步补强：在 domain constraints 重的系统里，需要 externalized knowledge、behavior protocol 和治理层，而不是只补结构分析。
+- [`../reference/paper-agile-v-compliance-ready-engineering.md`](../reference/paper-agile-v-compliance-ready-engineering.md) 再补一条更制度化的证据：对 compliance-heavy 系统，verification、approval 和 audit artifact generation 必须嵌入交付循环，而不能事后补。
 - [`../reference/paper-sgagent-repository-software-repair.md`](../reference/paper-sgagent-repository-software-repair.md) 也支持：repository-level maintenance 的关键，不只是“找到地方改”，而是逐步补全 global contextual awareness。
 - [`../reference/paper-reporepair-documentation-enhanced-repair.md`](../reference/paper-reporepair-documentation-enhanced-repair.md) 与 [`../reference/paper-microservice-bug-localization-nl-summaries.md`](../reference/paper-microservice-bug-localization-nl-summaries.md) 进一步说明：对跨文件 / 多仓任务，更有效的不是 raw-code-first，而是可路由、可分层、可解释的 semantic abstraction。
 - [`23-durable context 失败案例与失效条件.md`](23-durable%20context%20失败案例与失效条件.md) 里的 `F2/F3/F4` 说明：跨模块任务最怕 stale docs、无验证闭环和隐藏约束未外化。
@@ -327,19 +329,20 @@
 
 6. 当前公开证据更支持“从 `N0` 升到 `S1/S2`”，不强支持“直接跳到 `S3`”。  
 
-## 十一、当前不足
+## 十一、残余边界
 
-这一版矩阵仍有四类缺口：
+这一版矩阵仍保留四类边界：
 
-1. `2026` 的 bug localization / debugging / repair workflow 已补强 `T2` 机制证据，但直接企业任务对照样本仍少于 `T1/T4/T5`。
-2. 显式写出“我们后来回滚/弃用某种 context 结构”的案例还不够多。
-3. `B4` 的治理型 brownfield 公开材料虽有补强，但跨行业、可复核样本仍有限。
+1. `2025-12` 到 `2026-03` 的 bug localization / debugging / repair workflow 已补强 `T2` 机制证据，但直接企业任务对照样本仍少于 `T1/T4/T5`。
+2. 显式写出“我们后来回滚/弃用某种 context 结构”的案例仍然偏少，尤其缺团队级公开复盘。
+3. `B4` 的治理型 brownfield 公开材料虽有补强，且已覆盖 Salesforce / WebGIS / compliance-ready framework / institutional knowledge 等不同形态；但跨行业、可复核样本仍有限。
 4. `S3` 平台化 stack 的公开可复核证据，仍明显弱于 `S1/S2`。
 
-所以这份矩阵当前最适合被视为：
+所以这份矩阵应被视为：
 
-- `Phase 3` 的首版判读底图
+- `Phase 3` 的最终判读底图
 
-而不是：
+而不是整轮的最终裁决稿；最终收束见：
 
-- 最终裁决稿
+- `25-brownfield 结论收拢与判决矩阵.md`
+- `26-brownfield 验证升级最终总稿.md`

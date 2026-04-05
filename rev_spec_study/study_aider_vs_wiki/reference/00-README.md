@@ -56,14 +56,14 @@
 
 ## 当前状态
 
-- `round3` 正在执行
+- `round3` 已完成
 - Phase 1 开始后，重要第三方 `brownfield` 案例会同步落到这里
 - Phase 2 现在也已经同步沉淀 `2026` 的失败 / 漂移 / bloat / compaction source card
 - Phase 3 已开始沉淀任务-系统类型矩阵底稿，供后续判决矩阵复用
 - Phase 4 已开始沉淀判决矩阵底稿，供最终总稿收束复用
-- Phase 3-5 已把 `2025-12` 到 `2026-03` 的 bug repair / summaries / governance / rollback / graph / context pollution source card 回写进 `23/24/25/26`，相关文稿当前均为待复核状态
+- Phase 3-5 已把 `2025-12` 到 `2026-03` 的 bug repair / summaries / governance / rollback / graph / context pollution source card 回写进 `23/24/25/26`，相关文稿已完成 round3 定稿
 
-## 本轮已补的 2026 重点 source cards
+## 本轮已补的 2025-12 到 2026 重点 source cards
 
 - `paper-cognigent-bug-localization-dynamic-cognition.md`
 - `paper-sgagent-repository-software-repair.md`
@@ -82,6 +82,8 @@
 - `paper-failed-agentic-prs-github.md`
 - `paper-logiclens-multi-repo-semantic-graph.md`
 - `platform-sourcegraph-shared-intelligence-layer.md`
+- `paper-risky-maintainers-breaking-changes.md`
+- `paper-agile-v-compliance-ready-engineering.md`
 - `paper-codedelegator-context-pollution.md`
 
 这些卡片已经回写到：
