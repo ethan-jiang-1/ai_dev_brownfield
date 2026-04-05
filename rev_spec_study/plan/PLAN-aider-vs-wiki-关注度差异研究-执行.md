@@ -109,7 +109,7 @@
 
 ### 当前阶段
 
-`第二轮：强论点层已产出`
+`第二轮：深挖证据链已产出`
 
 ### 已完成
 
@@ -142,23 +142,25 @@
   - `study_aider_vs_wiki/round2/14-能力跃迁-方法跃迁-热度跃迁机制图.md`
   - `study_aider_vs_wiki/round2/15-实验落地准备清单.md`
   - `study_aider_vs_wiki/round2/16-互联网碎片证据整合.md`
+  - `study_aider_vs_wiki/round2/17-时间轴迁移证据链.md`
+  - `study_aider_vs_wiki/round2/18-外部实验与团队实践证据表.md`
+  - `study_aider_vs_wiki/round2/19-brownfield 最小 durable context stack 与成立条件.md`
 
 ### 正在做
 
-- 检查第二轮文稿是否已经把中心论点压硬
-- 检查实验是否具备真正开跑前提
-- 检查互联网碎片证据是否足以把问题从 `Aider vs Wiki` 推进到 `precision navigation vs durable context stack`
-- 准备决定下一步是进入实验执行，还是继续补企业私有采用样本
+- 收束第二轮文稿，避免重新回到泛泛补材料
+- 判断新增证据是否已经足够把问题稳定推进到 `precision navigation vs durable context stack`
+- 判断下一步更适合进入真实任务实验，还是继续补企业私有采用样本
 - 保持研究目录和执行计划同步
 
 ### 下一步
 
-1. 第二轮优先做“强论点重写”，把主判断压硬。
-2. 增加“反方最强论点与逐条回应”。
-3. 设计“同仓同题实验”，验证 `repo map / wiki / agentic execution` 的任务级差异。
-4. 用互联网碎片证据判断：当前更该研究的是 `wiki product`，还是更大的 `durable context stack`。
-5. 如果仍要实验，再满足实验前提：选仓、任务判题单、记录模板。
-6. 完成以上步骤后，再决定是否直接执行实验，或继续扩企业样本和更广社区信号。
+1. 以 `17 / 18 / 19` 为基底，检查第二轮是否已经具备完整闭环。
+2. 如果闭环已基本成立，就决定是否正式开启 `round3`。
+3. `round3` 若开启，优先方向不是继续平铺资料，而是：
+   - 真实任务实验
+   - 或企业私有采用证据补强
+4. 如果暂不开 `round3`，则只做小幅整稿，不再无限扩样。
 
 ### 当前风险
 
