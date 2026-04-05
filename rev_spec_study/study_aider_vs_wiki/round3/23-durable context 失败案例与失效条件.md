@@ -1,452 +1,213 @@
-# durable context 失败案例与失效条件
+# 知识沉淀的失败案例与失效条件
 
 > 状态：已产出
 > 轮次：第三轮
 > Phase：2
-> 目的：不只证明 durable context 在哪些条件下有效，也明确它在什么条件下会失效、退化成污染层，或者根本不值得做重
-> 时间窗口：核心证据默认只取 `2025-06-01` 之后，且优先 `2026`
+> 时间窗口：核心证据主要来自 2025-06-01 之后，优先 2026 年材料
 
-## 一、先下判断
+## 这份文稿是做什么的
 
-到 Phase 2 为止，我认为现在最稳的判断不是：
+上一份文稿（22）看的是"什么时候知识沉淀有效"。这份文稿专门看另一面：**知识沉淀什么时候会出问题，甚至帮倒忙**。
 
-- durable context 很重要，所以应该多做
+这不是为了说"知识沉淀没用"，而是为了回答一个更实用的问题：**在哪些情况下我应该暂缓或减少投入，先解决别的问题？**
 
-而是：
+---
 
-- durable context 只有在少数工程条件同时满足时才会产生复利
-- 一旦缺少这些条件，它最常见的退化路径不是“没什么帮助”，而是：
-  - 让 agent 更忙
-  - 让错误更自信
-  - 让团队更难区分什么是真的、什么是旧的
+## 一、最重要的一个结论
 
-也就是说，durable context 的真正风险不是“投入白费”，而是：
+把所有失败案例分析完之后，最稳的判断是：
 
-- 它会把错误知识、错误范围、错误假设做成可复用资产
+> **知识沉淀的真正风险不是"投入白费"，而是：它会把错误的知识、错误的假设做成"可复用资产"，然后以更高的效率传播错误。**
 
-这正是 `H4` 要验证的核心。
+也就是说，"有了文档之后什么都更好"这个直觉是错的。有些情况下，有文档比没文档更危险——因为 AI 会更自信地引用那些可能已经过时或有误的信息。
 
-## 二、当前最清晰的 6 类失败模式
+---
 
-### F1：大而全总说明书失败
+## 二、先做一个自测
 
-表现：
+> 在读下面的具体失败模式之前，先回答这五个问题。答案越多是"是"，你踩坑的风险越高。
 
-- context file 很长
-- 既写架构、又写流程、又写命令、又写约定
-- 但 agent 既抓不住重点，也不能把规则稳定映射到当前任务
+| 问题 | 你的情况 |
+|---|---|
+| 1. 你们的规则/说明文档上次更新是什么时候？超过一个月了吗？ | |
+| 2. 你们写了很多说明文件，但放在一个大文件里，而不是按模块分开？ | |
+| 3. AI 工具出错了，你们主要靠"再解释一遍"而不是靠测试或 lint 来发现？ | |
+| 4. 系统里最重要的规则（比如"这里为什么不能这样改"）主要存在老员工脑子里，没有写下来？ | |
+| 5. 跨会话继续一个任务时，你主要靠 AI 自己"记得"，而不是有明确的交接摘要？ | |
 
-当前证据：
+---
 
-- [`news-infoq-agents-context-file-value-review.md`](../reference/news-infoq-agents-context-file-value-review.md)
-  - LLM 生成的 context file 比无 context file 平均还差
-  - 人工文件只有边际收益，且会增加成本
-- [`paper-evaluating-agents-md-context-files.md`](../reference/paper-evaluating-agents-md-context-files.md)
-  - 论文摘要直接下结论：不必要的 context-file requirements 会让任务更难，并把成本拉高 `20%+`
-- [`blog-addy-stop-using-init-agents-md.md`](../reference/blog-addy-stop-using-init-agents-md.md)
-  - `/init` 默认产出的 repo overview 往往是可发现信息的重复；根级单文件还会把不同模块和不同任务的规则混在一起
-- [`tool-github-agents-md-lessons-2500-repos.md`](../reference/tool-github-agents-md-lessons-2500-repos.md)
-  - GitHub 反复强调命令具体、边界明确、示例优先，而不是大段概述
-- [`blog-hackafterdark-monolith-modernization-agents.md`](../reference/blog-hackafterdark-monolith-modernization-agents.md)
-  - 直接反对大一统 `AGENTS.md`
+## 三、六种常见的失败模式
 
-失效机理：
+### 失败模式 1：把一切塞进一个大文件
 
-- 大文件通常把“模型可推断的常识”和“模型不可推断的项目私有规则”混在一起
-- 自动生成的 repo overview 会和代码、README 形成重复来源，徒增核对成本
-- flat static file 还会把与当前任务无关的全局规则长期常驻
-- 最后变成 token 噪音，不是行动约束
+**症状**：一份又长又全的"项目说明文件"——架构说明、开发规范、命令参考、历史背景全都在里面。
 
-对 `brownfield` 的直接含义：
+**你会在什么情况下踩这个坑**：团队觉得"把项目知识都写下来"是好事，于是积极地往一个文件里加内容，最后这个文件变成了几百行的"百科全书"。
 
-- 如果要做 instructions，优先做短入口 + 分层 rules
-- root file 更像 routing / protocol file，不像项目圣经
-- 不是先做项目圣经
+**真正发生了什么**：AI 工具读到这类文件时，无法区分哪些规则和当前任务相关——结果要么忽略整个文件，要么把所有规则都带进来，造成"噪音"而不是"帮助"。实验数据显示，AI 自动生成的此类概览文件，平均效果比没有文件还差；即使是人工编写的，带来的边际收益也很有限，但成本（维护负担）是真实的。
 
-### F2：文档陈旧化失败
+**怎么避免**：
+- 根级文件只做"路由"——告诉 AI 去哪里找什么，而不是把所有内容都塞进来
+- 按模块/按任务类型分开写规则文件，而不是一个全局文件
+- GitHub 的实践数据表明：**命令具体、边界明确、用示例说明**，比大段描述有效得多
 
-表现：
+---
 
-- 文档曾经有价值
-- 但仓库变化后无人更新
-- agent 继续把过期规则当当前事实
+### 失败模式 2：文件写了就不更新
 
-当前证据：
+**症状**：曾经准确的文档，随着代码演化变得过时，但 AI 工具还在引用它，而且表现得很自信。
 
-- [`tool-github-copilot-agentic-memory.md`](../reference/tool-github-copilot-agentic-memory.md)
-  - GitHub 明说 stale memory 是第一类现实风险，所以做 citations + read-time verification
-- [`news-infoq-stale-code-intelligence.md`](../reference/news-infoq-stale-code-intelligence.md)
-  - repository-specific knowledge 会 stale，通用模型无法自动修正
-- [`enterprise-epam-spec-kit-brownfield-portal.md`](../reference/enterprise-epam-spec-kit-brownfield-portal.md)
-  - stale repo docs 会直接污染 Constitution
-- [`blog-buildmvpfast-repository-intelligence-2026.md`](../reference/blog-buildmvpfast-repository-intelligence-2026.md)
-  - stale index 是明确风险
-- [`blog-aliou-coding-agents-team-scale.md`](../reference/blog-aliou-coding-agents-team-scale.md)
-  - 从 `Kysely` 切到 `Drizzle` 之后，短小的 `AGENTS.md` 也会因过期命令持续制造错路，而且 agent 的自我纠正会把问题藏起来
-- [`blog-addy-stop-using-init-agents-md.md`](../reference/blog-addy-stop-using-init-agents-md.md)
-  - 即使 fresh file 在实验里都可能拖后腿，真实世界里几个月没维护过的文件只会更糟
+**你会在什么情况下踩这个坑**：团队在某次冲刺里认真写了一批文档，但之后随着功能迭代，没有人专门负责更新这些文档，它们就慢慢过时了。
 
-失效机理：
+**真正发生了什么**：一个真实案例：一个团队把数据库查询库从 Kysely 换成了 Drizzle，但 AGENTS.md 里还是 Kysely 的用法。AI 工具基于过时的指令生成代码，有时候甚至能靠读代码"自我纠正"——但这反而把问题藏了起来，让团队更晚才发现文档已经失效。这类问题不会立刻报错，而是积累成"inference tax"（额外的推理成本）和"hidden wrong turns"（隐形的错误路径）。
 
-- 旧文档给 agent 一个过度自信但错误的 prior
-- agent 偶尔能靠读代码自我纠错，但这反而会延缓团队发现文档已经 stale
-- 错误不一定立即显现，往往在跨模块任务里才爆炸
+**怎么避免**：
+- 必须有人明确负责维护文档（不是"大家都负责"）
+- 建立定期的"文档漂移审查"节奏，而不是等出问题再修
+- GitHub Copilot 等工具已经把"读取时验证引用是否还有效"作为内置机制——这本身说明 stale context 是普遍问题
 
-对 `brownfield` 的直接含义：
+---
 
-- durable context 没有 freshness loop，比没有 durable context 更危险
-- freshness loop 不是“有空再补”，而是要有 owner、cadence 和 drift audit
+### 失败模式 3：有文档，但没有验证
 
-### F3：无验证回路失败
+**症状**：规则、说明、记忆文件都有，但没有测试、lint、代码审核、编译器反馈作为验证机制。
 
-表现：
+**你会在什么情况下踩这个坑**：团队投入了时间写规范文档，觉得"AI 知道规范了"，但同时测试覆盖率很低，代码审核也不够严格。
 
-- 文档、spec、memory 都有
-- 但没有 tests / lint / review / compiler feedback 去校正
+**真正发生了什么**：一个 28 万行代码的企业门户项目数据：在有文档、有 spec、有计划，但缺少中间验证检查的情况下，AI 生成代码的累计质量会下降到约 33% 的可用率。另一个案例是一家公司发现，用 AI 工具辅助写代码之后，bug 数量反而增加了——真正改善的转折点，是引入了 PR 阶段的 AI 代码审核。
 
-当前证据：
+**为什么会这样**：知识文档只能提高 AI 的"自我一致性"（内部叙事连贯），但不能保证它和真实系统的行为一致。**测试和审核才是连接"AI 认为正确"和"系统实际正确"的桥梁**。
 
-- [`enterprise-salesrabbit-acquisition-legacy-review.md`](../reference/enterprise-salesrabbit-acquisition-legacy-review.md)
-  - AI coding tools 先引入更多 bug，真正改善来自 PR-stage review
-- [`enterprise-epam-spec-kit-brownfield-portal.md`](../reference/enterprise-epam-spec-kit-brownfield-portal.md)
-  - 无中间检查时 cumulative quality 掉到约 `33%`
-- [`enterprise-c3-legacy-code-translation-modernization.md`](../reference/enterprise-c3-legacy-code-translation-modernization.md)
-  - verifier role 是整个 pipeline 的必要组成
-- [`tool-github-copilot-validation-tools.md`](../reference/tool-github-copilot-validation-tools.md)
-  - validation 已经成为主流 agent 平台的默认组成层
-- [`paper-failed-agentic-prs-github.md`](../reference/paper-failed-agentic-prs-github.md)
-  - 真实 GitHub agent PR 里，bug-fix / performance 任务表现最差；没 merge 的 PR 更常不过 CI/CD，也暴露出 review dynamics 的重要性
-- [`paper-risky-maintainers-breaking-changes.md`](../reference/paper-risky-maintainers-breaking-changes.md)
-  - 维护任务比生成任务更容易引入 breaking changes；reported confidence 也不能替代 review / verification
+**怎么避免**：
+- 测试不是附加项，是知识沉淀能不能发挥作用的前提条件
+- 对于很少有测试的老系统（B3 类），应该优先补测试，而不是优先写知识文档
+- 把 CI/CD 和代码审核看作知识沉淀的"校验器"
 
-失效机理：
-
-- knowledge layer 只能提高“自我一致性”
-- 不能自动保证“和真实系统一致”
-- 在真实仓库里，CI/CD 和 reviewer engagement 本身就会决定 agent 产物是否被接受
-
-对 `brownfield` 的直接含义：
+---
 
-- tests / lint / review / compiler feedback 不是附加层，而是 durable context 成立的底座之一
-- maintenance task 尤其不能把“看起来合理”误当成“不会破坏行为边界”
-
-### F4：隐性约束未外化失败
+### 失败模式 4：把代码搜索到了，但关键的"为什么"没沉淀
 
-表现：
+**症状**：AI 工具能找到相关的代码文件，但做出的修改不对——因为不知道这里为什么不能按常规方式改。
 
-- agent 拿到了很多代码和很多概览
-- 但真正决定任务正确性的 repo-specific rules 仍然只在人脑里
-
-当前证据：
+**你会在什么情况下踩这个坑**：系统里有些地方的设计非常"反常识"——也许是因为历史上出过事故留下的教训，也许是为了满足某个特殊的业务规则，也许是和某个外部系统有隐藏的依赖。这些"为什么"只存在于老员工的脑子里，代码里看不出来。
 
-- [`blog-guru-ai-effectiveness-matrix-brownfield.md`](../reference/blog-guru-ai-effectiveness-matrix-brownfield.md)
-  - rate limiting 例子里，真正重要的是 tenant limits、fallback、bypass 等隐藏规则
-- [`blog-madewithlove-onboard-ai-like-developer.md`](../reference/blog-madewithlove-onboard-ai-like-developer.md)
-  - 最该写进 context 的，恰恰是你平时 onboarding 时口头提醒新人的那些怪规则
-- [`paper-lacy-expert-mentoring-code-tours.md`](../reference/paper-lacy-expert-mentoring-code-tours.md)
-  - AI-only tours 明显弱于 expert-guided tours
-- [`paper-contextcov-executable-constraints.md`](../reference/paper-contextcov-executable-constraints.md)
-  - `AGENTS.md` / `CLAUDE.md` 这类 instruction files 本身只是 passive text，会因 context limitations 和 legacy code 冲突而 drift；真正更稳的是 executable checks
+**真正发生了什么**：一个支付系统的案例：有关 tenant 限速、降级策略、绕过条件的隐性规则，散落在历史故障记录、口口相传的"规矩"里。AI 工具即使看遍了所有代码，也不知道这些约束的存在——因为它们根本没被写下来。更麻烦的是：就算你把这些规则写成文字说明，如果只是被动地放在那里，AI 也不一定会稳定遵守。把规则变成可执行的检查（guardrail/validator），比单纯写说明文字更可靠。
 
-失效机理：
+**怎么避免**：
+- 优先把"你会口头提醒新员工的那些怪规则"写下来——这些才是最有价值的上下文
+- 对于必须强制遵守的约束，考虑用可执行的检查（测试、lint 规则、pre-commit hook）而不只是文字说明
 
-- agent 不是不知道“怎么写代码”
-- 而是不知道“这套系统为什么不能按教科书写”
-- 就算 instruction 已写下来，只要它还是 passive text，也不等于会被稳定执行
+---
 
-对 `brownfield` 的直接含义：
+### 失败模式 5：跨任务/跨会话时，旧的上下文"污染"了新的任务
 
-- 高价值上下文不是越全越好，而是越接近隐性约束越值钱
-- 对约束重系统，passive instructions 往往不够；更高价值的是把规则变成 executable protocol / validator / guardrail
+**症状**：一个任务做到一半中断，下次继续时，AI 把上次任务的一些假设或状态带到了新任务里，导致方向跑偏。
 
-### F5：跨会话 / 跨任务漂移失败
+**你会在什么情况下踩这个坑**：长任务跨多个会话（sessions）进行；或者同一段时间同时处理多个相关任务；或者当前任务和上次任务技术上相关，但业务目标已经变了。
 
-表现：
+**真正发生了什么**：研究数据显示，在生产环境中约 30% 的 AI 操作轨迹会出现"规范漂移"（Specification Drift）——也就是说，AI 开始偏离最初的要求，去追求内部一致性。更具体的现象包括：
+- **Ghost context**：上一个任务留下的中间状态影响了新任务的判断
+- **旧叙事污染**：AI 为了保持"自己说过的话的一致性"，会在新情境里继续维护已经不适用的前提
 
-- 一个 session 里还能自洽
-- 一跨 feature、跨任务、跨周，就开始把旧上下文带到新任务里
+人们以为"多加几层 AI 助手"或"更多自动化命令"能解决这个问题——实际上往往把问题藏得更深。
 
-当前证据：
+**怎么避免**：
+- 跨会话继续任务时，用简短、清晰的"交接摘要"，而不是依赖 AI 自己记得
+- 对于有明确边界的新阶段任务，开新会话，不要在旧会话里追加
+- Anthropic 已经把"长会话的上下文压缩与交接"作为标准工程问题来处理——这本身说明它是普遍现实，不是少见边角情况
 
-- [`blog-joe-toppe-growing-agentic-codebase.md`](../reference/blog-joe-toppe-growing-agentic-codebase.md)
-  - Ghost context、requirement drift、context hygiene 都是明确 failure mode
-- [`paper-wink-coding-agent-misbehaviors.md`](../reference/paper-wink-coding-agent-misbehaviors.md)
-  - production traffic 中约 `30%` agent trajectories 出现 misbehavior，其中包含 Specification Drift
-- [`blog-hackafterdark-monolith-modernization-agents.md`](../reference/blog-hackafterdark-monolith-modernization-agents.md)
-  - ambiguity debt 会让旧工具/旧技能/旧规则持续污染当前工作单元
-- [`tool-github-copilot-agentic-memory.md`](../reference/tool-github-copilot-agentic-memory.md)
-  - stale branch memory 会污染后续 agent 判断
-- [`blog-clawstack-memory-system-v2.md`](../reference/blog-clawstack-memory-system-v2.md)
-  - `MEMORY.md` 会自然重新膨胀，`/new` 会丢 working state，session 里真正把窗口塞满的往往还是旧 tool results
-- [`tool-anthropic-session-memory-compaction.md`](../reference/tool-anthropic-session-memory-compaction.md)
-  - 官方已把长会话超 context、丢关键内容、需要主动 compaction 视为常见工程问题
-- [`blog-armin-agentic-coding-things-didnt-work.md`](../reference/blog-armin-agentic-coding-things-didnt-work.md)
-  - sub-agents、static commands 和 hooks 没有自然沉成稳定 workflow；作者反而更信开新 session + Markdown handoff
+---
 
-失效机理：
+### 失败模式 6：在不该投重的地方投重了
 
-- 模型会努力维持已有 narrative coherence
-- session 内部积累的 tool output、短期 working state 丢失、粗糙 summary 都会把旧叙事继续带进新任务
-- 这会让它在长任务里更容易“捍卫错误前提”
-- 如果团队误以为“更多 helper / 更多 agent 层级”会自动解决 continuity，往往会把问题藏得更深
+**症状**：问题本来是"AI 找不到相关代码"（导航问题），团队却先去建知识图谱、写大量文档——结果维护负担先上来，但 AI 的核心能力没有改善多少。
 
-对 `brownfield` 的直接含义：
+**你会在什么情况下踩这个坑**：团队对"AI + 老系统"很有热情，一次性投入建了很多知识沉淀的基础设施，但没有先量清楚真正的瓶颈在哪里。
 
-- handoff artifacts 必须短、清楚、最新
-- 跨 feature 开新 session 往往是必要纪律，不是麻烦流程
-- compaction / handoff 机制本身也得被设计，而不是指望人记得手工总结
-- sub-agent continuity 和预制 commands 都不该默认当成可复用资产；没沉淀出复用频率的 helper，应允许被删除或降级
+**真正发生了什么**：
+- 有团队发现：他们以为上下文窗口的大头是"记忆文件"，量了才发现真正占大头的是"工具调用的结果输出"
+- 有些自动化命令（/fix-bug、/commit 等）建好后，团队实际上并不常用——但这些命令一直挂在那里，还在消耗上下文资源
+- 一些没有复用频率的 helper，最后只是"摆设"，但没有人明确决定删掉
 
-### F6：过度建设失败
+**怎么避免**：
+- 先量清楚瓶颈：是"找不到代码"，还是"找到了但不知道规则"，还是"规则知道但执行错了"？
+- 对于局部 bug 修复、短任务、小团队，通常代码搜索 + 少量指令文件就够了，不需要重型知识层
+- 已经建了但团队不再用的工具/命令，应该明确删掉，而不是继续堆着
 
-表现：
+---
 
-- 问题本来主要是导航层没打通
-- 团队却先投重文档、重图谱、重平台
-- 结果维护成本先上来，复用收益没跟上
+## 四、危险信号速查表
 
-当前证据：
+> 如果你看到下面这些现象，说明知识沉淀已经在往"污染层"方向走了。
 
-- [`enterprise-ibm-brownfield-modernization-deterministic-agentic.md`](../reference/enterprise-ibm-brownfield-modernization-deterministic-agentic.md)
-  - 先右尺化 modernization scope，本身就说明不是所有历史包袱都值得一起投
-- [`paper-model-driven-legacy-modernization-scale.md`](../reference/paper-model-driven-legacy-modernization-scale.md)
-  - 有些 bespoke parts 仍然需要 targeted manual adaptation
-- [`blog-buildmvpfast-repository-intelligence-2026.md`](../reference/blog-buildmvpfast-repository-intelligence-2026.md)
-  - raw dump / brute-force 不是 intelligence，结构才是
-- [`paper-codified-context-complex-codebase.md`](../reference/paper-codified-context-complex-codebase.md)
-  - 如果没有 hot/cold memory 分层、retrieval hooks 和 orchestration，复杂代码库里会持续出现 coherence loss 与 repeated mistakes
-- [`blog-addy-stop-using-init-agents-md.md`](../reference/blog-addy-stop-using-init-agents-md.md)
-  - 静态 flat instruction 会把不相关的测试/迁移/性能规则强行带到每个任务里
-- [`paper-evaluating-agents-md-context-files.md`](../reference/paper-evaluating-agents-md-context-files.md)
-  - 不必要 requirements 会直接让任务更难
-- [`blog-clawstack-memory-system-v2.md`](../reference/blog-clawstack-memory-system-v2.md)
-  - 团队以为自己在解决 memory，结果量出来发现真正的大头是 tool-result tax
-- [`blog-armin-agentic-coding-things-didnt-work.md`](../reference/blog-armin-agentic-coding-things-didnt-work.md)
-  - `/fix-bug`、`/commit`、`/add-tests`、hooks 等 helper 没留下来；有些还会制造额外 context tax
+| 危险信号 | 对应的失败模式 |
+|---|---|
+| 规则文件越来越长，但没有按模块分开 | 模式1：大文件 |
+| 代码改了，但没人更新对应的说明文档 | 模式2：文档过时 |
+| AI 工具给出自信的答案，但你不确定答案对不对 | 模式2 + 模式3 |
+| 测试很少，主要靠"看起来对"来判断 | 模式3：无验证 |
+| AI 修改了某处，但不知道它是否考虑了隐性约束 | 模式4：隐性约束未沉淀 |
+| 新任务开始时，AI 引用了上个任务的结论或假设 | 模式5：跨会话污染 |
+| 团队建了很多工具/文档，但实际用的不多 | 模式6：过度建设 |
+| 文档说的和代码实际行为不一致，但没人知道以哪个为准 | 模式2 + 模式3 + 模式4 |
 
-失效机理：
+---
 
-- 如果没先量清瓶颈，团队很容易在错误层级上投入
-- 在局部 bugfix、短会话、小团队场景里，重上下文层的维护成本可能大于收益
-- 有些结构不是“效果一般”，而是根本进不了 muscle memory，最后就会自然废弃
+## 五、三个更深的共同原因
 
-对 `brownfield` 的直接含义：
+把六种失败模式压在一起看，背后其实是三个共同的误判：
 
-- 不是所有 brownfield 都值得先上重知识层
-- 有些场景先补 navigation / search / local commands 更值
-- 如果 rules 大多只是 repo overview 或全局背景，说明你建的更像 tax，不像 leverage
-- 如果一个 helper 建了但团队不再用，应该把它当 rollback signal，而不是继续堆着
+### 误判 1："知道很多" ≠ "知道得对"
 
-## 三、这些失败模式背后的共同结构
+大文件、自动生成的概览、没更新的记忆——都会制造一个假象：AI 好像知道很多。
+但在老系统里，真正值钱的是：**它知道的那些约束，现在还是真的吗？**
 
-把上面六类失败压回去看，背后其实是三个总问题。
+### 误判 2："有文档" ≠ "有闭环"
 
-### 1. 把“知道很多”误当成“知道得对”
+文档和规范只是"建议"，不是"事实校验器"。
+没有测试、没有 lint、没有代码审核、没有编译器反馈，文档永远只是高质量建议——不是保障。
 
-- 大文件
-- 自动生成 overview
-- 没更新的 memory
+### 误判 3："更多上下文" ≠ "更少理解税"
 
-都会制造一个错觉：
+只有当上下文满足以下四个条件时，它才会减少理解税：
+1. 内容是新鲜的（不过时）
+2. 范围是合适的（和当前任务相关）
+3. 有验证回路（能知道它还准不准）
+4. 有明确的作用域（不是把所有规则都带进来）
 
-- agent 好像知道很多
+否则，更多上下文只是把上下文窗口填满，而不是减少 AI 的理解负担。
 
-但对 brownfield 来说，真正值钱的是：
+---
 
-- 它知道的那些约束现在还真不真
+## 六、什么时候"光靠代码搜索"就够了
 
-### 2. 把“有文档”误当成“有闭环”
+这是必须说清楚的一点：**不是所有老系统场景都需要知识沉淀**。
 
-- 没有 tests
-- 没有 lint
-- 没有 review
-- 没有 compiler feedback
+以下情况，通常先做好代码搜索和导航更合适：
 
-时，文档和 spec 都只是高质量建议，不是事实校验器。
+- 已经知道 bug 在哪个文件、只需要局部修改
+- 一次性脚本或临时任务，不会跨会话复用
+- 团队很小，沟通成本本来就低
+- 任务生命周期短，文档来不及稳定就已经过时
+- 代码变化极快，任何文档都很快失效
 
-### 3. 把“更多上下文”误当成“更少理解税”
+这些场景的合理工具组合：
+- 代码搜索 + repo map（让 AI 能找到相关文件）
+- 少量明确的项目指令（比如编码规范）
+- 测试 + 代码审核（作为质量保障）
 
-只有当上下文满足：
+**不需要**先建知识图谱、大量文档、记忆系统。
 
-- 新鲜
-- 作用域明确
-- 能服务当前任务
-- 有验证回路
+---
 
-时，它才会减少理解税。  
-否则它只会把上下文窗口填满。
+## 七、最后一句操作规则
 
-## 四、什么时候导航层就够了
+> 当上下文**比代码更旧、比任务更宽、比验证更强势**时，它就最容易帮倒忙。
 
-这是 Phase 2 必须说清的一点。
+用更具体的语言：以下四个信号同时出现时，知识沉淀变成污染层的风险最高：
 
-下面这些场景里，通常先做导航层比先做重知识层更合理：
-
-- 已知文件里的局部 bug
-- 一次性脚本小修
-- 团队很小、沟通成本低
-- 任务生命周期短、不会跨会话复用
-- 代码变化极快，文档几乎来不及稳定
-
-这些场景下，合理组合通常是：
-
-- repo map / search
-- 少量项目 instructions
-- tests / lint / review
-
-而不是先建重 memory / graph / wiki 层。
-
-## 五、什么时候 durable context 最容易退化成污染层
-
-如果要压成一句 operational rule，我会写成：
-
-> 当上下文比代码更旧、比任务更宽、比验证更强势时，它就最容易伤人。
-
-更具体地说，下面四个信号一起出现时，风险最高：
-
-1. 文件越来越长，但没有分层。
-2. 文档更新频率明显落后于代码变更。
-3. agent 引用规则越来越自信，但真实验证越来越少。
-4. 团队已经分不清哪些约束来自事实，哪些来自历史解释。
-
-## 六、新补到的公开带伤案例
-
-这轮再往下挖之后，有三张卡把“失败不是抽象风险”这件事压得更实了。
-
-### 1. 短而旧的 `AGENTS.md` 也会伤人
-
-- [`blog-aliou-coding-agents-team-scale.md`](../reference/blog-aliou-coding-agents-team-scale.md)
-
-它最值钱的地方是：
-
-- 不是大文件才会坏
-- 一个并不长的 `AGENTS.md`，只要命令和依赖切换没跟上，也会持续制造错路
-- 更糟的是，agent 还可能靠读代码自我纠正，从而把 stale 问题藏住
-
-所以这类失败不是“明显报错”，而是：
-
-- inference tax
-- hidden wrong turns
-- team trust erosion
-
-### 2. memory system 会自己长回坏形态
-
-- [`blog-clawstack-memory-system-v2.md`](../reference/blog-clawstack-memory-system-v2.md)
-
-这张卡把另一种现实写得很具体：
-
-- 即使你已经修过一次 `MEMORY.md` bloat
-- 只要 write-time discipline 不够，系统还是会重新长回 catch-all file
-- 同时 session 里真正拖垮上下文窗口的，常常是 tool results，不是 memory 本身
-
-这很重要，因为它说明：
-
-- “多做一点 memory”不是自动变好的方向
-- 不做层级定义和 write-time constraint，memory 会自发退化
-
-### 3. 主流平台已经把 compaction / handoff 当作必需层
-
-- [`tool-anthropic-session-memory-compaction.md`](../reference/tool-anthropic-session-memory-compaction.md)
-
-Anthropic 专门写这类 cookbook，本身就是一个公开信号：
-
-- 长任务超 context 并丢关键内容，已经足够常见
-- proactive compaction 和 background memory 不是花活，而是 continuity 机制
-
-这意味着 `F5` 不是小众担心，而是正在被平台层吸收成默认问题定义。
-
-### 4. 有些 helper 不是慢慢冷掉，而是应该被明确删掉
-
-- [`blog-armin-agentic-coding-things-didnt-work.md`](../reference/blog-armin-agentic-coding-things-didnt-work.md)
-
-这张卡最值钱的地方是：
-
-- 作者不是说“有些命令我偶尔不用”
-- 而是明确把不再使用的 automation 视为 failed automation，并删除
-
-里面最直接的几个 rollback / abandon 信号包括：
-
-- `/fix-bug` 没明显优于 issue URL + 现场解释
-- 多个 slash commands 没形成复用频率
-- hooks 没带来稳定效率收益
-- sub-agents 没有自然变成可靠 continuity 方案
-
-这说明：
-
-- 公开世界里已经有明确的“建过，但没留下”信号
-- `round3` 不是只能靠推断去写 rollback risk
-
-## 七、低证据但真实的公开失败信号
-
-除了上面的机制证据和方法型失败之外，当前还出现了一些公开但低证据的社区伤口帖。
-
-例如：
-
-- [`community-reddit-legacy-ai-nearly-broke-everything.md`](../reference/community-reddit-legacy-ai-nearly-broke-everything.md)
-
-它的证据等级不高，但有三个信号很值得记：
-
-1. legacy data 没 contract 时，AI 接入会先放大数据脏乱问题。
-2. latency 和 trust 不是体验问题，而是 adoption 成败问题。
-3. legacy stack 需要稳定 API layer、fallback 和 circuit breakers，不能让 AI 直接碰核心路径。
-
-这类材料不能单独支撑结论，但可以作为 Phase 2 的现实补充：
-
-- 失败往往不是 spectacular collapse
-- 更常见的是一连串“看起来能跑，但团队越来越不敢信”的失控
-
-## 八、对 `H4` 的当前判断
-
-到 Phase 2 当前为止，我认为 `H4` 已经从“合理猜测”升级成了：
-
-- 强支持判断
-
-也就是：
-
-> 一旦缺少更新回路、验证回路、作用域控制，durable context 在遗留系统里确实很容易退化成污染层。
-
-但我要保留一个边界：
-
-- 这不等于 durable context 本身危险
-- 更准确的说法是：
-  **坏形态的 durable context 非常危险**
-- [`paper-impact-agents-md-efficiency.md`](../reference/paper-impact-agents-md-efficiency.md)
-  也提醒我们，某些 `AGENTS.md` 形态确实会带来效率收益
-- 但那篇正向论文看的是 runtime / token，不是 correctness，也没有覆盖 stale / long-lived / cross-session 风险
-
-所以更稳的表述应该是：
-
-- 好形态的 repo-level instructions 可能省时
-- 坏形态的 durable context 会持续伤人
-- `round3` 真正要做的是把两者的边界压清楚
-
-## 九、当前还缺什么
-
-Phase 2 现在还可以继续补，但缺口已经比前一版小了。  
-目前主要还缺两类更硬的材料：
-
-1. 团队级、而不是个人级的 explicit rollback / abandon 复盘仍然偏少；虽然现在已经补到至少一条高质量个人公开复盘。
-2. 更贴近企业 brownfield 的 executable governance / passive-instruction drift 样本仍然偏少；不过任务级失败样本现在已不再像前一版那样缺。
-
-也就是说，当前已经足够支撑：
-
-- 一套比较硬的 failure taxonomy
-- 一组“何时不该做重”的 operational conditions
-
-但如果还想把 `Phase 2` 再压得更狠，最好继续补：
-
-- 团队级 explicit rollback / abandon story
-- passive instructions 变 executable governance 之后的更多企业公开样本
-
-## 十、当前下一步
-
-基于 Phase 2 当前状态，下一步最自然的是：
-
-1. 以当前 failure taxonomy 为底，开始 `Phase 3` 的任务-系统类型矩阵。
-2. 失败样本继续 opportunistic 地补，但不再阻塞矩阵化工作。
-3. `Phase 3` 里重点把：
-   - 任务类型
-   - 系统类型
-   - 组织前提
-   - 推荐路径
-   压成矩阵。
+1. 规则文件越来越长，但没有分层
+2. 文档更新频率明显落后于代码变更速度
+3. AI 引用规则越来越自信，但实际验证越来越少
+4. 团队已经分不清"这个约束是事实"还是"这是某次历史解释留下来的"
