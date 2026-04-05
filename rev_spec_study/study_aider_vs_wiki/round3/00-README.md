@@ -7,9 +7,11 @@
 
 ## 当前阶段
 
-- `Phase 0：继承假设冻结`
-- 当前产物：[`21-round3 验证假设-样本分层与证据评分.md`](21-round3%20验证假设-样本分层与证据评分.md)
-- 当前任务：固定 `round3` 的前提、假设、样本分层、组织前提、反因果检查与证据评分
+- `Phase 1：第三方 brownfield 案例收集`
+- 前置完成：[`21-round3 验证假设-样本分层与证据评分.md`](21-round3%20验证假设-样本分层与证据评分.md)
+- 当前产物：[`22-brownfield 第三方公开案例证据表.md`](22-brownfield%20第三方公开案例证据表.md)
+- 配套底稿：[`../reference/phase1-brownfield 第三方案例底稿.md`](../reference/phase1-brownfield%20第三方案例底稿.md)
+- 当前任务：继续按 Phase 0 判尺补第三方 `brownfield` 案例，并同步落 `reference/`
 
 ## 推进方式
 
@@ -115,3 +117,4 @@
 ## 文件
 
 - `21-round3 验证假设-样本分层与证据评分.md`
+- `22-brownfield 第三方公开案例证据表.md`
