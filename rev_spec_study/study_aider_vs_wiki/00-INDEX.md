@@ -41,10 +41,16 @@
 - `round3/21-round3 验证假设-样本分层与证据评分.md`
 - `round3/22-brownfield 第三方公开案例证据表.md`
 - `round3/23-durable context 失败案例与失效条件.md`
+- `round3/24-brownfield 任务-系统类型 证据矩阵.md`
+- `round3/25-brownfield 结论收拢与判决矩阵.md`
+- `round3/26-brownfield 验证升级最终总稿.md`
 - `reference/00-README.md`
 - `reference/phase1-brownfield 第三方案例底稿.md`
 - `reference/phase1-brownfield 候选来源池与待复审清单.md`
 - `reference/phase1-brownfield 来源内容摘要集.md`
+- `reference/phase3-brownfield 任务-系统类型矩阵底稿.md`
+- `reference/phase4-brownfield 判决矩阵底稿.md`
+- `reference/phase5-brownfield 最终结论底稿.md`
 - `reference/enterprise-thoughtworks-legacy-modernization-ai.md`
 - `reference/enterprise-epam-spec-kit-brownfield-portal.md`
 - `reference/enterprise-rei-regulated-legacy-ai-adoption.md`
@@ -80,18 +86,33 @@
 - `reference/tool-anthropic-session-memory-compaction.md`
 - `reference/paper-evaluating-agents-md-context-files.md`
 - `reference/paper-impact-agents-md-efficiency.md`
+- `reference/paper-cognigent-bug-localization-dynamic-cognition.md`
+- `reference/paper-sgagent-repository-software-repair.md`
+- `reference/paper-debug2fix-interactive-debugging.md`
+- `reference/paper-reporepair-documentation-enhanced-repair.md`
+- `reference/paper-microservice-bug-localization-nl-summaries.md`
+- `reference/paper-dual-helix-webgis-governance.md`
+- `reference/blog-yduman-agentic-coding-brownfield.md`
+- `reference/platform-salesforce-brownfield-agentic-ai.md`
+- `reference/tool-claude-fix-software-bugs-faster.md`
+- `reference/tool-kiro-bug-fix-paradox.md`
+- `reference/tool-github-playwright-mcp-ui-debugging.md`
+- `reference/blog-armin-agentic-coding-things-didnt-work.md`
+- `reference/paper-contextcov-executable-constraints.md`
+- `reference/paper-codedelegator-context-pollution.md`
 
 ## 当前阶段
 
-`第三轮：Phase 2 失败模式与失效条件进行中（2026 漂移 / 膨胀 / handoff 卡已补强）`
+`第三轮：24/25/26 已从 v0 回写到当前 v1，继续补调查与复核中`
 
 ## 当前判断
 
 - 第一轮已经把结构搭正，第二轮已经把论点压硬，并补上了动态时间轴、外部例子、community/open-source 证据和成立条件。
-- `round3` 已完成 Phase 0 与 Phase 1，当前进入 Phase 2，开始收失败模式、失效条件和无增益区间。
+- `round3` 已完成 Phase 0-2；`24/25/26` 已从首版 `v0` 综合稿回写到当前 `v1`，但仍需继续复核，不应视为最终定稿。
 - 从这一轮开始，重要材料不只落在 `round*/` 文稿里，也同步落到 `reference/*.md`。
 - 当前已补到一批 `2026` 的漂移、memory 膨胀、compaction / handoff source card。
-- 当前下一步重点是把失败 taxonomy 压实，并开始为 Phase 3 的任务-系统类型矩阵做准备。
+- 当前已补到 `2025-12` 到 `2026-03` 的 bug localization / debugging / summaries / governance / rollback / context pollution source card，并已回写 `23/24/25/26`。
+- 当前重点是继续复核 `24/25/26` 的边界，而不是直接视为 round3 已闭合。
 
 ## 当前已落盘产物
 
@@ -120,10 +141,16 @@
 - `round3/21-round3 验证假设-样本分层与证据评分.md`
 - `round3/22-brownfield 第三方公开案例证据表.md`
 - `round3/23-durable context 失败案例与失效条件.md`
+- `round3/24-brownfield 任务-系统类型 证据矩阵.md`
+- `round3/25-brownfield 结论收拢与判决矩阵.md`
+- `round3/26-brownfield 验证升级最终总稿.md`
 - `reference/00-README.md`
 - `reference/phase1-brownfield 第三方案例底稿.md`
 - `reference/phase1-brownfield 候选来源池与待复审清单.md`
 - `reference/phase1-brownfield 来源内容摘要集.md`
+- `reference/phase3-brownfield 任务-系统类型矩阵底稿.md`
+- `reference/phase4-brownfield 判决矩阵底稿.md`
+- `reference/phase5-brownfield 最终结论底稿.md`
 - `reference/enterprise-thoughtworks-legacy-modernization-ai.md`
 - `reference/enterprise-epam-spec-kit-brownfield-portal.md`
 - `reference/enterprise-rei-regulated-legacy-ai-adoption.md`
@@ -159,6 +186,20 @@
 - `reference/tool-anthropic-session-memory-compaction.md`
 - `reference/paper-evaluating-agents-md-context-files.md`
 - `reference/paper-impact-agents-md-efficiency.md`
+- `reference/paper-cognigent-bug-localization-dynamic-cognition.md`
+- `reference/paper-sgagent-repository-software-repair.md`
+- `reference/paper-debug2fix-interactive-debugging.md`
+- `reference/paper-reporepair-documentation-enhanced-repair.md`
+- `reference/paper-microservice-bug-localization-nl-summaries.md`
+- `reference/paper-dual-helix-webgis-governance.md`
+- `reference/blog-yduman-agentic-coding-brownfield.md`
+- `reference/platform-salesforce-brownfield-agentic-ai.md`
+- `reference/tool-claude-fix-software-bugs-faster.md`
+- `reference/tool-kiro-bug-fix-paradox.md`
+- `reference/tool-github-playwright-mcp-ui-debugging.md`
+- `reference/blog-armin-agentic-coding-things-didnt-work.md`
+- `reference/paper-contextcov-executable-constraints.md`
+- `reference/paper-codedelegator-context-pollution.md`
 
 ## 更新规则
 

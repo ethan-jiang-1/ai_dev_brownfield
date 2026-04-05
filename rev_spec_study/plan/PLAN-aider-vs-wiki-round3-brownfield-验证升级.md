@@ -478,10 +478,10 @@
 |------|------|----------|------|
 | Phase 0 | 冻结继承假设、样本分层与证据评分 | `21-round3 验证假设-样本分层与证据评分.md` | 已完成 |
 | Phase 1 | 补第三方 brownfield 案例 | `22-brownfield 第三方公开案例证据表.md` | 已完成 |
-| Phase 2 | 补失败模式与失效条件 | `23-durable context 失败案例与失效条件.md` | 执行中（已补 2026 漂移 / bloat / handoff 卡） |
-| Phase 3 | 压成任务-系统类型证据矩阵 | `24-brownfield 任务-系统类型 证据矩阵.md` | 待启动 |
-| Phase 4 | 收拢成判决矩阵 | `25-brownfield 结论收拢与判决矩阵.md` | 待启动 |
-| Phase 5 | 收束成最终总稿 | `26-brownfield 验证升级最终总稿.md` | 待启动 |
+| Phase 2 | 补失败模式与失效条件 | `23-durable context 失败案例与失效条件.md` | 已完成 |
+| Phase 3 | 压成任务-系统类型证据矩阵 | `24-brownfield 任务-系统类型 证据矩阵.md` | 执行中（`v1`，已补 `T2/T3/T4` 任务级证据，待整体复核） |
+| Phase 4 | 收拢成判决矩阵 | `25-brownfield 结论收拢与判决矩阵.md` | 执行中（`v1`，已补 `T2/T4/B4` 判决边界，待进一步复核） |
+| Phase 5 | 收束成最终总稿 | `26-brownfield 验证升级最终总稿.md` | 执行中（`v1`，已根据 `24/25` 补证回写总稿，待最后总复核） |
 
 ---
 
@@ -490,8 +490,12 @@
 我当前的默认判断是：
 
 - `round2` 的公开证据层已经基本站住
-- `round3` 已正式开启，并已进入 `Phase 2`
-- `Phase 2` 现在已经补到一批 `2026` 的 stale context、memory bloat、compaction / handoff 公开材料
+- `round3` 已完成 Phase 0-2；`24/25/26` 已从首版 `v0` 综合稿回写到当前 `v1`，但还没有完成各自应有的进一步复核
+- `Phase 2` 已经补到一批 `2026` 的 stale context、memory bloat、compaction / handoff 公开材料
+- `Phase 3` 已把 `2025-12` 到 `2026-03` 的 bug localization / debugging / summaries / governance source card 压回任务级矩阵
+- `Phase 4` 已把复杂 bug 的例外边界、`B4` 治理层约束、`T4` clean handoff 判决，以及 explicit rollback / passive-instruction drift 信号写回判决矩阵
+- `Phase 5` 已同步吸收上述边界，形成当前 `v1` 收束稿
+- 但它们当前仍应视为继续执行中的工作稿，而不是最终完成稿
 - 但它必须继续锁在 `brownfield`
 - 当前最需要警惕的，不是“材料不够多”，而是：
   - 缺少判尺

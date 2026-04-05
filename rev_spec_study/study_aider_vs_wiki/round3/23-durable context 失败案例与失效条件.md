@@ -1,6 +1,6 @@
 # durable context 失败案例与失效条件
 
-> 状态：执行中
+> 状态：已产出
 > 轮次：第三轮
 > Phase：2
 > 目的：不只证明 durable context 在哪些条件下有效，也明确它在什么条件下会失效、退化成污染层，或者根本不值得做重
@@ -139,15 +139,19 @@
   - 最该写进 context 的，恰恰是你平时 onboarding 时口头提醒新人的那些怪规则
 - [`paper-lacy-expert-mentoring-code-tours.md`](../reference/paper-lacy-expert-mentoring-code-tours.md)
   - AI-only tours 明显弱于 expert-guided tours
+- [`paper-contextcov-executable-constraints.md`](../reference/paper-contextcov-executable-constraints.md)
+  - `AGENTS.md` / `CLAUDE.md` 这类 instruction files 本身只是 passive text，会因 context limitations 和 legacy code 冲突而 drift；真正更稳的是 executable checks
 
 失效机理：
 
 - agent 不是不知道“怎么写代码”
 - 而是不知道“这套系统为什么不能按教科书写”
+- 就算 instruction 已写下来，只要它还是 passive text，也不等于会被稳定执行
 
 对 `brownfield` 的直接含义：
 
 - 高价值上下文不是越全越好，而是越接近隐性约束越值钱
+- 对约束重系统，passive instructions 往往不够；更高价值的是把规则变成 executable protocol / validator / guardrail
 
 ### F5：跨会话 / 跨任务漂移失败
 
@@ -170,18 +174,22 @@
   - `MEMORY.md` 会自然重新膨胀，`/new` 会丢 working state，session 里真正把窗口塞满的往往还是旧 tool results
 - [`tool-anthropic-session-memory-compaction.md`](../reference/tool-anthropic-session-memory-compaction.md)
   - 官方已把长会话超 context、丢关键内容、需要主动 compaction 视为常见工程问题
+- [`blog-armin-agentic-coding-things-didnt-work.md`](../reference/blog-armin-agentic-coding-things-didnt-work.md)
+  - sub-agents、static commands 和 hooks 没有自然沉成稳定 workflow；作者反而更信开新 session + Markdown handoff
 
 失效机理：
 
 - 模型会努力维持已有 narrative coherence
 - session 内部积累的 tool output、短期 working state 丢失、粗糙 summary 都会把旧叙事继续带进新任务
 - 这会让它在长任务里更容易“捍卫错误前提”
+- 如果团队误以为“更多 helper / 更多 agent 层级”会自动解决 continuity，往往会把问题藏得更深
 
 对 `brownfield` 的直接含义：
 
 - handoff artifacts 必须短、清楚、最新
 - 跨 feature 开新 session 往往是必要纪律，不是麻烦流程
 - compaction / handoff 机制本身也得被设计，而不是指望人记得手工总结
+- sub-agent continuity 和预制 commands 都不该默认当成可复用资产；没沉淀出复用频率的 helper，应允许被删除或降级
 
 ### F6：过度建设失败
 
@@ -207,17 +215,21 @@
   - 不必要 requirements 会直接让任务更难
 - [`blog-clawstack-memory-system-v2.md`](../reference/blog-clawstack-memory-system-v2.md)
   - 团队以为自己在解决 memory，结果量出来发现真正的大头是 tool-result tax
+- [`blog-armin-agentic-coding-things-didnt-work.md`](../reference/blog-armin-agentic-coding-things-didnt-work.md)
+  - `/fix-bug`、`/commit`、`/add-tests`、hooks 等 helper 没留下来；有些还会制造额外 context tax
 
 失效机理：
 
 - 如果没先量清瓶颈，团队很容易在错误层级上投入
 - 在局部 bugfix、短会话、小团队场景里，重上下文层的维护成本可能大于收益
+- 有些结构不是“效果一般”，而是根本进不了 muscle memory，最后就会自然废弃
 
 对 `brownfield` 的直接含义：
 
 - 不是所有 brownfield 都值得先上重知识层
 - 有些场景先补 navigation / search / local commands 更值
 - 如果 rules 大多只是 repo overview 或全局背景，说明你建的更像 tax，不像 leverage
+- 如果一个 helper 建了但团队不再用，应该把它当 rollback signal，而不是继续堆着
 
 ## 三、这些失败模式背后的共同结构
 
@@ -337,6 +349,27 @@ Anthropic 专门写这类 cookbook，本身就是一个公开信号：
 
 这意味着 `F5` 不是小众担心，而是正在被平台层吸收成默认问题定义。
 
+### 4. 有些 helper 不是慢慢冷掉，而是应该被明确删掉
+
+- [`blog-armin-agentic-coding-things-didnt-work.md`](../reference/blog-armin-agentic-coding-things-didnt-work.md)
+
+这张卡最值钱的地方是：
+
+- 作者不是说“有些命令我偶尔不用”
+- 而是明确把不再使用的 automation 视为 failed automation，并删除
+
+里面最直接的几个 rollback / abandon 信号包括：
+
+- `/fix-bug` 没明显优于 issue URL + 现场解释
+- 多个 slash commands 没形成复用频率
+- hooks 没带来稳定效率收益
+- sub-agents 没有自然变成可靠 continuity 方案
+
+这说明：
+
+- 公开世界里已经有明确的“建过，但没留下”信号
+- `round3` 不是只能靠推断去写 rollback risk
+
 ## 七、低证据但真实的公开失败信号
 
 除了上面的机制证据和方法型失败之外，当前还出现了一些公开但低证据的社区伤口帖。
@@ -386,7 +419,7 @@ Anthropic 专门写这类 cookbook，本身就是一个公开信号：
 Phase 2 现在还可以继续补，但缺口已经比前一版小了。  
 目前主要还缺两类更硬的材料：
 
-1. 明确写出“我们后来弃用了某种 context file / knowledge layer 结构”的公开复盘。
+1. 团队级、而不是个人级的 explicit rollback / abandon 复盘仍然偏少；虽然现在已经补到至少一条高质量个人公开复盘。
 2. 更直接的第三方任务级失败样本，而不是机制型和方法型失败说明。
 
 也就是说，当前已经足够支撑：
@@ -394,7 +427,10 @@ Phase 2 现在还可以继续补，但缺口已经比前一版小了。
 - 一套比较硬的 failure taxonomy
 - 一组“何时不该做重”的 operational conditions
 
-但如果还想把 `Phase 2` 再压得更狠，最好继续补 explicit rollback / abandon story。
+但如果还想把 `Phase 2` 再压得更狠，最好继续补：
+
+- 团队级 explicit rollback / abandon story
+- passive instructions 变 executable governance 之后的更多企业公开样本
 
 ## 十、当前下一步
 

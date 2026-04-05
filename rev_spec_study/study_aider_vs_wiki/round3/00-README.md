@@ -7,12 +7,17 @@
 
 ## 当前阶段
 
-- `Phase 2：失败模式与失效条件`
+- `Phase 3：任务-系统类型矩阵继续复核中`
+- `Phase 4-5：已根据 Phase 3 新证据回写到 v1，待最终复核`
 - 前置完成：
   [`21-round3 验证假设-样本分层与证据评分.md`](21-round3%20验证假设-样本分层与证据评分.md)
   [`22-brownfield 第三方公开案例证据表.md`](22-brownfield%20第三方公开案例证据表.md)
-- 当前产物：[`23-durable context 失败案例与失效条件.md`](23-durable%20context%20失败案例与失效条件.md)
-- 当前任务：按 `2025-06+ / 2026` 证据继续明确 durable context 的失败路径、无增益区间与污染条件，并把关键失败卡同步落到 `../reference/`
+  [`23-durable context 失败案例与失效条件.md`](23-durable%20context%20失败案例与失效条件.md)
+- 当前执行稿：
+  [`24-brownfield 任务-系统类型 证据矩阵.md`](24-brownfield%20任务-系统类型%20证据矩阵.md)
+  [`25-brownfield 结论收拢与判决矩阵.md`](25-brownfield%20结论收拢与判决矩阵.md)
+  [`26-brownfield 验证升级最终总稿.md`](26-brownfield%20验证升级最终总稿.md)
+- 当前状态：`24/25/26` 已从 `v0` 回写到当前 `v1`，但都还需要继续复核，暂不视为最终完成
 
 ## 推进方式
 
@@ -120,7 +125,27 @@
 - `21-round3 验证假设-样本分层与证据评分.md`
 - `22-brownfield 第三方公开案例证据表.md`
 - `23-durable context 失败案例与失效条件.md`
+- `24-brownfield 任务-系统类型 证据矩阵.md`
+- `25-brownfield 结论收拢与判决矩阵.md`
+- `26-brownfield 验证升级最终总稿.md`
+- `../reference/phase3-brownfield 任务-系统类型矩阵底稿.md`
+- `../reference/phase4-brownfield 判决矩阵底稿.md`
+- `../reference/phase5-brownfield 最终结论底稿.md`
 - `../reference/blog-aliou-coding-agents-team-scale.md`
 - `../reference/blog-addy-stop-using-init-agents-md.md`
 - `../reference/blog-clawstack-memory-system-v2.md`
 - `../reference/tool-anthropic-session-memory-compaction.md`
+- `../reference/paper-cognigent-bug-localization-dynamic-cognition.md`
+- `../reference/paper-sgagent-repository-software-repair.md`
+- `../reference/paper-debug2fix-interactive-debugging.md`
+- `../reference/paper-reporepair-documentation-enhanced-repair.md`
+- `../reference/paper-microservice-bug-localization-nl-summaries.md`
+- `../reference/paper-dual-helix-webgis-governance.md`
+- `../reference/blog-yduman-agentic-coding-brownfield.md`
+- `../reference/platform-salesforce-brownfield-agentic-ai.md`
+- `../reference/tool-claude-fix-software-bugs-faster.md`
+- `../reference/tool-kiro-bug-fix-paradox.md`
+- `../reference/tool-github-playwright-mcp-ui-debugging.md`
+- `../reference/blog-armin-agentic-coding-things-didnt-work.md`
+- `../reference/paper-contextcov-executable-constraints.md`
+- `../reference/paper-codedelegator-context-pollution.md`
