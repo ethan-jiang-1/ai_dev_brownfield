@@ -13,6 +13,11 @@
 - 自动生成并维护 “as-is” 技术文档
 - 建立一个可重复的分析、开发、本地运行流程
 
+这三项目标本身就很贴近我们的问题意识：
+
+- 不是把多个 repo 合成一个产品 demo
+- 而是降低多仓 brownfield 的持续理解成本
+
 ## 为什么这个样本有价值
 
 它处理的是企业里很真实的一类棕地问题：
@@ -54,11 +59,25 @@
 - 减少代码仓噪音
 - 更好治理 cross-repo 文档
 
+这里特别值得保留的一点是：
+
+- 作者没有默认把 docs/specs 和应用代码绑死
+- 而是把它们当治理资产单独管理
+
+这说明 durable context 的 repo-local，并不一定等于“必须塞进同一个 app repo”，关键是：
+
+- 版本化
+- 可 review
+- 可再生
+- 能跟实际代码结构建立稳定映射
+
 ### 4. 生成并维护 AS-IS 文档
 
 - `speckit scan --source ../workspace`
 - `speckit generate as-is`
 - `speckit export --format md --out ./docs/as-is`
+
+这个流程很像“持续再生知识层”，而不是一次性 wiki 生成。
 
 ### 5. 迭代式 spec-first 开发
 
@@ -66,6 +85,12 @@
 - `/plan`
 - `/tasks`
 - 再实现
+
+### 6. 本地 workspace 的工程意义
+
+- 它让 AI 在不改变组织主仓结构的前提下，拿到一个临时统一视角
+- 这对 multi-repo brownfield 非常重要，因为很多团队没法为了 AI 立刻重构代码托管结构
+- 换句话说，它是一种低侵入的 context-unification 策略
 
 ### 6. 用 Constitution 约束 AI
 
@@ -79,6 +104,12 @@
 - 文档不是一次性生成，而是改完再重新扫、重新生成，保持 as-is。
 - 作者把 specs/docs 放进单独 repo，而不是散落各仓或放在非版本化目录，是为了治理和可审查性。
 
+这些观察都很适合后面 Phase 3 的任务矩阵，因为 multi-repo 场景里最容易出错的正是：
+
+- 改错仓
+- 漏掉 shared boundary
+- 文档和真实实现不同步
+
 ## 对本研究的意义
 
 - **强支持 `H2`**：有效单位不是单个 wiki，而是 workspace + docs + spec repo + plan/tasks + constitution 的 stack。
@@ -91,3 +122,5 @@
 - 这是较短的实践文，不是长期追踪复盘。
 - 目前看到的更多是 workflow 描述，量化收益较少。
 - 但它对 `brownfield multi-repo` 这个细分场景非常对口，值得保留为高优先参考卡。
+
+如果后面还能拿到更完整正文或同作者后续复盘，这张卡有机会升级成 Phase 1 的核心样本。
