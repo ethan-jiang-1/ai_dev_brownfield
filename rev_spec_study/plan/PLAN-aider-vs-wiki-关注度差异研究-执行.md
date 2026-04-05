@@ -125,16 +125,16 @@
   - `open-repo-wiki`
 - 完成第一版研究计划，明确 12 个待验证假设
 - 已落盘：
-  - `study_aider_vs_wiki/01-统一指标对照表.md`
-  - `study_aider_vs_wiki/02-时间线表.md`
-  - `study_aider_vs_wiki/03-工作流分层图.md`
-  - `study_aider_vs_wiki/04-采用摩擦矩阵.md`
-  - `study_aider_vs_wiki/05-信任与陈旧化风险清单.md`
-  - `study_aider_vs_wiki/06-社区信号摘要.md`
-  - `study_aider_vs_wiki/07-公开热度与实际采用错位笔记.md`
-  - `study_aider_vs_wiki/08-brownfield 决策结论.md`
-  - `study_aider_vs_wiki/09-最终分析稿.md`
-  - `study_aider_vs_wiki/10-研究反思与升级计划.md`
+  - `study_aider_vs_wiki/round1/01-统一指标对照表.md`
+  - `study_aider_vs_wiki/round1/02-时间线表.md`
+  - `study_aider_vs_wiki/round1/03-工作流分层图.md`
+  - `study_aider_vs_wiki/round1/04-采用摩擦矩阵.md`
+  - `study_aider_vs_wiki/round1/05-信任与陈旧化风险清单.md`
+  - `study_aider_vs_wiki/round1/06-社区信号摘要.md`
+  - `study_aider_vs_wiki/round1/07-公开热度与实际采用错位笔记.md`
+  - `study_aider_vs_wiki/round1/08-brownfield 决策结论.md`
+  - `study_aider_vs_wiki/round1/09-最终分析稿.md`
+  - `study_aider_vs_wiki/round1/10-研究反思与升级计划.md`
   - `study_aider_vs_wiki/round2/11-强论点版总稿.md`
   - `study_aider_vs_wiki/round2/12-反方最强论点与逐条回应.md`
   - `study_aider_vs_wiki/round2/13-同仓同题实验设计.md`
@@ -206,8 +206,8 @@
 
 核心产物：
 
-- `study_aider_vs_wiki/01-统一指标对照表.md`
-- `study_aider_vs_wiki/02-时间线表.md`
+- `study_aider_vs_wiki/round1/01-统一指标对照表.md`
+- `study_aider_vs_wiki/round1/02-时间线表.md`
 
 完成标准：
 
@@ -232,8 +232,8 @@
 
 核心产物：
 
-- `study_aider_vs_wiki/03-工作流分层图.md`
-- `study_aider_vs_wiki/03-工作流分层图.md` 内的分层说明
+- `study_aider_vs_wiki/round1/03-工作流分层图.md`
+- `study_aider_vs_wiki/round1/03-工作流分层图.md` 内的分层说明
 
 完成标准：
 
@@ -258,8 +258,8 @@
 
 核心产物：
 
-- `study_aider_vs_wiki/04-采用摩擦矩阵.md`
-- `study_aider_vs_wiki/05-信任与陈旧化风险清单.md`
+- `study_aider_vs_wiki/round1/04-采用摩擦矩阵.md`
+- `study_aider_vs_wiki/round1/05-信任与陈旧化风险清单.md`
 
 完成标准：
 
@@ -288,8 +288,8 @@
 
 核心产物：
 
-- `study_aider_vs_wiki/06-社区信号摘要.md`
-- `study_aider_vs_wiki/07-公开热度与实际采用错位笔记.md`
+- `study_aider_vs_wiki/round1/06-社区信号摘要.md`
+- `study_aider_vs_wiki/round1/07-公开热度与实际采用错位笔记.md`
 
 完成标准：
 
@@ -318,8 +318,8 @@
 
 核心产物：
 
-- `study_aider_vs_wiki/08-brownfield 决策结论.md`
-- `study_aider_vs_wiki/09-最终分析稿.md`
+- `study_aider_vs_wiki/round1/08-brownfield 决策结论.md`
+- `study_aider_vs_wiki/round1/09-最终分析稿.md`
 
 完成标准：
 
