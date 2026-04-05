@@ -4,6 +4,11 @@
 > 对应阶段：`round3 / Phase 1`
 > 作用：把第三方公开 `brownfield` 案例的原始判断依据、标签与评分拆开存放，供 `22-brownfield 第三方公开案例证据表.md`、Phase 2 失败样本和后续矩阵复用
 
+## 时间窗口说明
+
+- `round3` 核心判分默认只取 `2025-06-01` 之后
+- 更早材料可以存档，但只作为历史背景，不进入当前核心证据表
+
 ## 使用规则
 
 - 这里优先保留：
@@ -13,13 +18,15 @@
   - 关键可复用判断依据
 - 这里不负责写完整研究结论
 
-## Case 1：Thoughtworks / COBOL-IDMS 逆向工程
+## 历史背景 H0：Thoughtworks / COBOL-IDMS 逆向工程
 
 - 来源：
   - https://martinfowler.com/articles/legacy-modernization-gen-ai.html
   - https://www.thoughtworks.com/radar/techniques/using-genai-to-understand-legacy-codebases
 - 日期：
   `2024-09` 起，雷达在 `2025-11-05` 仍保持 Adopt
+- 当前定位：
+  历史背景；不参与 `round3 / Phase 1` 核心判分
 - 分层：
   `B3 + B4`
 - 组织前提：
@@ -48,7 +55,7 @@
 - 一个关键演进是把已有和 AI 生成的文档接到 graph nodes 上，形成更完整的系统级解释层。
 - 这说明 `brownfield` 里真正昂贵的不是“单次读代码”，而是把系统解释搬运到下一次任务、下一个角色时的持续成本。
 
-## Case 2：Thoughtworks / Angular v2.2 仪表盘重写
+## Case 1：Thoughtworks / Angular v2.2 仪表盘重写
 
 - 来源：
   https://www.thoughtworks.com/en-us/insights/blog/legacy-modernization/legacy-modernization-in-the-age-of-ai
@@ -84,7 +91,7 @@
 - 作者明确说 Claude 只是“for the most part”遵守规则，因此规则本身要持续迭代，不能假设一次写完就稳定生效。
 - 这类样本很适合后续 Phase 3，因为它说明 durable context 要和 validation、design constraints、人工专家一起工作，而不是单飞。
 
-## Case 3：EPAM / Spec Kit 探索 28 万行 brownfield 门户
+## Case 2：EPAM / Spec Kit 探索 28 万行 brownfield 门户
 
 - 来源：
   https://www.epam.com/insights/ai/blogs/using-spec-kit-for-brownfield-codebase
@@ -124,7 +131,7 @@
   - review fatigue：AI 生成的 markdown 读起来像对的，但审起来很耗心智
 - 这实际上把 `H4` 的失败模式讲得比很多“失败复盘”还清楚。
 
-## Case 4：REI / 联邦奖项管理遗留系统升级
+## Case 3：REI / 联邦奖项管理遗留系统升级
 
 - 来源：
   https://www.reisystems.com/coding-in-the-age-of-ai-how-developers-work-today-how-rei-systems-is-adopting-it-and-whats-next/
@@ -165,7 +172,7 @@
 - 所以这个案例不适合被解释成“知识层自己赢了”，更适合被解释成：
   在强监管遗留系统里，AI 的收益往往是 context、validation、governance 一起出现。
 
-## Case 5：Guru Prasad / Brownfield 效率矩阵
+## Case 4：Guru Prasad / Brownfield 效率矩阵
 
 - 来源：
   https://medium.com/%40guruprasad.kb/the-ai-effectiveness-matrix-understanding-performance-variance-across-codebases-a02efa8f882a
@@ -200,7 +207,7 @@
 - 但一旦这些约束进了 `copilot-instructions.md` 和相关模式文档，任务就能从数小时降到几十分钟。
 - 这类内容很适合后续压进 Phase 3 的任务矩阵里。
 
-## Case 6：SalesRabbit / 并购后多语言遗留代码库
+## Case 5：SalesRabbit / 并购后多语言遗留代码库
 
 - 来源：
   https://www.coderabbit.ai/blog/tackling-a-legacy-codebase-and-high-defect-rate-after-an-acquisition
@@ -235,7 +242,7 @@
 - 这对 `H6` 的帮助非常大，因为它明确告诉我们：
   某些“AI adoption 成功”样本的主贡献项可能根本不是知识层，而是质量门禁。
 
-## Case 7：HackAfterDark / 旧单体到 Go 重构
+## Case 6：HackAfterDark / 旧单体到 Go 重构
 
 - 来源：
   https://www.hackafterdark.com/blog/refactoring-monolith-with-ai/

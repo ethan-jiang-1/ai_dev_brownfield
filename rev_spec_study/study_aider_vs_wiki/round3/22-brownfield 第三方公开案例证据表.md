@@ -4,6 +4,7 @@
 > 轮次：第三轮
 > Phase：1
 > 目的：按 `21-round3 验证假设-样本分层与证据评分.md` 的统一口径，收集第三方公开 `brownfield` 案例，并明确哪些证据真正支持或削弱 `H1-H6`
+> 时间窗口：核心证据默认只取 `2025-06-01` 之后，且优先 `2026`
 
 ## 一、先说当前收束判断
 
@@ -26,50 +27,16 @@ Phase 1 到当前为止，最重要的新发现不是“第三方案例已经很
 
 | # | 案例 | 日期 | `brownfield` 分层 | 结果标签 | 假设映射 | 评分 |
 |---|------|------|-------------------|----------|----------|------|
-| 1 | Thoughtworks / COBOL-IDMS 逆向工程 | `2024-09` | `B3 + B4` | 正向，但强依赖 SME 与图谱增强 | `H1 H2 H3 H5 H6` | `8/10, B` |
-| 2 | Thoughtworks / Angular v2.2 仪表盘重写 | `2026-01-15` | `B1 + B4` | 正向，但明显依赖 guardrails 与人工专家 | `H1 H3 H5 H6` | `8/10, B` |
-| 3 | EPAM / Spec Kit 探索 28 万行 brownfield 门户 | `2026-03-11` | `B1 + B2` | 正向，但“协作”明显强于“自治” | `H2 H3 H4 H5 H6` | `9/10, B` |
-| 4 | REI / 联邦奖项管理遗留系统升级 | `2025-11-20` | `B1 + B2 + B3` | 混合，收益明显但主要和治理/验证一同出现 | `H1 H5 H6` | `7/10, B` |
-| 5 | Guru Prasad / Brownfield 效率矩阵 | `2025-10-09` | `B4` | 强支持“上下文有用”，但复杂任务仍需架构师 | `H1 H2 H3 H5 H6` | `7/10, B` |
-| 6 | SalesRabbit / 并购后多语言遗留代码库 | `2025-06-05` | `B2 + B4` | 主要由 validation / review 驱动，不是知识层单独胜出 | `H4 H6` | `7/10, B` |
-| 7 | HackAfterDark / 旧单体到 Go 重构 | `2026-02-28` | `B1 + B2` | 正向，但证据偏实践型、定量较弱 | `H2 H3 H5 H6` | `6/10, B` |
+| 1 | Thoughtworks / Angular v2.2 仪表盘重写 | `2026-01-15` | `B1 + B4` | 正向，但明显依赖 guardrails 与人工专家 | `H1 H3 H5 H6` | `8/10, B` |
+| 2 | EPAM / Spec Kit 探索 28 万行 brownfield 门户 | `2026-03-11` | `B1 + B2` | 正向，但“协作”明显强于“自治” | `H2 H3 H4 H5 H6` | `9/10, B` |
+| 3 | REI / 联邦奖项管理遗留系统升级 | `2025-11-20` | `B1 + B2 + B3` | 混合，收益明显但主要和治理/验证一同出现 | `H1 H5 H6` | `7/10, B` |
+| 4 | Guru Prasad / Brownfield 效率矩阵 | `2025-10-09` | `B4` | 强支持“上下文有用”，但复杂任务仍需架构师 | `H1 H2 H3 H5 H6` | `7/10, B` |
+| 5 | SalesRabbit / 并购后多语言遗留代码库 | `2025-06-05` | `B2 + B4` | 主要由 validation / review 驱动，不是知识层单独胜出 | `H4 H6` | `7/10, B` |
+| 6 | HackAfterDark / 旧单体到 Go 重构 | `2026-02-28` | `B1 + B2` | 正向，但证据偏实践型、定量较弱 | `H2 H3 H5 H6` | `6/10, B` |
 
 ## 三、案例细表
 
-### Case 1：Thoughtworks / COBOL-IDMS 逆向工程
-
-- 来源：
-  [Legacy Modernization meets GenAI](https://martinfowler.com/articles/legacy-modernization-gen-ai.html)
-- 日期：
-  `2024-09` 首次发布，后续持续修订
-- 系统类型 / 分层：
-  大型 `COBOL / IDMS` 遗留系统，`B3 + B4`
-- `brownfield` 痛点：
-  - 逆向工程慢
-  - 强依赖 SME
-  - 代码难以直接暴露业务意图
-- durable context / workflow：
-  - 基于代码图谱的知识增强
-  - 将现有与 AI 生成文档接到图节点
-  - 为 BA 提供抽象流程图和问答式界面
-- 观察到的收益：
-  - 文中给出 PoC 估算：`10,000` 行代码的逆向工程从 `6` 周降到 `2` 周
-  - 对 `1500` 个模块这类规模，抽象流程图和高层解释明显降低了 BA 与 SME 压力
-- 未解决 / 限制：
-  - SME 仍然是关键验证者
-  - 成果依赖知识图谱、额外文档和咨询方法，不是轻量默认栈
-- 可能 confounders：
-  - Thoughtworks 自有 accelerator
-  - 咨询团队现代化经验
-  - SME workshop 与 domain language 同时提供了大量价值
-- 支持 / 削弱：
-  - 强支持 `H1`：只靠导航不够，需要更高层可复用解释
-  - 支持 `H2/H3`：文档、图谱、问答与代码图一起构成 stack
-  - 提醒 `H6`：收益不能只算在“知识层”头上，SME 与方法学贡献很大
-- 证据评分：
-  `S1=2 S2=1 S3=2 S4=1 S5=2 => 8/10, B`
-
-### Case 2：Thoughtworks / Angular v2.2 仪表盘重写
+### Case 1：Thoughtworks / Angular v2.2 仪表盘重写
 
 - 来源：
   [Legacy modernization in the age of AI](https://www.thoughtworks.com/en-us/insights/blog/legacy-modernization/legacy-modernization-in-the-age-of-ai)
@@ -103,7 +70,7 @@ Phase 1 到当前为止，最重要的新发现不是“第三方案例已经很
 - 证据评分：
   `S1=2 S2=1 S3=2 S4=1 S5=2 => 8/10, B`
 
-### Case 3：EPAM / Spec Kit 探索 28 万行 brownfield 门户
+### Case 2：EPAM / Spec Kit 探索 28 万行 brownfield 门户
 
 - 来源：
   [How to Use Spec-Driven Development to Explore Legacy Codebases](https://www.epam.com/insights/ai/blogs/using-spec-kit-for-brownfield-codebase)
@@ -136,7 +103,7 @@ Phase 1 到当前为止，最重要的新发现不是“第三方案例已经很
 - 证据评分：
   `S1=2 S2=1 S3=2 S4=2 S5=2 => 9/10, B`
 
-### Case 4：REI / 联邦奖项管理遗留系统升级
+### Case 3：REI / 联邦奖项管理遗留系统升级
 
 - 来源：
   [Coding in the Age of AI: How Developers Work Today, How REI Systems is Adopting It, and What’s Next](https://www.reisystems.com/coding-in-the-age-of-ai-how-developers-work-today-how-rei-systems-is-adopting-it-and-whats-next/)
@@ -168,7 +135,7 @@ Phase 1 到当前为止，最重要的新发现不是“第三方案例已经很
 - 证据评分：
   `S1=2 S2=1 S3=2 S4=0 S5=2 => 7/10, B`
 
-### Case 5：Guru Prasad / Brownfield 效率矩阵
+### Case 4：Guru Prasad / Brownfield 效率矩阵
 
 - 来源：
   [The AI Effectiveness Matrix: Understanding Performance Variance Across Codebases](https://medium.com/@guruprasad.kb/the-ai-effectiveness-matrix-understanding-performance-variance-across-codebases-a02efa8f882a)
@@ -201,7 +168,7 @@ Phase 1 到当前为止，最重要的新发现不是“第三方案例已经很
 - 证据评分：
   `S1=1 S2=2 S3=2 S4=1 S5=1 => 7/10, B`
 
-### Case 6：SalesRabbit / 并购后多语言遗留代码库
+### Case 5：SalesRabbit / 并购后多语言遗留代码库
 
 - 来源：
   [Tackling a legacy codebase and high defect rate after an acquisition](https://www.coderabbit.ai/blog/tackling-a-legacy-codebase-and-high-defect-rate-after-an-acquisition)
@@ -232,7 +199,7 @@ Phase 1 到当前为止，最重要的新发现不是“第三方案例已经很
 - 证据评分：
   `S1=2 S2=0 S3=2 S4=1 S5=2 => 7/10, B`
 
-### Case 7：HackAfterDark / 旧单体到 Go 重构
+### Case 6：HackAfterDark / 旧单体到 Go 重构
 
 - 来源：
   [Refactoring the Monolith: Using AI Agents for Legacy Modernization](https://www.hackafterdark.com/blog/refactoring-monolith-with-ai/)

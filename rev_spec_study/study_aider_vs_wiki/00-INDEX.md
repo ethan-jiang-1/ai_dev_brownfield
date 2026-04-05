@@ -43,6 +43,13 @@
 - `reference/00-README.md`
 - `reference/phase1-brownfield 第三方案例底稿.md`
 - `reference/phase1-brownfield 候选来源池与待复审清单.md`
+- `reference/phase1-brownfield 来源内容摘要集.md`
+- `reference/enterprise-thoughtworks-legacy-modernization-ai.md`
+- `reference/enterprise-epam-spec-kit-brownfield-portal.md`
+- `reference/enterprise-rei-regulated-legacy-ai-adoption.md`
+- `reference/blog-guru-ai-effectiveness-matrix-brownfield.md`
+- `reference/enterprise-salesrabbit-acquisition-legacy-review.md`
+- `reference/blog-hackafterdark-monolith-modernization-agents.md`
 
 ## 当前阶段
 
@@ -84,6 +91,13 @@
 - `reference/00-README.md`
 - `reference/phase1-brownfield 第三方案例底稿.md`
 - `reference/phase1-brownfield 候选来源池与待复审清单.md`
+- `reference/phase1-brownfield 来源内容摘要集.md`
+- `reference/enterprise-thoughtworks-legacy-modernization-ai.md`
+- `reference/enterprise-epam-spec-kit-brownfield-portal.md`
+- `reference/enterprise-rei-regulated-legacy-ai-adoption.md`
+- `reference/blog-guru-ai-effectiveness-matrix-brownfield.md`
+- `reference/enterprise-salesrabbit-acquisition-legacy-review.md`
+- `reference/blog-hackafterdark-monolith-modernization-agents.md`
 
 ## 更新规则
 
