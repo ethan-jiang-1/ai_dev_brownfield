@@ -50,6 +50,9 @@
 - `reference/blog-guru-ai-effectiveness-matrix-brownfield.md`
 - `reference/enterprise-salesrabbit-acquisition-legacy-review.md`
 - `reference/blog-hackafterdark-monolith-modernization-agents.md`
+- `reference/blog-andrea-brownfield-multi-repo-ai-agents.md`
+- `reference/news-infoq-stale-code-intelligence.md`
+- `reference/news-infoq-agents-context-file-value-review.md`
 
 ## 当前阶段
 
@@ -98,6 +101,9 @@
 - `reference/blog-guru-ai-effectiveness-matrix-brownfield.md`
 - `reference/enterprise-salesrabbit-acquisition-legacy-review.md`
 - `reference/blog-hackafterdark-monolith-modernization-agents.md`
+- `reference/blog-andrea-brownfield-multi-repo-ai-agents.md`
+- `reference/news-infoq-stale-code-intelligence.md`
+- `reference/news-infoq-agents-context-file-value-review.md`
 
 ## 更新规则
 

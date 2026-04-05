@@ -11,17 +11,38 @@
 - 语言覆盖 `PHP / C# / Elixir / Python / C`
 - 团队面对 inherited codebase 质量评估困难、review 慢、缺陷率高
 
+这个案例对我们很有用，因为并购后的 inherited codebase 是很典型的 brownfield：
+
+- 历史上下文不在当前团队手里
+- 代码风格、质量和约束不统一
+- 迁移成本很高
+- 又必须继续交付
+
 ## 关键转折
 
 - 团队原本也在使用 Copilot 等 AI coding tools
 - 但这些工具让 junior engineers 引入了更多 bug
 - 真正带来改善的，不是“让 AI 多写”，而是“让 AI 在 PR 阶段多审”
 
+换句话说，这个样本直接反驳了一个危险直觉：
+
+- “AI 已经能写了，所以继续加生成能力就行”
+
+在 inherited legacy codebase 上，情况可能正相反：
+
+- 先把 review / detection / governance 补上，比先把生成做猛更重要。
+
 ## 可见结果
 
 - defect escape rate 至少下降 `30%`
 - 部署速度提升 `25%`
 - 团队更快判断 inherited codebase 的质量
+
+这里虽然不是纯 durable context 收益，但它至少说明：
+
+- 当团队开始接触复杂遗留代码库时
+- validation layer 对整体 adoption 成败的影响非常大
+- 这与 `H4/H6` 是直接同向的
 
 ## 对本研究的意义
 
@@ -34,3 +55,5 @@
 - 这是 vendor-hosted customer story。
 - 不能把它直接当成 durable context 正向案例。
 - 它更适合做“validation-first”反例或对照样本。
+
+但即便如此，它仍然不该被丢掉，因为它对我们后续写“哪些收益并不来自知识层”非常关键。

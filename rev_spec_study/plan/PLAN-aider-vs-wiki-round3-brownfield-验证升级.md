@@ -440,17 +440,17 @@
 
 ### reference 落盘
 
-- 任何跨阶段、跨文稿可复用的关键资料，都同步压到 `study_aider_vs_wiki/reference/`
+- 任何跨阶段、跨文稿可复用的关键资料，都同步搬到本地 `study_aider_vs_wiki/reference/`
 - 不把辛苦爬来的材料只埋在研究稿里
 
 硬规则：
 
 - 从 `round3` 开始，每个 phase 除了研究主文稿外，都至少同步一份 `reference/*.md`
 - 只有当 `study` 文稿和 `reference` 底稿都落盘后，该 phase 才算真正完成
-- 所有进入 `study` 主文稿的外部来源，都先在 `study_aider_vs_wiki/reference/` 形成一份本地 MD 摘要或底稿
+- 所有进入 `study` 主文稿的外部来源，都先在 `study_aider_vs_wiki/reference/` 形成一份本地 MD 摘录或底稿
 - `reference` 默认采用“单来源一文件”的 source card 形式，不只保留汇总表
 - `reference` 里的文稿优先沉淀：
-  - 可复用的案例原始摘录
+  - 可复用的案例相关内容摘录
   - 失败模式清单
   - 证据分级底稿
   - 后续 phase 还会反复引用的判断依据
@@ -460,6 +460,7 @@
 - 每完成一个 phase，就同步新增或更新至少一份 `reference` 底稿
 - `study` 负责研究叙事，`reference` 负责长期复用材料，不混写
 - 汇总型 reference 可以保留，但不能替代 source card
+- `reference` 的目标不是整篇归档，而是把与本研究直接相关的内容搬到本地，方便后续索引、复用和交叉引用
 - 每张 source card 默认至少写清：
   - 原始 URL
   - 作者 / 机构
