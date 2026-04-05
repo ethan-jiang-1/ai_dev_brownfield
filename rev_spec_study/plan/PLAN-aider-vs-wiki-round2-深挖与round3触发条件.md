@@ -57,6 +57,7 @@
 - `17-时间轴迁移证据链.md`
 - `18-外部实验与团队实践证据表.md`
 - `19-brownfield 最小 durable context stack 与成立条件.md`
+- `20-社区与开源采纳证据补强.md`
 
 这意味着 `round2` 已经不再停留在：
 
@@ -66,6 +67,7 @@
 
 - 有时间轴
 - 有跨 vendor 例子
+- 有 community/open-source 补证
 - 有成立条件
 - 有落地边界
 
