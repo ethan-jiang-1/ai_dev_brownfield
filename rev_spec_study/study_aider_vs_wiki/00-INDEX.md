@@ -13,8 +13,8 @@
 - `round1/`：第一轮基础研究
 - `round2/`：第二轮强化论证
 - `round3/`：第三轮 brownfield 验证升级
-- `round4/`：第四轮残余边界专项验证
 - `reference/`：跨 phase 可复用资料底稿
+- `README.md`：目录入口说明
 
 - `round1/00-README.md`
 - `round1/01-统一指标对照表.md`
@@ -45,10 +45,10 @@
 - `round3/24-brownfield 任务-系统类型 证据矩阵.md`
 - `round3/25-brownfield 结论收拢与判决矩阵.md`
 - `round3/26-brownfield 验证升级最终总稿.md`
-- `round4/00-README.md`
-- `round4/27-round4 残余问题冻结-假设与排除项.md`
+- `round3/27-知识文件的组织方式与内容优先级.md`
+- `round3/28-四个悬而未决的边界问题.md`
 - `reference/00-README.md`
-- `reference/phase6-round4 残余问题来源池与摘录.md`
+- `reference/phase6-残余问题来源池与摘录.md`
 - `reference/phase1-brownfield 第三方案例底稿.md`
 - `reference/phase1-brownfield 候选来源池与待复审清单.md`
 - `reference/phase1-brownfield 来源内容摘要集.md`
@@ -113,19 +113,19 @@
 
 ## 当前阶段
 
-`第三轮：已完成，24/25/26 已定稿；第四轮：已启动，当前在 Phase 0 冻结残余问题、假设与来源池`
+`第三轮：已完成，24/25/26/27/28 已定稿或收口`
 
 ## 当前判断
 
 - 第一轮已经把结构搭正，第二轮已经把论点压硬，并补上了动态时间轴、外部例子、community/open-source 证据和成立条件。
 - `round3` 已完成 Phase 0-5；`24/25/26` 已从首版 `v0` 综合稿收束为定稿。
-- `round4` 已单开，定位成“残余边界专项验证”，不再重开 `brownfield` 总论。
-- `round4` 当前只处理 `26` 文末四个残余问题：`S3` ROI、`T2/B4` 的 `N0 -> S1`、团队级 rollback/abandon、以及 shared knowledge service 相对高质量 `S2` 的边界。
+- `round3/27` 把“wiki 这个词到底是什么意思、知识文件怎么组织、先写什么”单独收口成操作文稿。
+- `round3/28` 对 `26` 文末四个残余问题给出了保守判断：`S3` ROI、`T2/B4` 的 `N0 -> S1`、团队级 rollback/abandon、以及 shared knowledge service 相对高质量 `S2` 的边界。
 - 从这一轮开始，重要材料不只落在 `round*/` 文稿里，也同步落到 `reference/*.md`。
-- `round4` 继续沿用这条规则：所有新增外部来源先本地化到 `reference/`，不能只留 URL。
+- 这条规则继续沿用：所有新增外部来源先本地化到 `reference/`，不能只留 URL。
 - 当前已补到一批 `2026` 的漂移、memory 膨胀、compaction / handoff source card。
 - 当前已补到 `2025-12` 到 `2026-03` 的 bug localization / debugging / summaries / governance / rollback / graph / context pollution source card，并已回写 `23/24/25/26`。
-- 当前 `round3` 已闭合；残余未决问题已正式转入 `round4`。
+- 当前 `round3` 已闭合；残余边界问题已在 `27/28` 收口，不再单开新一轮。
 
 ## 当前已落盘产物
 
@@ -157,10 +157,10 @@
 - `round3/24-brownfield 任务-系统类型 证据矩阵.md`
 - `round3/25-brownfield 结论收拢与判决矩阵.md`
 - `round3/26-brownfield 验证升级最终总稿.md`
-- `round4/00-README.md`
-- `round4/27-round4 残余问题冻结-假设与排除项.md`
+- `round3/27-知识文件的组织方式与内容优先级.md`
+- `round3/28-四个悬而未决的边界问题.md`
 - `reference/00-README.md`
-- `reference/phase6-round4 残余问题来源池与摘录.md`
+- `reference/phase6-残余问题来源池与摘录.md`
 - `reference/phase1-brownfield 第三方案例底稿.md`
 - `reference/phase1-brownfield 候选来源池与待复审清单.md`
 - `reference/phase1-brownfield 来源内容摘要集.md`

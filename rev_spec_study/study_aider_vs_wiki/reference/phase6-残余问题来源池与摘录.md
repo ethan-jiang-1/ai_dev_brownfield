@@ -1,9 +1,9 @@
-# phase6 round4 残余问题来源池与摘录
+# phase6 残余问题来源池与摘录
 
 > 状态：执行中
-> 关联轮次：`study_aider_vs_wiki/round4/`
+> 关联轮次：`study_aider_vs_wiki/round3/`
 > 关联 phase：`Phase 0`
-> 用途：把 `round4` 一开始就确定会反复复用的本地 source cards 重组到一个来源池里，不让残余边界研究只活在计划文件里
+> 用途：把补充边界问题会反复复用的本地 source cards 重组到一个来源池里，不让残余边界研究只活在计划文件里
 > 时间窗口：核心证据默认只取 `2025-06-01` 之后，且优先 `2026`
 
 ## 一、这份底稿负责什么
@@ -11,7 +11,7 @@
 这份文件不是最终判决稿。  
 它负责：
 
-- 把 `round4` 的四个残余问题映射到已经落盘的本地 cards
+- 把四个残余问题映射到已经落盘的本地 cards
 - 先提炼每张卡当前最有价值的实质内容
 - 明确哪些地方已有技术吸引力证据，哪些地方仍缺团队级 ROI 或对照证据
 
@@ -71,7 +71,7 @@
 ### [`paper-debug2fix-interactive-debugging.md`](paper-debug2fix-interactive-debugging.md)
 
 - 这张卡强调 bug fix 经常真正缺的是 runtime context，而不是更多背景说明。
-- 它迫使我们在 `round4` 区分两种升级：
+- 它迫使我们在这组残余问题里区分两种升级：
   一种是调试工具升级。
   另一种是 task artifact 升级。
 - 这意味着：
@@ -81,7 +81,7 @@
 
 - 这张卡把 `S1` 的核心价值写得最清楚：
   不是 overview，而是 bugfix document、bug condition、preservation tests、root-cause hypothesis。
-- 它对 `round4` 很关键，因为它把：
+- 它对这组残余问题很关键，因为它把：
   `什么时候需要 artifact`
   这个问题从感觉判断，推进成 fix boundary 判断。
 
@@ -150,7 +150,7 @@
 - `Knowledge Activation` 和 `ContextCov` 提供了另一条更硬的判尺：
   真正值钱的是 agent-consumable knowledge architecture 与 executable governance。
 - 这意味着：
-  round4 要防止把“统一平台”直接等同于“明显优于高质量 `S2`”。
+  我们要防止把“统一平台”直接等同于“明显优于高质量 `S2`”。
 
 ### 当前最值得继续验证的差分点
 
