@@ -1,61 +1,106 @@
-# brownfield 最小 durable context stack 与成立条件
+# 老系统什么时候该开始建 durable context
 
-> 状态：已产出
+> 状态：已重写（可读性调整）
 > 轮次：第二轮
-> 目的：把第二轮研究从“有说服力的研究判断”压成“在 brownfield 里什么时候成立、什么时候不成立、最小该怎么做”的工程结论
+> 目的：把 `round2` 的研究判断翻译成 `brownfield` 场景下可直接执行的工程建议
 
-## 一、先给结论
+## 这份文稿是做什么的
 
-我的当前判断不是：
+前面的文稿主要回答的是：
 
-- 所有 brownfield 团队都该先上完整 wiki 平台
+- 为什么问题已经不该只写成 `Aider vs Wiki`
+- 为什么真正增长中的更像 `durable context stack`
+
+但对工程团队来说，更实际的问题是：
+
+- 我到底什么时候该开始建 durable context
+- 是先做最小组合，还是直接上重平台
+- 什么情况下其实只做导航就够
+
+这份文稿就是专门回答这三个问题。
+
+## 先说最重要的结论
+
+对 `brownfield`，更合理的判断不是：
+
+- 所有团队都该先上完整 wiki 平台
 
 而是：
 
-- 如果你的工作开始跨会话、跨人、跨 agent、跨周持续推进，那么只靠 `repo map / search / prompt` 已经不够，必须建设 durable context
+- 一旦工作开始跨会话、跨人、跨 agent、跨周持续推进，只靠 `repo map / search / prompt` 就已经不够了，必须开始建设 durable context
 
-但 durable context 的最小有效形态，通常不是重平台。  
+但这个 durable context 的起点，通常不是重平台。  
 更常见、也更可行的起点是：
 
 1. `precision navigation`
 2. 短的项目级 instructions file
 3. 模块化的 repo-local docs / runbooks / specs
 4. task plans / session summaries / memory
-5. tests / lint / citations / freshness validation
+5. tests / lint / citations / freshness checks
 
 也就是：
 
 - `最小 durable context stack` 先成立
-- 完整 wiki 平台再视条件升级
+- 完整 wiki / 平台层再视条件升级
 
-## 二、这套判断在什么条件下成立
+## 先用一张表看判断路径
 
-### 条件 1：代码库会被反复进入，而不是一次性看完就走
+| 你的情况 | 先做什么 | 不要急着做什么 |
+|---|---|---|
+| 只是一次性、局部、短任务 | 先做 `precision navigation` | 不要先堆重文档或平台 |
+| 任务会反复进入、跨会话、跨人接力 | 先补最小 durable context | 不要再靠口头和会话记忆硬撑 |
+| 关键知识不在代码里 | 补 repo-local docs / runbooks / specs | 不要只靠搜索和猜隐性规则 |
+| 测试和验证很弱 | 先补验证层 | 不要先加厚知识层 |
+| 多团队共享、onboarding 高频、系统很大 | 先把轻量 stack 做顺，再考虑平台 | 不要一步跳到完整 wiki / 平台 |
 
-只要同一个系统会被：
+## 再看最短决策图
+
+```mermaid
+flowchart TD
+  A["开始"] --> B{"只是一次性 / 局部任务?"}
+  B -- 是 --> N0["先做 navigation<br/>repo map / search / diff"]
+  B -- 否 --> C{"会反复进入 / 跨会话 / 跨人吗?"}
+  C -- 否 --> D{"关键知识不在代码里吗?"}
+  C -- 是 --> S1["补最小 durable context<br/>plan / summary / repo-local docs"]
+  D -- 否 --> N1["先补导航，不急着上重知识层"]
+  D -- 是 --> E{"团队能维护并验证吗?"}
+  E -- 否 --> V["先补维护回路和验证层"]
+  E -- 是 --> S2["最小 durable context stack 成立"]
+  S2 --> F{"多团队共享 / onboarding 高频 / 可视化压力高?"}
+  F -- 否 --> Stay["先停在轻量 stack"]
+  F -- 是 --> S3["再考虑完整 wiki / 平台层"]
+```
+
+## 一、先用五个问题判断你需不需要它
+
+如果下面五个问题里，你有三条以上明确回答“是”，那就已经不太适合只靠导航层了。
+
+### 问题 1
+
+- 这个代码库会被反复进入，而不是一次性看完就走吗
+
+比如：
 
 - 多次修 bug
 - 多轮重构
 - 多人接力
 - 多个 agent 分段处理
 
-那么“每次都重新理解”的成本会持续累积。  
-这时 durable context 的收益会越来越高。
+### 问题 2
 
-### 条件 2：存在明显的跨会话损耗
+- 任务经常中断，回来后要重新找上下文吗
 
-如果任务经常出现这些现象：
+比如：
 
-- 中断后回来要重新找上下文
+- 开新会话后又从零扫仓
 - 另一个人接手时要重新讲一遍
-- agent 开新线程后又从零扫仓
+- agent 开新线程后又重走同样理解路径
 
-那就说明问题已经不只是“找文件慢”，而是“上下文没有外化”。  
-此时知识层开始有硬价值。
+### 问题 3
 
-### 条件 3：关键知识并不完全写在代码里
+- 关键知识是不是并不完全写在代码里
 
-一旦系统里存在下面这些信息：
+比如：
 
 - 业务约束
 - 历史折中
@@ -63,38 +108,73 @@
 - 依赖关系雷区
 - 哪些文件必须一起改
 
-而这些东西又难以仅凭代码直接推断，那么单靠 repo map 不够。  
-必须有：
+### 问题 4
+
+- 团队愿不愿意让知识跟着代码一起演化
+
+也就是：
+
+- 能不能写回 repo
+- 任务结束后会不会更新
+- 有没有人负责维护
+
+### 问题 5
+
+- 有没有验证手段抑制知识陈旧化
+
+比如：
+
+- 测试
+- lint
+- citations
+- branch-level validation
+- freshness checks
+
+如果前三条成立、后两条也至少不弱，那 durable context 开始有硬价值。
+
+## 二、什么时候它最容易成立
+
+### 情况 1：代码库会被反复进入
+
+只要同一个系统会被反复进入，“每次都重新理解”的成本就会累积。  
+这时 durable context 的收益不是一次性的，而是复利型的。
+
+### 情况 2：存在明显的跨会话损耗
+
+如果团队已经出现：
+
+- 中断后回来要重新找上下文
+- 另一个人接手时要重新讲一遍
+- agent 开新线程后又从零扫仓
+
+那问题已经不只是“找文件慢”，而是“上下文没有外化”。
+
+### 情况 3：关键知识不在代码里
+
+一旦系统里有很多代码难以直接表达的事实，单靠 `repo map` 就不够。  
+必须开始补：
 
 - instructions
 - runbooks
 - specs
 - architecture notes
 
-### 条件 4：团队愿意让知识跟着代码一起演化
+### 情况 4：团队愿意维护
 
-真正有效的 durable context，必须满足：
+真正有效的 durable context 必须满足：
 
 - 跟代码一起放
 - 跟版本一起走
-- 任务完成后会更新
+- 跟任务一起更新
 
-如果团队没有这个维护纪律，再好的 wiki 或 docs 都会迅速陈旧化。
+如果团队没有维护纪律，再好的 wiki 或 docs 也会迅速陈旧化。
 
-### 条件 5：有验证手段抑制陈旧化
+### 情况 5：有验证层兜底
 
 只要 durable context 会被 agent 读，它就不能是“纯信仰资产”。  
-它至少要有一部分验证机制，例如：
+它至少要有一部分验证机制，防止错误知识扩散。
 
-- 代码链接
-- citations
-- tests
-- branch-level validation
-- 定期删除 stale memory
-
-没有验证层，知识层很容易从资产变成污染源。
-
-## 三、什么时候它不成立，或者暂时不值得做重
+## 三、什么时候别急着投重
 
 ### 情况 1：任务非常短、非常局部、一次性
 
@@ -104,8 +184,8 @@
 - 已知路径的小修
 - 一次性脚本改动
 
-那么 `repo map + search + diff` 往往已经足够。  
-这时硬上 knowledge layer，收益未必覆盖维护成本。
+那 `repo map + search + diff` 往往就够了。  
+这时先上知识层，维护成本未必覆盖收益。
 
 ### 情况 2：团队没有维护回路
 
@@ -115,18 +195,19 @@
 - 任务结束后没有总结
 - 没有任何 freshness 检查
 
-那知识层很快就会失真。  
+那知识层很快会失真。  
 在这种情况下，重文档形态甚至可能比没有文档更危险。
 
-### 情况 3：把 durable context 误做成“一份超大总说明书”
+### 情况 3：把 durable context 做成一份超大总说明书
 
-这是目前最容易踩的坑。
+这是一类最常见、也最容易误以为“自己在做对事”的错误。
 
-OpenAI `Harness engineering` 已经把这个坑讲得很清楚：
+大文件的问题是：
 
-- 一份超大 `AGENTS.md` 会挤占上下文
-- 容易让 agent抓不到重点
-- 更容易迅速腐烂
+- 挤占上下文
+- 让 agent 抓不到重点
+- 作用域控制差
+- 更容易快速腐烂
 
 所以 durable context 成立，不等于“说明文档越大越好”。  
 相反，它更依赖：
@@ -145,17 +226,17 @@ OpenAI `Harness engineering` 已经把这个坑讲得很清楚：
 - 入口找不到
 
 这时先补 `precision navigation` 比先建 wiki 更有效。  
-如果连导航层都没打通，知识层往往会变成空转。
+如果连导航层都没打通，知识层往往会空转。
 
 ## 四、最小 durable context stack 应该长什么样
 
-我建议把它压成五层。
+这一层最适合被理解成五层，而不是“要不要上 wiki”的二选一问题。
 
 ### 第 1 层：导航层
 
-目标：
+回答的问题是：
 
-- 快速定位相关代码，降低全仓扫描成本
+- 去哪里看
 
 典型形态：
 
@@ -164,15 +245,11 @@ OpenAI `Harness engineering` 已经把这个坑讲得很清楚：
 - grep / semantic search
 - diff / blame / recent history
 
-这一层回答的是：
-
-- 去哪里看
-
 ### 第 2 层：共享指令层
 
-目标：
+回答的问题是：
 
-- 把项目共识、关键约束、常用命令外化成短入口
+- 进入项目后先遵守什么
 
 典型形态：
 
@@ -180,15 +257,12 @@ OpenAI `Harness engineering` 已经把这个坑讲得很清楚：
 - `CLAUDE.md`
 - `copilot-instructions.md`
 
-这一层回答的是：
-
-- 进入项目后先遵守什么
-
 ### 第 3 层：模块化知识层
 
-目标：
+回答的问题是：
 
-- 把代码难以直接表达的系统知识沉淀下来
+- 这个系统为什么长这样
+- 哪些隐性规则不能踩
 
 典型形态：
 
@@ -198,33 +272,24 @@ OpenAI `Harness engineering` 已经把这个坑讲得很清楚：
 - domain specs
 - path-specific rules
 
-这一层回答的是：
-
-- 这个系统为什么长这样
-- 哪些隐性规则不能踩
-
 ### 第 4 层：任务记忆层
 
-目标：
+回答的问题是：
 
-- 把一次任务的中间理解沉淀成下一次任务可复用的资产
+- 我们上次已经理解到了哪里
 
 典型形态：
 
 - execution plans
 - session summaries
-- auto memory
 - progress logs
-
-这一层回答的是：
-
-- 我们上次已经理解到了哪里
+- task memory
 
 ### 第 5 层：验证层
 
-目标：
+回答的问题是：
 
-- 抑制错误知识扩散
+- 这些知识现在还是真的吗
 
 典型形态：
 
@@ -234,26 +299,26 @@ OpenAI `Harness engineering` 已经把这个坑讲得很清楚：
 - freshness checks
 - stale memory eviction
 
-这一层回答的是：
+## 五、什么时候才考虑从“最小 stack”升级到完整 wiki / 平台
 
-- 这些知识现在还是真的吗
+下面这些条件越多，越值得认真考虑完整 wiki / code knowledge product：
 
-## 五、什么时候需要从“最小 stack”升级到完整 wiki 平台
-
-下面这些条件越多，越值得考虑完整 wiki / code knowledge product：
-
-- 仓库非常大，且存在大量新成员 onboarding
+- 仓库非常大，而且 onboarding 高频
 - 需要 architecture / class / sequence diagrams 这类自动可视化
-- 有多个团队长期共享同一套 legacy/internal codebase
+- 多个团队长期共享同一套 legacy / internal codebase
 - 原始作者离开，隐性知识流失严重
 - 代码和业务映射复杂，普通 runbook 已经不够
-- 希望让“理解代码”和“跳到代码”在同一界面里连续发生
 
-这时 Google `Code Wiki` 这类产品形态会开始变得有说服力。
+更直白地说：
 
-## 六、什么时候不必急着上完整 wiki
+- 先把最小 stack 做顺
+- 再决定要不要上重平台
 
-下面这些条件下，通常先做轻量 durable context 更划算：
+而不是反过来。
+
+## 六、什么时候通常先停在轻量方案更划算
+
+下面这些条件下，通常先做轻量 durable context 更现实：
 
 - 团队小，沟通链路短
 - 主要痛点还是快速定位和局部修补
@@ -266,29 +331,19 @@ OpenAI `Harness engineering` 已经把这个坑讲得很清楚：
 
 而不是直接上重平台。
 
-## 七、把它翻译成一句可执行建议
+## 七、如果只保留一句建议
 
-如果只保留一句给 brownfield 的建议，我会写成：
-
-> 先把 `precision navigation` 做好，但不要停在那里；  
+> 先把 `precision navigation` 做好，但不要停在那里。  
 > 一旦任务开始跨会话和跨人复用，就立刻建设最小 `durable context stack`。  
 > 先做 repo-local、版本化、可验证、可更新的轻量知识层；  
-> 只有在大仓、多团队、legacy onboarding 和可视化理解压力都很高时，再考虑完整 wiki 平台。
+> 只有在大仓、多团队、legacy onboarding 和可视化理解压力都很高时，再考虑完整 wiki / 平台层。
 
 ## 八、来源
 
 - OpenAI, `Harness engineering`
-  https://openai.com/index/harness-engineering/
 - OpenAI, `How OpenAI uses Codex`
-  https://openai.com/business/guides-and-resources/how-openai-uses-codex/
-- Anthropic PDF, `How Anthropic teams use Claude Code`
-  https://www-cdn.anthropic.com/58284b19e702b49db9302d5b6f135ad8871e7658.pdf
+- Anthropic, `How Anthropic teams use Claude Code`
 - Anthropic Claude Code Docs, `How Claude remembers your project`
-  https://code.claude.com/docs/en/memory
 - GitHub Docs, `Copilot Memory` and repository instructions
-  https://docs.github.com/en/copilot/concepts/agents/copilot-memory
-  https://docs.github.com/fr/enterprise-cloud@latest/copilot/how-tos/configure-custom-instructions/add-repository-instructions
 - Google Developers Blog, `Introducing Code Wiki`
-  https://developers.googleblog.com/introducing-code-wiki-accelerating-your-code-understanding/
 - Aider FAQ
-  https://aider.chat/docs/faq.html
