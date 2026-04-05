@@ -25,6 +25,27 @@
 
 这份文稿就是专门回答这三个问题。
 
+## 先解释这里的 durable context 是什么
+
+这里说的 `durable context`，不是“再多写点文档”。  
+它更接近：
+
+- 把原本只活在会话里的规则、理解和任务状态
+- 写成能跨会话、跨人、跨 agent 继续复用的仓库内工件
+
+之所以叫 `stack`，是因为它通常不是一份 `wiki` 或一份 `AGENTS.md` 就能解决，而是几层东西一起工作：
+
+| 层 | 最小形态 | 它解决什么 |
+|---|---|---|
+| 导航层 | `repo map / search / diff` | 先知道去哪里看 |
+| 约束层 | 短的 instructions file | 先把硬规则说清 |
+| 知识层 | docs / runbooks / specs | 把不在代码里的事实写下来 |
+| 任务层 | plans / session summaries / memory | 让上下文能跨会话续接 |
+| 验证层 | tests / lint / citations / freshness checks | 防止知识陈旧或执行跑偏 |
+
+所以这篇说“先做最小 durable context stack”，不是让团队一上来堆平台，  
+而是先把上面这几层里最小但能闭环的部分补齐。
+
 ## 先说最重要的结论
 
 对 `brownfield`，更合理的判断不是：
