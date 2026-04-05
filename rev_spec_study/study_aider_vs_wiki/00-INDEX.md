@@ -59,6 +59,7 @@
 - `reference/blog-buildmvpfast-repository-intelligence-2026.md`
 - `reference/tool-github-agents-md-lessons-2500-repos.md`
 - `reference/enterprise-ibm-brownfield-modernization-deterministic-agentic.md`
+- `reference/tool-understand-anything-knowledge-graph.md`
 
 ## 当前阶段
 
@@ -116,6 +117,7 @@
 - `reference/blog-buildmvpfast-repository-intelligence-2026.md`
 - `reference/tool-github-agents-md-lessons-2500-repos.md`
 - `reference/enterprise-ibm-brownfield-modernization-deterministic-agentic.md`
+- `reference/tool-understand-anything-knowledge-graph.md`
 
 ## 更新规则
 
