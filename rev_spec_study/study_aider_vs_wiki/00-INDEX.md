@@ -102,6 +102,7 @@
 - `reference/paper-knowledge-activation-institutional-knowledge.md`
 - `reference/paper-failed-agentic-prs-github.md`
 - `reference/paper-logiclens-multi-repo-semantic-graph.md`
+- `reference/platform-sourcegraph-shared-intelligence-layer.md`
 - `reference/paper-codedelegator-context-pollution.md`
 
 ## 当前阶段
@@ -205,6 +206,7 @@
 - `reference/paper-knowledge-activation-institutional-knowledge.md`
 - `reference/paper-failed-agentic-prs-github.md`
 - `reference/paper-logiclens-multi-repo-semantic-graph.md`
+- `reference/platform-sourcegraph-shared-intelligence-layer.md`
 - `reference/paper-codedelegator-context-pollution.md`
 
 ## 更新规则

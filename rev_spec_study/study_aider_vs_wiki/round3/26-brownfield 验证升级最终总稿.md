@@ -194,6 +194,7 @@
 
 - `S3` 不能当默认答案
 - `2026` 的 graph / shared substrate 研究已经说明它对 multi-repo 大系统有吸引力，但公开世界还没给出足够硬的长期 ROI 证据
+- 连企业平台自己的 2026 叙事也更像“shared intelligence substrate + pruning”，而不是“平台层已经无条件成立”
 
 ### 修正 3：把 `H6` 从提醒变成主约束
 

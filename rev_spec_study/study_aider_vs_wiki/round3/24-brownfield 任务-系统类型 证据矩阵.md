@@ -288,6 +288,12 @@
 - 这类能力天然依赖 preprocessing、semantic enrichment 和共享图底座
 - 所以更像高条件下的升级项，而不是默认起点
 
+而 [`../reference/platform-sourcegraph-shared-intelligence-layer.md`](../reference/platform-sourcegraph-shared-intelligence-layer.md) 也从企业产品视角补了一刀：
+
+- shared intelligence layer 的确是在瞄准 cross-repo、historical context 和 architectural reasoning
+- 但平台层自己也会做 feature removals 和聚焦取舍
+- 这进一步说明 `S3` 不是“堆出来就稳定”的路线
+
 目前更稳的升级条件是：
 
 1. 系统主要落在 `B2/B4`

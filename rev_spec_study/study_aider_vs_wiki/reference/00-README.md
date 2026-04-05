@@ -81,6 +81,7 @@
 - `paper-knowledge-activation-institutional-knowledge.md`
 - `paper-failed-agentic-prs-github.md`
 - `paper-logiclens-multi-repo-semantic-graph.md`
+- `platform-sourcegraph-shared-intelligence-layer.md`
 - `paper-codedelegator-context-pollution.md`
 
 这些卡片已经回写到：

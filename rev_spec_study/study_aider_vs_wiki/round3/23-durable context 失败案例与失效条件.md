@@ -423,7 +423,7 @@ Phase 2 现在还可以继续补，但缺口已经比前一版小了。
 目前主要还缺两类更硬的材料：
 
 1. 团队级、而不是个人级的 explicit rollback / abandon 复盘仍然偏少；虽然现在已经补到至少一条高质量个人公开复盘。
-2. 更直接的第三方任务级失败样本，而不是机制型和方法型失败说明。
+2. 更贴近企业 brownfield 的 executable governance / passive-instruction drift 样本仍然偏少；不过任务级失败样本现在已不再像前一版那样缺。
 
 也就是说，当前已经足够支撑：
 

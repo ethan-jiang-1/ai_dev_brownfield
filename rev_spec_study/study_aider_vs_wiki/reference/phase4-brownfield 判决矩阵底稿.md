@@ -43,6 +43,9 @@
 - `paper-logiclens-multi-repo-semantic-graph.md`
   - 说明 semantic graph / shared graph substrate 对 multi-repo large systems 确实有吸引力
   - 但这类能力天然依赖更高建设和维护成本，所以更像条件升级项
+- `platform-sourcegraph-shared-intelligence-layer.md`
+  - 说明 enterprise 产品层也在把 `S3` 讲成 shared intelligence substrate
+  - 但同样伴随 feature pruning 和聚焦取舍
 
 ## 三、最危险区间
 
