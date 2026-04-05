@@ -1,6 +1,6 @@
 # brownfield 第三方公开案例证据表
 
-> 状态：执行中
+> 状态：已产出
 > 轮次：第三轮
 > Phase：1
 > 目的：按 `21-round3 验证假设-样本分层与证据评分.md` 的统一口径，收集第三方公开 `brownfield` 案例，并明确哪些证据真正支持或削弱 `H1-H6`
@@ -47,7 +47,8 @@ Phase 1 到当前为止，最重要的新发现不是“第三方案例已经很
 | 7 | Guru Prasad / Brownfield 效率矩阵 | `2025-10-09` | `B4` | 强支持“上下文有用”，但复杂任务仍需架构师 | `H1 H2 H3 H5 H6` | `7/10, B` |
 | 8 | SalesRabbit / 并购后多语言遗留代码库 | `2025-06-05` | `B2 + B4` | 主要由 validation / review 驱动，不是知识层单独胜出 | `H4 H6` | `7/10, B` |
 | 9 | Oteemo / Energy Utility 现代化 | `2026-02-25` | `B1 + B3` | 正向，但 vendor-defined 指标较重 | `H3 H5 H6` | `7/10, B` |
-| 10 | HackAfterDark / 旧单体到 Go 重构 | `2026-02-28` | `B1 + B2` | 正向，但证据偏实践型、定量较弱 | `H2 H3 H5 H6` | `6/10, B` |
+| 10 | LACY / 遗留金融系统 onboarding code tours | `2026-03-26` | `B1 + B4` | 强正向，expert-guided tours 明显优于 AI-only | `H1 H3 H6` | `9/10, B` |
+| 11 | HackAfterDark / 旧单体到 Go 重构 | `2026-02-28` | `B1 + B2` | 正向，但证据偏实践型、定量较弱 | `H2 H3 H5 H6` | `6/10, B` |
 
 ## 三、案例细表
 
@@ -348,7 +349,43 @@ Phase 1 到当前为止，最重要的新发现不是“第三方案例已经很
 - 证据评分：
   `S1=2 S2=1 S3=2 S4=0 S5=2 => 7/10, B`
 
-### Case 10：HackAfterDark / 旧单体到 Go 重构
+### Case 10：LACY / 遗留金融系统 onboarding code tours
+
+- 来源：
+  [LACY: Simulating Expert Mentoring for Software Onboarding with Code Tours](https://arxiv.org/abs/2603.25391)
+- 日期：
+  `2026-03-26`
+- 系统类型 / 分层：
+  legacy finance system（`30K+ LOC`），`B1 + B4`
+- `brownfield` 痛点：
+  - 新人进入复杂代码库困难
+  - 文档不足
+  - live expert walkthrough 很有效但不可扩展
+- durable context / workflow：
+  - hybrid human-AI onboarding system
+  - expert-guided code tours
+  - voice-to-tour capture
+  - comprehension quizzes
+  - dashboard / podcasts
+- 观察到的收益：
+  - expert-guided tours 组 `83%` quiz score
+  - AI-only tours 组 `57%`
+  - 学习者更偏好 tours 而非传统 self-study
+  - 后续需要更少 expert consultations
+  - 专家认为创建 tours 比重复 live walkthrough 更低负担
+- 未解决 / 限制：
+  - 样本聚焦 onboarding，不是代码修改任务
+  - 规模比超大企业 brownfield 小
+- 可能 confounders：
+  - expert curation 明显是效果核心组成部分
+- 支持 / 削弱：
+  - 强支持 `H1`
+  - 强支持 `H3`
+  - 强支持 `H6`：AI-only 不足以替代经过专家整形的 durable context
+- 证据评分：
+  `S1=2 S2=2 S3=2 S4=1 S5=2 => 9/10, B`
+
+### Case 11：HackAfterDark / 旧单体到 Go 重构
 
 - 来源：
   [Refactoring the Monolith: Using AI Agents for Legacy Modernization](https://www.hackafterdark.com/blog/refactoring-monolith-with-ai/)
@@ -463,5 +500,7 @@ Phase 1 现在还没有完全完成，主要还缺三类材料：
   https://www.coderabbit.ai/blog/tackling-a-legacy-codebase-and-high-defect-rate-after-an-acquisition
 - Oteemo, `Major U.S. Energy Utility: AI-Powered Legacy Modernization`
   https://oteemo.com/case-studies/energy-utility-ai-powered-legacy-modernization/
+- `LACY: Simulating Expert Mentoring for Software Onboarding with Code Tours`
+  https://arxiv.org/abs/2603.25391
 - HackAfterDark, `Refactoring the Monolith: Using AI Agents for Legacy Modernization`
   https://www.hackafterdark.com/blog/refactoring-monolith-with-ai/

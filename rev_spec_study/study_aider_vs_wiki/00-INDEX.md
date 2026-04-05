@@ -40,6 +40,7 @@
 - `round3/00-README.md`
 - `round3/21-round3 验证假设-样本分层与证据评分.md`
 - `round3/22-brownfield 第三方公开案例证据表.md`
+- `round3/23-durable context 失败案例与失效条件.md`
 - `reference/00-README.md`
 - `reference/phase1-brownfield 第三方案例底稿.md`
 - `reference/phase1-brownfield 候选来源池与待复审清单.md`
@@ -65,17 +66,22 @@
 - `reference/paper-legacytranslate-api-aware-modernization.md`
 - `reference/paper-model-driven-legacy-modernization-scale.md`
 - `reference/blog-heavythought-legacy-modernization-control-plane.md`
+- `reference/paper-lacy-expert-mentoring-code-tours.md`
+- `reference/paper-archagent-architecture-recovery-cross-repo.md`
+- `reference/blog-madewithlove-onboard-ai-like-developer.md`
+- `reference/blog-joe-toppe-growing-agentic-codebase.md`
+- `reference/blog-alex-context-infrastructure-bottleneck.md`
 
 ## 当前阶段
 
-`第三轮：Phase 1 第三方 brownfield 案例收集进行中`
+`第三轮：Phase 2 失败模式与失效条件进行中`
 
 ## 当前判断
 
 - 第一轮已经把结构搭正，第二轮已经把论点压硬，并补上了动态时间轴、外部例子、community/open-source 证据和成立条件。
-- `round3` 已完成 Phase 0，当前进入 Phase 1，开始按统一判尺收第三方 `brownfield` 案例。
+- `round3` 已完成 Phase 0 与 Phase 1，当前进入 Phase 2，开始收失败模式、失效条件和无增益区间。
 - 从这一轮开始，重要材料不只落在 `round*/` 文稿里，也同步落到 `reference/*.md`。
-- 当前下一步重点是继续补第三方案例，同时开始为 Phase 2 的失败模式收集预热。
+- 当前下一步重点是把失败 taxonomy 压实，并为 Phase 3 的任务-系统类型矩阵做准备。
 
 ## 当前已落盘产物
 
@@ -103,6 +109,7 @@
 - `round3/00-README.md`
 - `round3/21-round3 验证假设-样本分层与证据评分.md`
 - `round3/22-brownfield 第三方公开案例证据表.md`
+- `round3/23-durable context 失败案例与失效条件.md`
 - `reference/00-README.md`
 - `reference/phase1-brownfield 第三方案例底稿.md`
 - `reference/phase1-brownfield 候选来源池与待复审清单.md`
@@ -128,6 +135,11 @@
 - `reference/paper-legacytranslate-api-aware-modernization.md`
 - `reference/paper-model-driven-legacy-modernization-scale.md`
 - `reference/blog-heavythought-legacy-modernization-control-plane.md`
+- `reference/paper-lacy-expert-mentoring-code-tours.md`
+- `reference/paper-archagent-architecture-recovery-cross-repo.md`
+- `reference/blog-madewithlove-onboard-ai-like-developer.md`
+- `reference/blog-joe-toppe-growing-agentic-codebase.md`
+- `reference/blog-alex-context-infrastructure-bottleneck.md`
 
 ## 更新规则
 

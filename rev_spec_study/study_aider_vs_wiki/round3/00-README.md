@@ -7,11 +7,12 @@
 
 ## 当前阶段
 
-- `Phase 1：第三方 brownfield 案例收集`
-- 前置完成：[`21-round3 验证假设-样本分层与证据评分.md`](21-round3%20验证假设-样本分层与证据评分.md)
-- 当前产物：[`22-brownfield 第三方公开案例证据表.md`](22-brownfield%20第三方公开案例证据表.md)
-- 配套底稿：[`../reference/phase1-brownfield 第三方案例底稿.md`](../reference/phase1-brownfield%20第三方案例底稿.md)
-- 当前任务：继续按 Phase 0 判尺补第三方 `brownfield` 案例，并同步落 `reference/`
+- `Phase 2：失败模式与失效条件`
+- 前置完成：
+  [`21-round3 验证假设-样本分层与证据评分.md`](21-round3%20验证假设-样本分层与证据评分.md)
+  [`22-brownfield 第三方公开案例证据表.md`](22-brownfield%20第三方公开案例证据表.md)
+- 当前产物：[`23-durable context 失败案例与失效条件.md`](23-durable%20context%20失败案例与失效条件.md)
+- 当前任务：按 `2025-06+ / 2026` 证据继续明确 durable context 的失败路径、无增益区间与污染条件
 
 ## 推进方式
 
@@ -118,3 +119,4 @@
 
 - `21-round3 验证假设-样本分层与证据评分.md`
 - `22-brownfield 第三方公开案例证据表.md`
+- `23-durable context 失败案例与失效条件.md`
