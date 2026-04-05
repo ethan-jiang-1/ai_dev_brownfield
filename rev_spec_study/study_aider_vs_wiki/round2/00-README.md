@@ -43,6 +43,10 @@
 
 > `repo map` 管“先去哪里看”，`knowledge layer` 管“为什么这里要这样做”，`durable context stack` 管“怎样把这些理解长期留下来，并让 agent 下次还能继续用”。
 
+如果想看这些词的外部出处和我们自己的用法边界，再看：
+
+- [`../reference/tool-terminology-repo-map-agentic-execution-durable-context.md`](../reference/tool-terminology-repo-map-agentic-execution-durable-context.md)
+
 ## 这轮到底是做什么的
 
 如果只用一句话说，`round2` 做的是：
