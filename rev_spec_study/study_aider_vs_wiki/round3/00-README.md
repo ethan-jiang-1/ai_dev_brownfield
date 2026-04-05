@@ -1,8 +1,42 @@
 # round3
 
-> 状态：预留
-> 说明：这一层保留给未来的第三轮及以后轮次。
+> 状态：待启动
+> 说明：这一层不是给泛 AI coding 继续扩题，而是保留给 `brownfield` 主问题上的第三轮验证升级。
 > 当前前置：[`../round2/00-README.md`](../round2/00-README.md)
+> round3 计划：[`../../plan/PLAN-aider-vs-wiki-round3-brownfield-验证升级.md`](../../plan/PLAN-aider-vs-wiki-round3-brownfield-验证升级.md)
+
+## 不可漂移的主约束
+
+这一轮如果真的启动，有一个不能再丢的主轴：
+
+- 研究对象始终是 `brownfield`
+
+也就是：
+
+- 大仓
+- 遗留系统
+- 多年演化代码
+- 隐性知识重
+- 多次进入、多次中断、多角色接力
+- AI agent 很容易反复付“重新理解税”的系统
+
+这一轮默认不研究：
+
+- `greenfield` 新项目怎么更快搭起来
+- 纯 prompt engineering 技巧
+- 与 brownfield 无关的一般性 agent 玩法
+
+原因很简单：
+
+- 新项目现在对 AI coding agent 已经不是最头疼的问题
+- 真正难的是“大山工程”里的持续理解、持续协作、持续正确修改
+
+所以 `round3` 如果开，必须继续沿着这个轨迹：
+
+- `brownfield` 里的导航层为什么还必要
+- `brownfield` 里的 durable context 为什么开始必要
+- 哪些新做法在 `brownfield` 里真的更有效
+- 它们在什么条件下成立，又在什么条件下失效
 
 ## 当前承接关系
 
@@ -12,11 +46,19 @@
 - [`../round1/10-研究反思与升级计划.md`](../round1/10-研究反思与升级计划.md)：定义了为什么必须从第一轮升级
 - [`../round2/00-README.md`](../round2/00-README.md)：定义了第二轮如何继承第一轮
 - [`../round2/16-互联网碎片证据整合.md`](../round2/16-互联网碎片证据整合.md)：给出了当前最重要的外部证据汇总
+- [`../round2/19-brownfield 最小 durable context stack 与成立条件.md`](../round2/19-brownfield%20最小%20durable%20context%20stack%20与成立条件.md)：把第二轮结论压回了 `brownfield` 工程条件
+- [`../round2/20-社区与开源采纳证据补强.md`](../round2/20-社区与开源采纳证据补强.md)：说明公开生态里已经出现 repo-local durable context 的真实增长信号
 
 所以未来如果开 `round3`，README 里必须明确写出两件事：
 
 - 它具体承接了 `round2` 的哪一个未闭合问题
 - 它为什么不能只作为 `round2` 的补丁，而必须单开一轮
+
+更具体地说，`round2` 的尾巴其实已经把 `round3` 的方向暗示出来了：
+
+- `precision navigation` 仍然必要，但不再是全部
+- `durable context stack` 在更强 agent 时代开始更可行
+- 对 `brownfield` 来说，真正值得继续研究的，不是“谁更火”，而是“哪些新做法在大山工程里真的更有效”
 
 ## 设计原则
 
@@ -26,8 +68,26 @@
 2. 必须明确说明它承接了前一轮哪些结论，挑战了前一轮哪些判断。
 3. 每一轮都尽量自包含：读者只看本轮 README，也能知道本轮的目标、输入、输出和局限。
 
+## round3 研究问题应该怎样收窄
+
+如果启动 `round3`，问题不应再写成宽泛的：
+
+- `Aider vs Wiki`
+
+也不应漂成：
+
+- AI coding agent 下一代工作流
+
+更合适的写法是：
+
+- 在 `brownfield` 大仓里，`precision navigation` 和 `durable context stack` 各自解决什么问题
+- 在哪些真实条件下，新的 durable context 做法比旧的一次次重新扫仓更有效
+- 哪些公开案例能说明“它有效”，哪些失败案例能说明“它为什么失效”
+
 ## 当前最可能的 round3 方向
 
-- 真正执行 `同仓同题实验`
-- 补企业私有采用与平台化案例
-- 把问题从 `Aider vs Wiki` 进一步升级成 `precision navigation vs durable context stack`
+- 补第三方企业/团队公开复盘，专看 `brownfield` 大仓理解与协作
+- 找失败案例：什么时候 durable context 反而变成污染层
+- 真正执行或整理 `同仓同题` 型任务验证，但任务必须是 `brownfield` 问题，不是 greenfield feature 开发
+- 把问题从 `Aider vs Wiki` 正式升级成：
+  `brownfield` 下的 `precision navigation vs durable context stack`

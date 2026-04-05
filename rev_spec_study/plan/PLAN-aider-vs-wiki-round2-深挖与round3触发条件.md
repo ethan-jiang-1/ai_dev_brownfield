@@ -79,6 +79,10 @@
 - 是否需要更多企业私有采用证据
 - 是否已经值得正式升级题目边界
 
+这里还有一个新约束已经明确：
+
+- 后续升级必须继续服务 `brownfield` 主问题，不能漂向泛 AI coding 或 greenfield 工作流
+
 也就是说，`round2` 的剩余问题，不再是“深度不够”，而是“还要不要换证据机制继续推”。
 
 ---
@@ -226,7 +230,7 @@
 
 2. 研究主问题已经换了。
    例如：
-   - 从 `Aider vs Wiki` 正式升级为 `precision navigation vs durable context stack`
+   - 从 `Aider vs Wiki` 正式升级为 `brownfield` 下的 `precision navigation vs durable context stack`
 
 3. 产物形态已经不再是“补强第二轮”，而是“挑战或改写第二轮”。
    例如：
@@ -263,6 +267,7 @@
 - 这条主轴不是“独立 wiki 会不会赢”，而是“durable context stack 是否正在成为真实增长方向”
 - 第二轮最缺的“动态时间轴 / 外部例子 / 成立条件”已经补上
 - 继续深挖仍然合理，但要防止重新回到泛泛补材料
+- 如果开启 `round3`，题目必须继续锁在 `brownfield` 大仓与遗留系统
 
 ### 仍待完成的事
 
