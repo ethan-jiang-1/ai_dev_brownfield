@@ -14,8 +14,19 @@ Phase 1 到当前为止，最重要的新发现不是“第三方案例已经很
 - 已公开的材料明显偏向：
   - 咨询公司 / 系统集成商的项目复盘
   - 工程实践型博客
+  - `2026` 年开始出现的研究型 / experience-report 材料
   - 自身团队的经验总结
 - 纯粹、强对照、长期追踪的第三方公开证据仍然稀缺
+
+但和 Phase 1 刚起步时相比，现在有一个变化已经值得记：
+
+- 证据层不再只由 vendor blog 和 team write-up 构成
+- 现在已经开始混入：
+  - `arXiv` modernization papers
+  - 经验报告式 industrial migration 材料
+  - repository-specific knowledge / validation 的机制型文章
+
+这让 Phase 1 的证据密度明显比刚启动时更硬一些，但还没有硬到可以跳过 Phase 2。
 
 但即使在这种稀缺条件下，已经出现了三条相对稳定的同向信号：
 
@@ -29,10 +40,14 @@ Phase 1 到当前为止，最重要的新发现不是“第三方案例已经很
 |---|------|------|-------------------|----------|----------|------|
 | 1 | Thoughtworks / Angular v2.2 仪表盘重写 | `2026-01-15` | `B1 + B4` | 正向，但明显依赖 guardrails 与人工专家 | `H1 H3 H5 H6` | `8/10, B` |
 | 2 | EPAM / Spec Kit 探索 28 万行 brownfield 门户 | `2026-03-11` | `B1 + B2` | 正向，但“协作”明显强于“自治” | `H2 H3 H4 H5 H6` | `9/10, B` |
-| 3 | REI / 联邦奖项管理遗留系统升级 | `2025-11-20` | `B1 + B2 + B3` | 混合，收益明显但主要和治理/验证一同出现 | `H1 H5 H6` | `7/10, B` |
-| 4 | Guru Prasad / Brownfield 效率矩阵 | `2025-10-09` | `B4` | 强支持“上下文有用”，但复杂任务仍需架构师 | `H1 H2 H3 H5 H6` | `7/10, B` |
-| 5 | SalesRabbit / 并购后多语言遗留代码库 | `2025-06-05` | `B2 + B4` | 主要由 validation / review 驱动，不是知识层单独胜出 | `H4 H6` | `7/10, B` |
-| 6 | HackAfterDark / 旧单体到 Go 重构 | `2026-02-28` | `B1 + B2` | 正向，但证据偏实践型、定量较弱 | `H2 H3 H5 H6` | `6/10, B` |
+| 3 | LegacyTranslate / 金融机构 PL-SQL -> Java 现代化 | `2026-03-14` | `B2 + B4` | 正向，显示 grounding 与 compiler feedback 有增益 | `H2 H3 H5 H6` | `8/10, B` |
+| 4 | Model-Driven Legacy Modernization at Scale | `2026-02-04` | `B1 + B2` | 正向，显式中间模型对大规模迁移有价值 | `H2 H3 H5 H6` | `8/10, B` |
+| 5 | First Line / Behavior-First 遗留系统现代化 | `2026` | `B1 + B3 + B4` | 正向，但强依赖 behavior contracts 与 human QA | `H3 H5 H6` | `8/10, B` |
+| 6 | REI / 联邦奖项管理遗留系统升级 | `2025-11-20` | `B1 + B2 + B3` | 混合，收益明显但主要和治理/验证一同出现 | `H1 H5 H6` | `7/10, B` |
+| 7 | Guru Prasad / Brownfield 效率矩阵 | `2025-10-09` | `B4` | 强支持“上下文有用”，但复杂任务仍需架构师 | `H1 H2 H3 H5 H6` | `7/10, B` |
+| 8 | SalesRabbit / 并购后多语言遗留代码库 | `2025-06-05` | `B2 + B4` | 主要由 validation / review 驱动，不是知识层单独胜出 | `H4 H6` | `7/10, B` |
+| 9 | Oteemo / Energy Utility 现代化 | `2026-02-25` | `B1 + B3` | 正向，但 vendor-defined 指标较重 | `H3 H5 H6` | `7/10, B` |
+| 10 | HackAfterDark / 旧单体到 Go 重构 | `2026-02-28` | `B1 + B2` | 正向，但证据偏实践型、定量较弱 | `H2 H3 H5 H6` | `6/10, B` |
 
 ## 三、案例细表
 
@@ -103,7 +118,107 @@ Phase 1 到当前为止，最重要的新发现不是“第三方案例已经很
 - 证据评分：
   `S1=2 S2=1 S3=2 S4=2 S5=2 => 9/10, B`
 
-### Case 3：REI / 联邦奖项管理遗留系统升级
+### Case 3：LegacyTranslate / 金融机构 PL-SQL -> Java 现代化
+
+- 来源：
+  [LegacyTranslate: LLM-based Multi-Agent Method for Legacy Code Translation](https://arxiv.org/abs/2603.14054)
+- 日期：
+  `2026-03-14`
+- 系统类型 / 分层：
+  金融机构约 `2.5M` 行 `PL/SQL -> Java` modernization，`B2 + B4`
+- `brownfield` 痛点：
+  - 迁移必须保住 domain-specific logic
+  - 还要遵守内部 architectural frameworks 和 shared APIs
+- durable context / workflow：
+  - Initial Translation Agent
+  - API Grounding Agent
+  - Refinement Agent
+  - API knowledge base
+  - compiler feedback
+- 观察到的收益：
+  - 初始翻译代理单独有 `45.6%` compilable outputs、`30.9%` test-pass rate
+  - 加上 API grounding 和 refinement 后，编译率再升约 `8%`，测试通过率再升约 `3%`
+- 未解决 / 限制：
+  - 当前公开层面仍主要是摘要信息
+  - modernization 仍在进行中
+- 可能 confounders：
+  - shared API 库质量
+  - compiler feedback 的贡献和 agent 分工贡献交织
+- 支持 / 削弱：
+  - 强支持 `H2/H3`
+  - 支持 `H5`
+  - 强提醒 `H6`：收益显然不只是模型更强，而是 grounding + feedback loop 起作用
+- 证据评分：
+  `S1=2 S2=2 S3=2 S4=0 S5=2 => 8/10, B`
+
+### Case 4：Model-Driven Legacy Modernization at Scale
+
+- 来源：
+  [Model-Driven Legacy System Modernization at Scale](https://arxiv.org/abs/2602.04341)
+- 日期：
+  `2026-02-04`
+- 系统类型 / 分层：
+  大型工业 `.NET Framework / ASP.NET MVC` 应用现代化，`B1 + B2`
+- `brownfield` 痛点：
+  - 需要同时保行为与关键非功能特性
+  - 直接 code-to-code modernization 风险高
+- durable context / workflow：
+  - analysis
+  - enrichment
+  - synthesis
+  - transition
+  - enriched, technology-agnostic intermediate model
+- 观察到的收益：
+  - 对核心 UI components 和 page structures 可半自动迁移
+  - 显式模型整合了 structure、dependencies、semantic metadata
+  - 结果代码库 maintainability / extensibility 更高
+- 未解决 / 限制：
+  - bespoke layout composites 仍需 targeted manual adaptation
+- 可能 confounders：
+  - intermediate model 和 transformation rules 同时发挥作用
+  - 公开细节仍主要是摘要层
+- 支持 / 削弱：
+  - 支持 `H2/H3/H5`
+  - 提醒 `H6`：成果不能简化成“有文档/有 memory”带来
+- 证据评分：
+  `S1=2 S2=2 S3=1 S4=1 S5=2 => 8/10, B`
+
+### Case 5：First Line / Behavior-First 遗留系统现代化
+
+- 来源：
+  [AI Accelerated Engineering for Legacy Modernization](https://firstlinesoftware.com/case-study/ai-accelerated-engineering-for-legacy-modernization/)
+- 日期：
+  `2026` 抓取时可见
+- 系统类型 / 分层：
+  金融服务内部 Peer Review 系统，`VB6 + ADO`，`B1 + B3 + B4`
+- `brownfield` 痛点：
+  - 文档极少
+  - 系统知识主要在员工脑中
+  - 单体强耦合
+  - 合规约束强，零容忍停机
+- durable context / workflow：
+  - Gherkin scenarios 作为 behavioral contracts
+  - 先保 `1:1` parity，再谈 enhancement
+  - component-level decomposition
+  - AI-assisted implementation
+  - human-in-the-loop QA
+- 观察到的收益：
+  - `1` 名 full-stack engineer
+  - `1` 个月交 MVP
+  - `2` 个月交 production-ready 版本
+- 未解决 / 限制：
+  - repo-local docs / memory 的独立作用没有细拆
+- 可能 confounders：
+  - domain experts 持续参与
+  - strong QA discipline
+- 支持 / 削弱：
+  - 强支持 `H3`
+  - 支持 `H5`
+  - 强提醒 `H6`
+- 证据评分：
+  `S1=2 S2=1 S3=2 S4=1 S5=2 => 8/10, B`
+
+### Case 6：REI / 联邦奖项管理遗留系统升级
 
 - 来源：
   [Coding in the Age of AI: How Developers Work Today, How REI Systems is Adopting It, and What’s Next](https://www.reisystems.com/coding-in-the-age-of-ai-how-developers-work-today-how-rei-systems-is-adopting-it-and-whats-next/)
@@ -135,7 +250,7 @@ Phase 1 到当前为止，最重要的新发现不是“第三方案例已经很
 - 证据评分：
   `S1=2 S2=1 S3=2 S4=0 S5=2 => 7/10, B`
 
-### Case 4：Guru Prasad / Brownfield 效率矩阵
+### Case 7：Guru Prasad / Brownfield 效率矩阵
 
 - 来源：
   [The AI Effectiveness Matrix: Understanding Performance Variance Across Codebases](https://medium.com/@guruprasad.kb/the-ai-effectiveness-matrix-understanding-performance-variance-across-codebases-a02efa8f882a)
@@ -168,7 +283,7 @@ Phase 1 到当前为止，最重要的新发现不是“第三方案例已经很
 - 证据评分：
   `S1=1 S2=2 S3=2 S4=1 S5=1 => 7/10, B`
 
-### Case 5：SalesRabbit / 并购后多语言遗留代码库
+### Case 8：SalesRabbit / 并购后多语言遗留代码库
 
 - 来源：
   [Tackling a legacy codebase and high defect rate after an acquisition](https://www.coderabbit.ai/blog/tackling-a-legacy-codebase-and-high-defect-rate-after-an-acquisition)
@@ -199,7 +314,41 @@ Phase 1 到当前为止，最重要的新发现不是“第三方案例已经很
 - 证据评分：
   `S1=2 S2=0 S3=2 S4=1 S5=2 => 7/10, B`
 
-### Case 6：HackAfterDark / 旧单体到 Go 重构
+### Case 9：Oteemo / Energy Utility 现代化
+
+- 来源：
+  [Major U.S. Energy Utility: AI-Powered Legacy Modernization](https://oteemo.com/case-studies/energy-utility-ai-powered-legacy-modernization/)
+- 日期：
+  `2026-02-25`
+- 系统类型 / 分层：
+  能源行业 mission-critical `.NET 4.8` 系统现代化，`B1 + B3`
+- `brownfield` 痛点：
+  - framework end-of-life
+  - Windows-only dependency
+  - hardcoded secrets
+  - near-zero test coverage
+  - heavy technical debt
+- durable context / workflow：
+  - AI-powered code analysis and planning
+  - stakeholder alignment
+  - weekly governance checkpoints
+  - white-glove knowledge transfer
+- 观察到的收益：
+  - `2` 个月完成，文中称比 `8` 个月手工估算快 `75%`
+  - Web app coverage `4.5% -> 90%`
+  - Mobile coverage `0% -> 75%`
+  - 代码质量、cloud readiness、安全 posture 均提升
+- 未解决 / 限制：
+  - 指标定义偏 vendor 自述
+  - 很难单拆 repo-local context 的独立贡献
+- 可能 confounders：
+  - tests / security / architecture cleanup 同时发生
+- 支持 / 削弱：
+  - 支持 `H3/H5/H6`
+- 证据评分：
+  `S1=2 S2=1 S3=2 S4=0 S5=2 => 7/10, B`
+
+### Case 10：HackAfterDark / 旧单体到 Go 重构
 
 - 来源：
   [Refactoring the Monolith: Using AI Agents for Legacy Modernization](https://www.hackafterdark.com/blog/refactoring-monolith-with-ai/)
@@ -298,6 +447,12 @@ Phase 1 现在还没有完全完成，主要还缺三类材料：
   https://martinfowler.com/articles/legacy-modernization-gen-ai.html
 - Thoughtworks, `Legacy modernization in the age of AI`
   https://www.thoughtworks.com/en-us/insights/blog/legacy-modernization/legacy-modernization-in-the-age-of-ai
+- `LegacyTranslate: LLM-based Multi-Agent Method for Legacy Code Translation`
+  https://arxiv.org/abs/2603.14054
+- `Model-Driven Legacy System Modernization at Scale`
+  https://arxiv.org/abs/2602.04341
+- First Line Software, `AI Accelerated Engineering for Legacy Modernization`
+  https://firstlinesoftware.com/case-study/ai-accelerated-engineering-for-legacy-modernization/
 - EPAM, `How to Use Spec-Driven Development to Explore Legacy Codebases`
   https://www.epam.com/insights/ai/blogs/using-spec-kit-for-brownfield-codebase
 - REI Systems, `Coding in the Age of AI: How Developers Work Today, How REI Systems is Adopting It, and What’s Next`
@@ -306,5 +461,7 @@ Phase 1 现在还没有完全完成，主要还缺三类材料：
   https://medium.com/%40guruprasad.kb/the-ai-effectiveness-matrix-understanding-performance-variance-across-codebases-a02efa8f882a
 - CodeRabbit, `Tackling a legacy codebase and high defect rate after an acquisition`
   https://www.coderabbit.ai/blog/tackling-a-legacy-codebase-and-high-defect-rate-after-an-acquisition
+- Oteemo, `Major U.S. Energy Utility: AI-Powered Legacy Modernization`
+  https://oteemo.com/case-studies/energy-utility-ai-powered-legacy-modernization/
 - HackAfterDark, `Refactoring the Monolith: Using AI Agents for Legacy Modernization`
   https://www.hackafterdark.com/blog/refactoring-monolith-with-ai/

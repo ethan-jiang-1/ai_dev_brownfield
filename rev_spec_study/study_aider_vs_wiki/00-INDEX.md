@@ -60,6 +60,11 @@
 - `reference/tool-github-agents-md-lessons-2500-repos.md`
 - `reference/enterprise-ibm-brownfield-modernization-deterministic-agentic.md`
 - `reference/tool-understand-anything-knowledge-graph.md`
+- `reference/enterprise-firstline-behavior-first-legacy-modernization.md`
+- `reference/enterprise-oteemo-energy-utility-modernization.md`
+- `reference/paper-legacytranslate-api-aware-modernization.md`
+- `reference/paper-model-driven-legacy-modernization-scale.md`
+- `reference/blog-heavythought-legacy-modernization-control-plane.md`
 
 ## 当前阶段
 
@@ -118,6 +123,11 @@
 - `reference/tool-github-agents-md-lessons-2500-repos.md`
 - `reference/enterprise-ibm-brownfield-modernization-deterministic-agentic.md`
 - `reference/tool-understand-anything-knowledge-graph.md`
+- `reference/enterprise-firstline-behavior-first-legacy-modernization.md`
+- `reference/enterprise-oteemo-energy-utility-modernization.md`
+- `reference/paper-legacytranslate-api-aware-modernization.md`
+- `reference/paper-model-driven-legacy-modernization-scale.md`
+- `reference/blog-heavythought-legacy-modernization-control-plane.md`
 
 ## 更新规则
 
