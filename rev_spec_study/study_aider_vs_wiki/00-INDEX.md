@@ -1,9 +1,10 @@
 # study_aider_vs_wiki 研究索引
 
-> 状态：执行中
-> 对应计划：`rev_spec_study/plan/PLAN-aider-vs-wiki-关注度差异研究.md`
-> 对应执行计划：`rev_spec_study/plan/PLAN-aider-vs-wiki-关注度差异研究-执行.md`
-> 研究目标：解释为什么 `wiki / knowledge base` 在 brownfield 理解上可能更有价值，却没有获得 `aider / repo map / ingest` 同等级别的公开关注度；并据此决定它在 brownfield AI coding 工作流中的位置
+> 状态：术语归一化进行中
+> 当前总术语：`repository-scoped durable context for coding agents`
+> 术语归一计划：`study_aider_vs_wiki/plan/PLAN-repository-scoped-durable-context-for-coding-agents-terminology-normalization.md`
+> 历史研究目标：解释为什么 `wiki / knowledge base` 在 brownfield 理解上可能更有价值，却没有获得 `aider / repo map / ingest` 同等级别的公开关注度
+> 当前研究目标：厘清 `repo map` 之后，什么才是更适合 coding agent 的正式总称，并据此重写 brownfield AI coding 工作流中的知识、记忆、指令与验证层
 
 ## 目录约定
 
@@ -15,6 +16,26 @@
 - `round3/`：第三轮 brownfield 验证升级
 - `reference/`：跨 phase 可复用资料底稿
 - `README.md`：目录入口说明
+- `plan/`：当前目录内的独立执行计划
+
+## 当前术语标准
+
+- `repo map`
+  - 保留为 Aider 系导航/定位层术语
+- `repository-scoped durable context for coding agents`
+  - 作为本研究当前总称
+  - 用来统摄 instructions、repo docs、plans、repository-scoped memory、validation、harness
+- `repo-local`
+  - 只作为子集词
+  - 指物理上放在仓库里、与代码一起版本化的文件性工件
+- `wiki`
+  - 只保留为历史题目来源词，或早期独立 code wiki 产品层用语
+
+## 当前目录命名说明
+
+- 当前目录名继续保留 `study_aider_vs_wiki`
+- 原因：保留研究演化的连续性
+- 约束：如未来新开平行目录，仍保持 `study_xxx` 形式
 
 - `round1/00-README.md`
 - `round1/01-统一指标对照表.md`
@@ -47,6 +68,8 @@
 - `round3/26-brownfield 验证升级最终总稿.md`
 - `round3/27-知识文件的组织方式与内容优先级.md`
 - `round3/28-四个悬而未决的边界问题.md`
+- `plan/PLAN-final-result-output.md`
+- `plan/PLAN-repository-scoped-durable-context-for-coding-agents-terminology-normalization.md`
 - `reference/00-README.md`
 - `reference/phase6-残余问题来源池与摘录.md`
 - `reference/phase1-brownfield 第三方案例底稿.md`
@@ -113,13 +136,15 @@
 
 ## 当前阶段
 
-`第三轮：已完成，24/25/26/27/28 已定稿或收口`
+`第三轮已完成；当前在做术语归一化回扫`
 
 ## 当前判断
 
 - 第一轮已经把结构搭正，第二轮已经把论点压硬，并补上了动态时间轴、外部例子、community/open-source 证据和成立条件。
 - `round3` 已完成 Phase 0-5；`24/25/26` 已从首版 `v0` 综合稿收束为定稿。
 - `round3/27` 把“wiki 这个词到底是什么意思、知识文件怎么组织、先写什么”单独收口成操作文稿。
+- 当前总口径已从历史题目 `Aider vs Wiki` 进一步收束到 `repository-scoped durable context for coding agents`。
+- `repo-local` 保留，但只作为其中“仓库内文件性工件”这一子集，不再承担整个研究对象的总称。
 - `round3/28` 对 `26` 文末四个残余问题给出了保守判断：`S3` ROI、`T2/B4` 的 `N0 -> S1`、团队级 rollback/abandon、以及 shared knowledge service 相对高质量 `S2` 的边界。
 - 从这一轮开始，重要材料不只落在 `round*/` 文稿里，也同步落到 `reference/*.md`。
 - 这条规则继续沿用：所有新增外部来源先本地化到 `reference/`，不能只留 URL。
@@ -159,6 +184,8 @@
 - `round3/26-brownfield 验证升级最终总稿.md`
 - `round3/27-知识文件的组织方式与内容优先级.md`
 - `round3/28-四个悬而未决的边界问题.md`
+- `plan/PLAN-final-result-output.md`
+- `plan/PLAN-repository-scoped-durable-context-for-coding-agents-terminology-normalization.md`
 - `reference/00-README.md`
 - `reference/phase6-残余问题来源池与摘录.md`
 - `reference/phase1-brownfield 第三方案例底稿.md`

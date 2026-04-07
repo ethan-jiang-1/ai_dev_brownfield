@@ -3,6 +3,8 @@
 > 状态：已完成到 `round3`
 > 当前结论入口：[`round3/26-brownfield 验证升级最终总稿.md`](round3/26-brownfield%20验证升级最终总稿.md)
 > 目录索引：[`00-INDEX.md`](00-INDEX.md)
+> 当前术语口径：`repository-scoped durable context for coding agents`
+> 说明：目录名保留历史题目 `study_aider_vs_wiki`，但当前研究总称已不再使用 `wiki` 作为最终口径
 
 ## 这份研究在做什么
 
@@ -14,8 +16,16 @@
 做到后面，问题被逐步改写成：
 
 - 在老系统里，AI coding 到底该停在 `repo map / search`
-- 还是该补 `repo-local docs / plans / memory / validation`
+- 还是该补 `repository-scoped durable context for coding agents`
+- 其中 `repo-local docs / plans / instructions` 是重要子集
 - 这些东西各自什么时候值，什么时候会伤人
+
+这里的总称之所以不用 `wiki`，也不直接用 `repo-local`，是因为最后真正需要覆盖的是一整套面向 coding agent 的仓库范围工件与机制：
+
+- `AGENTS.md / CLAUDE.md / custom instructions`
+- repo 内文档、runbook、plans
+- repository-scoped memory
+- validation / harness / freshness loop
 
 ## 当前结构
 
@@ -38,3 +48,4 @@
 
 - 原先想单开的残余边界问题，已经并入 `round3` 的补充文稿里收口
 - 后续如果继续研究，会按新问题或新计划单独命名，不沿用旧编号假设
+- 目录名继续保留 `study_xxx` 形式；如果未来需要平行新目录，也会沿用这个命名习惯
