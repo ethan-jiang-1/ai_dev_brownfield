@@ -1,7 +1,9 @@
 # reference
 
-> 状态：执行中
+> 状态：已完成到 `round3`
 > 作用：把 `study_aider_vs_wiki/` 研究过程中可跨阶段复用、且与当前研究直接相关的内容搬到本地，不让重要材料只埋在 `round*/` 主文稿里
+> 当前术语口径：`repository-scoped durable context for coding agents`
+> 说明：`reference/` 保留不同阶段的材料沉淀方式，但引用这些底稿时，应以当前统一口径解释 `wiki / repo-local / durable context stack` 的层级关系
 
 ## 用途
 

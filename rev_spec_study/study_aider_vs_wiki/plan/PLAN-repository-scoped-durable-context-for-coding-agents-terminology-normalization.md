@@ -443,6 +443,7 @@
 - `round2/18-外部实验与团队实践证据表.md`
 - `round2/19-brownfield 最小 durable context stack 与成立条件.md`
 - `round2/20-社区与开源采纳证据补强.md`
+- `round3/00-README.md`
 - `round3/26-brownfield 验证升级最终总稿.md`
 - `round3/27-知识文件的组织方式与内容优先级.md`
 - `round3/28-四个悬而未决的边界问题.md`
@@ -512,6 +513,7 @@
 - `round1/08-brownfield 决策结论.md`
 - `round1/09-最终分析稿.md`
 - `round1/10-研究反思与升级计划.md`
+- `reference/00-README.md`
 - `reference/tool-github-agents-md-lessons-2500-repos.md`
 - `reference/blog-guru-ai-effectiveness-matrix-brownfield.md`
 - `reference/tool-claude-fix-software-bugs-faster.md`

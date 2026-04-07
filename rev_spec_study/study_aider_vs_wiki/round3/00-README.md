@@ -3,10 +3,14 @@
 > 状态：已完结
 > 前置：[`../round2/00-README.md`](../round2/00-README.md)
 > 计划：[`../../plan/PLAN-aider-vs-wiki-round3-brownfield-验证升级.md`](../../plan/PLAN-aider-vs-wiki-round3-brownfield-验证升级.md)
+> 当前术语口径：`repository-scoped durable context for coding agents`
+> 收口计划：[`../plan/PLAN-repository-scoped-durable-context-for-coding-agents-terminology-normalization.md`](../plan/PLAN-repository-scoped-durable-context-for-coding-agents-terminology-normalization.md)
 
 ---
 
 ## 这轮研究在问什么
+
+`round3` 仍保留第三轮验证期的写法，但当前统一口径已经从早期 `wiki / knowledge layer` 进一步收束到 `repository-scoped durable context for coding agents`。下面的 `S1 / S2 / S3` 分档，讨论的是这套仓库范围持久上下文体系在 `brownfield` 里的成立条件与边界。
 
 上一轮（round2）已经确认：在用 AI 工具辅助编码的团队里，把知识沉淀在仓库里的做法正在增长。
 
