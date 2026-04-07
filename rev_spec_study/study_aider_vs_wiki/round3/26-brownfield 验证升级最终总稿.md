@@ -63,23 +63,23 @@
 ```
 从轻到重
 
-N0：代码搜索优先
+N0：代码搜索优先（code search first）
     用什么：代码搜索 + 符号定位 + 少量项目指令 + 测试/审核
     适合什么：问题主要是"找到哪个文件"，任务不会跨多次会话
 
-S1：最小知识组合（在 N0 基础上加一层）
+S1：最小知识组合（minimal knowledge bundle，在 N0 基础上加一层）
     加了什么：按模块分开的文档/runbook、任务计划、少量可复用摘要
     适合什么：开始反复进入同一系统，需要把关键规则写下来，但还不复杂
 
-S2：增强组合（有跨界需求时）
+S2：增强组合（enhanced bundle，有跨界需求时）
     加了什么：范围限定的上下文文件、会话交接摘要、新鲜度维护、更强验证
     适合什么：任务跨模块、跨会话、跨人/跨 AI 实例，不做交接就要反复付理解成本
 
-S3：平台化方案（高条件才考虑）
-    加了什么：共享知识服务、跨团队知识层，必要时包括代码知识图谱
+S3：平台化方案（platformized approach，高条件才考虑）
+    加了什么：共享知识服务（shared knowledge service）、跨团队知识层（cross-team knowledge layer），必要时包括代码知识图谱（code knowledge graph）
     适合什么：多团队长期共享同一套复杂老系统，onboarding 高频，维护纪律很强
     注意：当前证据对 S3 的支持远弱于 S1/S2，它只是"条件满足时可升级的选项"
-    补充：像 `Understand-Anything` 这类开源图谱工具说明图谱化 knowledge layer 正在长出来，但这更像技术可行性增强，不等于多数团队默认应该直接上 S3
+    补充：像 `Understand-Anything` 这类开源图谱工具说明图谱化 knowledge layer（graph-based knowledge layer）正在长出来，但这更像技术可行性增强，不等于多数团队默认应该直接上 S3
 ```
 
 ---
