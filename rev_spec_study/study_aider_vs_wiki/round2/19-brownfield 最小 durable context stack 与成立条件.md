@@ -25,6 +25,19 @@
 
 这份文稿就是专门回答这三个问题。
 
+## 先补一句当前口径
+
+这篇保留了 `round2` 当时的写法，所以标题里仍然用 `durable context stack`。
+但在当前统一口径里，它更准确对应的是：
+
+- `repository-scoped durable context for coding agents`
+
+其中：
+
+- `durable context stack` 强调的是“多层协同”
+- `repo-local` 强调的是“物理上跟代码一起版本化的文件性子集”
+- 当前总称则覆盖 repo 内文件，也覆盖 repository-scoped memory、validation 等仓库范围机制
+
 ## 先解释这里的 durable context 是什么
 
 这里说的 `durable context`，不是“再多写点文档”。  
@@ -69,6 +82,11 @@
 
 - `最小 durable context stack` 先成立
 - 完整 wiki / 平台层再视条件升级
+
+如果换成当前统一口径，也可以理解成：
+
+- 先做最小可行的 `repository-scoped durable context for coding agents`
+- 再视条件升级到更重的平台层
 
 ## 先用一张表看判断路径
 

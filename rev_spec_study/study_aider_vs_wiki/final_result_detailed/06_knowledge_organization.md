@@ -7,13 +7,13 @@
 
 ## "Wiki"这个词的演变
 
-这个研究最初叫"Aider vs Wiki"，但"wiki"这个词在三轮研究中指代的东西在悄悄变化。如果不说清楚，容易越读越糊涂。
+这个目录历史上叫"Aider vs Wiki"，所以这里先把最容易混的边界一次说清：
 
-| 阶段 | "wiki" 指什么 |
-|---|---|
-| **Round 1** | 独立 wiki 产品（OpenDeepWiki、CodeWiki）—— 把代码库扫描一遍生成文档站点 |
-| **Round 2** | 漂移成"知识沉淀这件事"的泛称——真实增长的是 AGENTS.md / CLAUDE.md / docs/ 这类仓库内文件 |
-| **Round 3** | 不再指任何产品，而是泛指"帮助 AI 和团队理解系统的那些文件" |
+- `wiki`：历史题目词，或独立 code wiki 产品层用语
+- `repository-scoped durable context for coding agents`：当前最终总称
+- `repo-local`：其中最常见的文件性子集
+
+**当前统一口径**：下面讨论的对象，正式写法统一叫 `repository-scoped durable context for coding agents`。其中，直接放在代码仓库里的 markdown 文件只是最常见的 `repo-local` 子集；`wiki` 这个词只保留为历史题目词或独立产品词。
 
 **本文件讲的"知识文件"**：直接放在代码仓库里的 markdown 文件，和代码版本同步演化。这和"独立 wiki 产品"是两回事，和 Notion/Confluence 也是两回事。
 

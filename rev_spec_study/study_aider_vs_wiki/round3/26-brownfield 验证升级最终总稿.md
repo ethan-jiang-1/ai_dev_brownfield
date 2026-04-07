@@ -54,11 +54,19 @@
 
 我们看了 11 个真实的老系统改造案例（来自 Thoughtworks、EPAM、研究论文等），分析了 6 类失败模式，整理出了 7 种常见场景下的推荐方案。
 
+在当前统一口径里，这里说的“知识沉淀”更准确对应：
+
+- `repository-scoped durable context for coding agents`
+
+也就是面向 coding agent 的仓库范围持久上下文。它既包括 repo-local 文件，也包括 repository-scoped memory、validation 等机制。
+
 ---
 
 ## 三、四种方案档位（先读这里）
 
 后面说到"推荐方案"时，都会用这四个档位。先把它们解释清楚：
+
+这四个档位，本质上是在描述 `repository-scoped durable context for coding agents` 的不同深度和组织强度。
 
 ```
 从轻到重

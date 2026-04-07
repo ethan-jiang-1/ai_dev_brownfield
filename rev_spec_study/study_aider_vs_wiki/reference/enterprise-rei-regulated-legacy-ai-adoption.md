@@ -80,7 +80,7 @@
 
 ## 不能过度解读的边界
 
-- 文章并没有细拆 repo-local durable context 的独立贡献。
+- 文章并没有细拆 `repository-scoped durable context for coding agents` 的独立贡献。
 - 它更适合被当成“regulated brownfield adoption 样本”，而不是“知识层成败判例”。
 
 更具体地说：

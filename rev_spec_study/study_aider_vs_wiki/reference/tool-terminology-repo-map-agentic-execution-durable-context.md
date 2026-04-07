@@ -3,10 +3,10 @@
 - 记录日期：`2026-04-06`
 - 用途：给 `round2` 里几个容易突然冒出来的词补“外部出处 + 我们自己的用法边界”
 - 先说结论：
-  - `durable context stack` 不是我查到的成熟统一官方品类名，更像是我们基于 `2025-2026` 官方做法总结出来的研究总称。
+  - `durable context stack` 不是我查到的成熟统一官方品类名，更像是我们基于 `2025-2026` 官方做法总结出来的研究归纳词。
   - 公开世界里真正有明确产品或官方表述支撑的，是：
     `repo map`、`CLAUDE.md / AGENTS.md / instructions`、`agent mode / coding agent`、`plans / docs / memory / validation` 这些构件。
-  - 所以在正文里，`durable context stack` 最好明确写成“研究统称”，不要写得像业界人人默认都这么叫。
+  - 所以在正文里，`durable context stack` 最好明确写成“研究归纳词”，不要写得像业界人人默认都这么叫。
 
 ## 1. `repo map` 这个词从哪来
 
@@ -157,6 +157,6 @@
 后面如果正文里再出现这些词，最好遵守这三个写法：
 
 1. 第一次出现时，先写中文解释，再写英文术语。
-2. `durable context stack` 要明写“这是研究统称，不是统一官方品类名”。
+2. `durable context stack` 要明写“这是研究归纳词，不是统一官方品类名”。
 3. 只要出现 `precision navigation`，最好顺手补一句：
    它基本就是 `repo map + search + symbol jump + local expansion` 这一层。

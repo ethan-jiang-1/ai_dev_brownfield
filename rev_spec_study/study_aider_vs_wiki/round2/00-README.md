@@ -37,7 +37,7 @@
 | `knowledge layer` | 仓库内可复用的知识层，如 docs、runbooks、specs、architecture notes、decision notes | 最早题目容易写成 `wiki`，但越研究越发现，真正重要的不是“有没有一个 wiki 页面”，而是“哪些知识能被持续写回并复用” |
 | `repo-local` | 文件直接放在仓库里，跟代码一起版本化、分目录加载、按路径生效 | 这个词用来区别“只活在聊天窗口里”或“只活在外部 SaaS 里”的上下文 |
 | `agentic execution` | agent 不只是回答问题，而是真的会拆任务、读写文件、跑命令、反复修正、持续推进 | `2025-2026` 公开热度先爆在这层，所以知识层虽然升值，但先被这波注意力截流 |
-| `durable context stack` | `instructions + repo docs + plans + memory + validation + harness` 这类可跨会话复用的仓库内上下文组合 | 这不是成熟已久的标准行业产品名，而是我们为 `round2` 起的研究总称。之所以叫 `durable`，是因为它能跨会话留存；之所以叫 `stack`，是因为单一 `wiki` 或单一文件都不够，真实落地靠的是多层工件协同 |
+| `durable context stack` | `instructions + repo docs + plans + memory + validation + harness` 这类可跨会话复用的仓库内上下文组合 | 这是 `round2` 的研究归纳词。按当前统一口径，更准确的总称是 `repository-scoped durable context for coding agents`。之所以叫 `durable`，是因为它能跨会话留存；之所以叫 `stack`，是因为单一 `wiki` 或单一文件都不够，真实落地靠的是多层工件协同 |
 
 如果只记一句话：
 
@@ -165,7 +165,7 @@ flowchart TD
 1. `repo map` 之所以强，不只是“它好用”，而是它命中了上一代模型约束下的最优工作流。
 2. `wiki / knowledge layer` 没同步爆，不代表它不重要；更可能是它先被吸收到更宽的 `durable context stack` 里。
 3. `2025-2026` 公开世界真正升温的，不只是更强 agent，而是：
-   `agent + repo-local durable context + plan/spec/memory/harness`
+   `agent + repository-scoped durable context for coding agents + plan/spec/memory/harness`
 4. 对 `brownfield` 来说，现实路线不是“只投导航”或“直接上重平台”，而是先做最小 durable context stack，再视条件升级。
 
 ## 这一轮不负责解决什么

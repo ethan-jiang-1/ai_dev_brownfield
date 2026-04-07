@@ -1,6 +1,6 @@
 # study_aider_vs_wiki 研究索引
 
-> 状态：术语归一化进行中
+> 状态：术语归一化已完成（2026-04-07）
 > 当前总术语：`repository-scoped durable context for coding agents`
 > 术语归一计划：`study_aider_vs_wiki/plan/PLAN-repository-scoped-durable-context-for-coding-agents-terminology-normalization.md`
 > 历史研究目标：解释为什么 `wiki / knowledge base` 在 brownfield 理解上可能更有价值，却没有获得 `aider / repo map / ingest` 同等级别的公开关注度

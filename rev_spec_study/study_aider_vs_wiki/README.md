@@ -1,6 +1,7 @@
 # study_aider_vs_wiki
 
 > 状态：已完成到 `round3`
+> 术语归一状态：已完成（2026-04-07）
 > 当前结论入口：[`round3/26-brownfield 验证升级最终总稿.md`](round3/26-brownfield%20验证升级最终总稿.md)
 > 目录索引：[`00-INDEX.md`](00-INDEX.md)
 > 当前术语口径：`repository-scoped durable context for coding agents`

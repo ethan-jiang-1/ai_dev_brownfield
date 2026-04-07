@@ -105,4 +105,4 @@
 - 这更像经验矩阵，而不是严格实验。
 - 但它对任务型差异的拆分很适合后续进 `Phase 3`。
 
-另外，这篇文章虽然写的是 Copilot，但它实际讨论的是更宽的一层 repo-local durable context，因此跨工具复用价值很高。
+另外，这篇文章虽然写的是 Copilot，但它实际讨论的是更宽的一层 `repository-scoped durable context for coding agents`，因此跨工具复用价值很高。

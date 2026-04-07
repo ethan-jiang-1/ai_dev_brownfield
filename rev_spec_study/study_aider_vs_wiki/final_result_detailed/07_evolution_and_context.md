@@ -1,17 +1,19 @@
 # 演进与背景：三代能力迁移与关注度错位
 
 > 版本：完整报告版
-> 用途：理解为什么 repo map 先火、为什么 wiki 没跟上、真正增长的是什么
+> 用途：理解为什么 repo map 先火、为什么 wiki 没跟上、以及为什么真正增长的是更宽的 `repository-scoped durable context for coding agents`
 
 ---
 
-## 这篇文稿在回答什么
+## 先给结论
 
-这个研究最初的题目是"为什么 wiki 比 Aider 冷门"。三轮研究后的回答是：
+如果只看这一篇，最值得先记住的是：
 
-> **这不是一个静态的"谁更好"问题，而是一个能力迁移 + 注意力分流 + 产品形态差异的复合现象。**
+> **repo map 先火，不是因为知识层没价值；而是因为公开注意力先奖励了更即时、更可见的导航能力和 agent 执行能力。**
 
-本文件把背后的机制展开讲清楚。
+再往后，真正持续增长的也不是某个独立 wiki 产品，而是更宽的 `repository-scoped durable context for coding agents`。
+
+本文件后面只做一件事：把这条判断背后的时间线和机制拆开讲清。
 
 ---
 
@@ -97,7 +99,7 @@ flowchart TD
   F --> H
 ```
 
-| 步骤 | 说明 | 对研究的意义 |
+| 步骤 | 说明 | 对当前判断的意义 |
 |---|---|---|
 | 能力跃迁 | 模型真的比以前更能持续做任务了 | 问题从"能不能写"变成"怎么长期工作" |
 | 旧约束部分缓解 | 上下文稀缺没那么致命，但导航仍重要 | repo map 不会突然失效 |
@@ -170,16 +172,16 @@ flowchart TD
 
 三层证据汇合后的判断：
 
-> **真正增长的不是"独立 wiki 产品"的热度，而是 repo-local 持久上下文作为工程基础设施的采用。**
+> **真正增长的不是"独立 wiki 产品"的热度，而是 `repository-scoped durable context for coding agents` 作为工程基础设施的采用。**
 
 形式是：
 - AGENTS.md / CLAUDE.md（共享指令）
 - plans/ / tasks/（任务计划和交接）
 - docs/（模块文档和 runbook）
-- memory / session summaries（跨会话记忆）
+- repository-scoped memory / session summaries（跨会话记忆）
 - validation（测试、lint、freshness check）
 
-这一整套分层文件，而不是某个单一产品。
+其中 repo-local 文件是最常见的落地子集，但不是全部；真正的对象是一整套仓库范围工件与机制，而不是某个单一产品。
 
 ---
 

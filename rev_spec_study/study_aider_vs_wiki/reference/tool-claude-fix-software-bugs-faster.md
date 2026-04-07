@@ -82,5 +82,5 @@
 ## 不能过度解读的边界
 
 - 这是产品博客，偏 workflow advocacy。
-- 它不直接证明 repo-local durable context 文件本身的效果。
+- 它不直接证明 `repository-scoped durable context for coding agents` 中 repo-local 文件子集本身的效果。
 - 但它很适合补 `24/T2`，因为它把 bug fix 任务写成了一个真实存在的多步上下文任务。

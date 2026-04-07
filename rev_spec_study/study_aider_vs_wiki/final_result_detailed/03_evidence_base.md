@@ -1,7 +1,7 @@
 # 证据基础：案例、评分与三层证据
 
 > 版本：完整报告版
-> 用途：了解研究结论背后的具体证据和案例
+> 用途：了解结论背后的具体证据和案例
 
 ---
 
@@ -14,7 +14,7 @@
 - **S2 第三方独立性**：厂商自述=0，合作方=1，独立团队=2
 - **S3 任务收益具体性**：只有理论=0，有数据对比=1，有具体任务映射=2
 - **S4 混淆因素控制**：全混在一起=0，部分区分=1，明确隔离=2
-- **S5 研究相关性**：不太相关=0，间接支持=1，直接对应判断=2
+- **S5 判断相关性**：不太相关=0，间接支持=1，直接对应判断=2
 
 总分 8-10 + 无强混淆 = A 级；5-7 或有混淆 = B 级；0-4 = C 级。
 
@@ -94,7 +94,7 @@
 | 厂商 | 做了什么 | 说明了什么 |
 |---|---|---|
 | **GitHub** | Copilot 原生支持 .github/copilot-instructions.md；AGENTS.md 成为标准文件 | 仓库内指令文件已是基础设施 |
-| **OpenAI** | Codex 使用 AGENTS.md 做任务上下文；Harness 工程强调分层仓库工件 | 有效形式是短指令 + 分层 docs，不是大文件 |
+| **OpenAI** | Codex 使用 AGENTS.md 做任务上下文；Harness 工程强调分层仓库工件 | 有效形式是短指令 + 分层 docs + plans + validation，不是大文件 |
 | **Anthropic** | Claude Code 原生加载 CLAUDE.md；内部数据团队用 docs 做 onboarding；安全团队把多源知识压缩成 runbook | 知识沉淀已嵌入日常工作流 |
 | **Google** | Code Wiki（2025-11）做持续更新的结构化知识层 + 聊天 + 自动图表 | 知识层产品化，但晚于 agentic 热度 |
 
@@ -102,7 +102,7 @@
 
 | 信号 | 内容 | 意义 |
 |---|---|---|
-| **AGENTS.md 采用量化** | 2025-12 起被追踪；2500+ 仓库的经验总结已公开 | repo-local 指令文件已成社区标准 |
+| **AGENTS.md 采用量化** | 2025-12 起被追踪；2500+ 仓库的经验总结已公开 | 仓库范围指令文件已成社区标准 |
 | **Understand-Anything** | ~7.8k stars，图谱化知识层 + guided tours + impact analysis + domain extraction | 知识层工程化正在从"写文档"向"认知基础设施"升级 |
 | **组合器/渲染器/迁移工具** | 围绕 AGENTS.md / CLAUDE.md 的第二层工具出现 | 说明已形成生态，不是孤立实践 |
 | **记忆系统工具** | Clawstack memory v2 等专注跨会话上下文管理 | 续接问题被认真工程化 |
@@ -119,9 +119,9 @@
 
 三层证据指向同一方向：
 
-> **真正增长中的，不是"独立 wiki 产品"的热度，而是"repo-local 持久上下文"作为工程基础设施的采用。**
+> **真正增长中的，不是"独立 wiki 产品"的热度，也不只是"repo-local 文件"本身，而是 `repository-scoped durable context for coding agents` 作为工程基础设施的采用。**
 
-形式是：AGENTS.md / CLAUDE.md / plans / docs / memory / validation 这一整套分层文件，而不是某个单一产品。
+其中最常见的落地形态是：`AGENTS.md / CLAUDE.md / plans / docs / repository-scoped memory / validation` 这一整套分层工件。`repo-local` 文件是重要子集，但不是全部。
 
 ---
 

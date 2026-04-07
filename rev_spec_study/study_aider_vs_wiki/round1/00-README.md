@@ -1,6 +1,7 @@
 # round1
 
 > 说明：这一层放第一轮基础研究产物，重点是先把问题框架搭正，避免把不同层级、不同生命周期、不同产品形态的东西硬比
+> 历史口径注记：`round1` 保留第一轮探索时的 `Aider vs Wiki` 题目与写法，不代表当前最终总称。当前统一口径见 `repository-scoped durable context for coding agents`，以及 `../plan/PLAN-repository-scoped-durable-context-for-coding-agents-terminology-normalization.md`。
 
 ## 文件
 

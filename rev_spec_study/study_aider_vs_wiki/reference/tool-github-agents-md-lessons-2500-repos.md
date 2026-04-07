@@ -22,7 +22,7 @@ GitHub 这里处理的不是单一 assistant，而是：
 - 它该写哪里
 - 它绝对不能碰哪里
 
-这已经很接近我们研究里 “repo-local durable context 作为行动约束层” 的定义。
+这已经很接近我们当前口径里“`repository-scoped durable context for coding agents` 的 repo-local 行动约束层”。
 
 ## GitHub 总结出来的有效模式
 
@@ -72,7 +72,7 @@ GitHub 说高质量文件都会明确写：
 
 这个点和我们后面做 brownfield 样本时很有关，因为它说明：
 
-- repo-local durable context 要尽可能写项目私有事实
+- repo-local 文件性上下文要尽可能写项目私有事实
 - 不能只写业界通用标签
 
 ### 5. 六个领域最关键

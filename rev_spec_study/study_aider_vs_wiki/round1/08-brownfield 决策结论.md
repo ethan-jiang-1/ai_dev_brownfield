@@ -3,6 +3,7 @@
 > 状态：已产出
 > 阶段：Phase 5
 > 目的：把前面所有研究回收到“我们自己的工作流该怎么设计”
+> 历史口径注记：这篇保留 `round1` 时期的 `wiki` 写法。按当前统一口径，文中的 `wiki / knowledge layer` 更接近后续收口到的 `repository-scoped durable context for coding agents` 中的知识层子集，而不是最终总称。
 
 ## 一句话结论
 

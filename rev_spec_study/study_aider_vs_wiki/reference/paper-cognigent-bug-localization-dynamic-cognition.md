@@ -53,4 +53,4 @@ CogniGent 的设计不是“大上下文全塞进去”，而是：
 ## 不能过度解读的边界
 
 - 这是 benchmark 研究，不是企业 brownfield 现场复盘。
-- 它更适合支撑 `T2` 的“任务机制”层，而不是直接证明哪种 repo-local durable context 文件最有效。
+- 它更适合支撑 `T2` 的“任务机制”层，而不是直接证明哪种 repo-local 文件性上下文最有效。

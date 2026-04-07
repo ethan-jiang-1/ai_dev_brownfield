@@ -5,9 +5,22 @@
 
 ---
 
-## "wiki"这个词到底指什么
+## 先把术语边界定清
 
-这个研究最初叫"Aider vs Wiki"。到最后，"wiki"已经不指任何具体产品（不是 OpenDeepWiki，不是 Notion，不是 Confluence），而是指：**直接放在代码仓库里的 markdown 文件，和代码版本同步演化。**
+本文件讨论的对象，统一写作：`repository-scoped durable context for coding agents`
+
+它指的是一整套面向 coding agent 的仓库范围持久上下文机制，包括：
+- `AGENTS.md / CLAUDE.md / custom instructions`
+- repo 内文档、runbook、plans
+- repository-scoped memory
+- validation / harness / freshness loop
+
+其中，**直接放在代码仓库里的 markdown 文件**只是这个总称里最常见的一个子集，也就是 `repo-local` 文件性工件。
+
+术语边界如下：
+- `wiki`：历史题目词，或早期独立 code wiki 产品层用语
+- `repo-local`：仓库内、跟代码一起版本化的文件性子集
+- `repository-scoped durable context for coding agents`：当前正式总称
 
 ---
 
